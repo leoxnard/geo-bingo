@@ -752,10 +752,16 @@ export default function GameRoom({ params }: { params: Promise<{ id: string }> }
             // of truth and must NOT be overwritten by its own Realtime echo —
             // doing so caused stale echoes to revert fast/rapid edits. Only push
             // these fields to non-host players.
+            //
+            // Suggestions are the exception: players add them through
+            // player_suggest_category, so the host is not their only writer and
+            // must take them from Realtime too — otherwise new suggestions only
+            // showed up on the host after a reload. LobbyCategories ignores the
+            // echo while one of the host's own suggestion edits is still in flight.
+            if (row.suggested_categories !== undefined) setSuggestedCategories(row.suggested_categories);
             const isHostNow = gameHostIdRef.current === currentPlayerId;
             if (!isHostNow) {
                 if (row.categories !== undefined) setCategories(row.categories);
-                if (row.suggested_categories !== undefined) setSuggestedCategories(row.suggested_categories);
                 if (row.time_limit !== undefined) setTimeLimit(row.time_limit);
                 if (row.game_mode !== undefined) setGameMode(row.game_mode);
                 if (row.team_mode !== undefined) setTeamMode(row.team_mode);
