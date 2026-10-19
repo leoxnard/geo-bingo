@@ -161,6 +161,12 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
     // missingSubFetchRef dedupes the catch-up refetch for a card we don't have.
     const lastCursorRef = useRef<{ sub: string | null; complete: boolean } | null>(null);
     const missingSubFetchRef = useRef<string | null>(null);
+    // Highest voting_cursor_seq this device has seen or written. The host's RPC
+    // writes can reach the database out of order, so set_voting_cursor drops any
+    // write that is not newer, and every device ignores an older realtime echo or
+    // refetch with the same rule — otherwise a late "release" overwrote the next
+    // card and the room split between two cards.
+    const cursorSeqRef = useRef(0);
     const hostRestoredRef = useRef(false);
     const [showPlayers, setShowPlayers] = useState(false);
     // Skip-to-podium needs a confirm step: it ends voting for everyone and jumps
@@ -453,7 +459,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
     // Data Fetching
     useEffect(() => {
         const fetchData = async () => {
-            const { data: gData } = await supabase.from('games').select('categories, grid_size, game_mode, category_details, generation_radius, starting_point, category_source, preset_categories, voting_round_index, voting_active_sub_id, voting_line_complete').eq('id', gameId).single();
+            const { data: gData } = await supabase.from('games').select('categories, grid_size, game_mode, category_details, generation_radius, starting_point, category_source, preset_categories, voting_round_index, voting_active_sub_id, voting_line_complete, voting_cursor_seq').eq('id', gameId).single();
 
             if (gData) {
                 setGameCategories(gData.categories || []);
@@ -468,21 +474,55 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 // round/card instead of restarting the replay from player one.
                 // Seed the round directly (not via applyRoundIndex) so a mid-voting
                 // reload lands on the current round without wiping the restored card.
-                setCurrentRoundIndex(gData.voting_round_index ?? 0);
-                setCursorSubId(gData.voting_active_sub_id ?? null);
-                setCursorLineComplete(gData.voting_line_complete === true);
+                // Skipped if a newer cursor already arrived over realtime meanwhile.
+                const seq = gData.voting_cursor_seq ?? 0;
+                if (seq >= cursorSeqRef.current) {
+                    cursorSeqRef.current = seq;
+                    setCurrentRoundIndex(gData.voting_round_index ?? 0);
+                    setCursorSubId(gData.voting_active_sub_id ?? null);
+                    setCursorLineComplete(gData.voting_line_complete === true);
+                }
             }
 
             const { data: subData } = await supabase.from('submissions').select('*').eq('game_id', gameId);
             if (subData) setSubmissions(subData);
 
-            const { data: pData } = await supabase.from('players').select('id, name, team, path, bingo_board').eq('game_id', gameId);
-            if (pData) {
-                const validPlayers = pData.filter((p) => p.path && p.path.length > 0);
-                setPlayersWithPaths(validPlayers);
-            }
+            await fetchPlayers();
             setIsDataLoaded(true);
         };
+
+        // Rounds are indexed into this list, and the published cursor only carries
+        // the index, so every device must build the exact same list. Two things
+        // broke that: the query had no ORDER BY (row order changes whenever a row
+        // is updated), and each player's final path flush is still in flight when
+        // voting opens, so devices that fetched a moment apart got different paths
+        // — or none, which dropped the player and shifted every later round. Order
+        // by id, and refetch whenever a player row changes so all devices converge
+        // on the final paths.
+        const fetchPlayers = async () => {
+            const { data: pData } = await supabase.from('players').select('id, name, team, path, bingo_board').eq('game_id', gameId).order('id');
+            if (!pData) return;
+            const validPlayers = pData.filter((p) => p.path && p.path.length > 0);
+            // Skip identical data so the replay isn't restarted for nothing.
+            const signature = (list: PlayerWithPaths[]) => list.map((p) => `${p.id}:${p.team}:${p.path.length}`).join('|');
+            setPlayersWithPaths((prev) => (prev.length > 0 && signature(prev) === signature(validPlayers) ? prev : validPlayers));
+        };
+        let playersRefetchTimer: ReturnType<typeof setTimeout> | undefined;
+        const schedulePlayersRefetch = () => {
+            clearTimeout(playersRefetchTimer);
+            playersRefetchTimer = setTimeout(() => void fetchPlayers(), 400);
+        };
+
+        // Adopt a published cursor unless it is older than one already applied.
+        const applyCursor = (g: { voting_round_index?: number; voting_active_sub_id?: string | null; voting_line_complete?: boolean; voting_cursor_seq?: number }) => {
+            const seq = g.voting_cursor_seq ?? 0;
+            if (seq < cursorSeqRef.current) return;
+            cursorSeqRef.current = seq;
+            if (typeof g.voting_round_index === 'number') applyRoundRef.current(g.voting_round_index);
+            setCursorSubId(g.voting_active_sub_id ?? null);
+            setCursorLineComplete(g.voting_line_complete === true);
+        };
+
         fetchData();
 
         // Catch-up refetch of the authoritative voting state (cursor + votes).
@@ -493,16 +533,14 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
         // host is the cursor's sole writer, so it only refreshes votes here and
         // keeps driving its own replay; non-hosts re-adopt the published cursor.
         const resyncVotingState = async () => {
-            const [{ data: gData }, { data: subData }] = await Promise.all([supabase.from('games').select('voting_round_index, voting_active_sub_id, voting_line_complete').eq('id', gameId).single(), supabase.from('submissions').select('*').eq('game_id', gameId)]);
+            const [{ data: gData }, { data: subData }] = await Promise.all([supabase.from('games').select('voting_round_index, voting_active_sub_id, voting_line_complete, voting_cursor_seq').eq('id', gameId).single(), supabase.from('submissions').select('*').eq('game_id', gameId)]);
             if (subData) setSubmissions(subData);
-            if (gData && !isHostRef.current) {
-                if (typeof gData.voting_round_index === 'number') applyRoundRef.current(gData.voting_round_index);
-                setCursorSubId(gData.voting_active_sub_id ?? null);
-                setCursorLineComplete(gData.voting_line_complete === true);
-            }
+            if (gData && !isHostRef.current) applyCursor(gData);
+            void fetchPlayers();
         };
 
         let channelDropped = false;
+        let firstSubscribe = true;
         const channel = supabase
             .channel(`voting-journey-${gameId}`)
             .on(
@@ -530,14 +568,27 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                     // active card. Round changes are picked up here (replacing the
                     // old 'next_player' broadcast) and reset the replay via
                     // applyRoundIndex (a subscription callback, so setState is fine).
-                    const g = payload.new as { voting_round_index?: number; voting_active_sub_id?: string | null; voting_line_complete?: boolean };
-                    if (typeof g.voting_round_index === 'number') applyRoundRef.current(g.voting_round_index);
-                    setCursorSubId(g.voting_active_sub_id ?? null);
-                    setCursorLineComplete(g.voting_line_complete === true);
+                    applyCursor(payload.new as { voting_round_index?: number; voting_active_sub_id?: string | null; voting_line_complete?: boolean; voting_cursor_seq?: number });
                 },
+            )
+            .on(
+                'postgres_changes',
+                {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'players',
+                    filter: `game_id=eq.${gameId}`,
+                },
+                schedulePlayersRefetch,
             )
             .subscribe((channelStatus) => {
                 if (channelStatus === 'SUBSCRIBED') {
+                    // A path flush that committed between fetchData() and this
+                    // subscription would otherwise never reach this device.
+                    if (firstSubscribe) {
+                        firstSubscribe = false;
+                        schedulePlayersRefetch();
+                    }
                     // Only refetch after an actual drop — the first SUBSCRIBED is
                     // already covered by fetchData().
                     if (channelDropped) {
@@ -559,6 +610,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
         document.addEventListener('visibilitychange', onVisible);
 
         return () => {
+            clearTimeout(playersRefetchTimer);
             supabase.removeChannel(channel);
             document.removeEventListener('visibilitychange', onVisible);
         };
@@ -624,7 +676,10 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
 
     // All teammate submissions sorted by progress, so the animation can pause at
     // whichever submission comes next across the whole team.
-    const allSubProgressions = useMemo(() => roundData.flatMap((pd) => pd.subProgressions).sort((a, b) => a.progress - b.progress), [roundData]);
+    // Several cards often share one spot on the path (more than one category found
+    // at the same panorama), so ties are broken by capture time, then id —
+    // otherwise each device kept its own fetch order and paused on a different card.
+    const allSubProgressions = useMemo(() => roundData.flatMap((pd) => pd.subProgressions).sort((a, b) => a.progress - b.progress || (a.sub.captured_at ?? 0) - (b.sub.captured_at ?? 0) || (a.sub.id < b.sub.id ? -1 : a.sub.id > b.sub.id ? 1 : 0)), [roundData]);
 
     const allRoundPoints = useMemo(() => roundData.flatMap((pd) => pd.rawPath), [roundData]);
 
@@ -636,7 +691,10 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
     const writeCursor = useCallback(
         (roundIndex: number, subId: string | null, lineComplete = false) => {
             if (!isHost) return;
-            const publish = () => supabase.rpc('set_voting_cursor', { p_game_id: gameId, p_host_id: getHostToken(gameId), p_round_index: roundIndex, p_active_sub_id: subId, p_line_complete: lineComplete });
+            // The retry reuses the same seq, so it can never overwrite a newer write.
+            const seq = cursorSeqRef.current + 1;
+            cursorSeqRef.current = seq;
+            const publish = () => supabase.rpc('set_voting_cursor', { p_game_id: gameId, p_host_id: getHostToken(gameId), p_round_index: roundIndex, p_active_sub_id: subId, p_line_complete: lineComplete, p_seq: seq });
             publish().then(({ data, error }) => {
                 if (!error && data?.success !== false) return;
                 console.error('set_voting_cursor failed, retrying:', error || data?.error);
@@ -671,10 +729,13 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
     // including this card counts as already shown.
     const snapToSub = useCallback(
         (sub: Submission) => {
-            const target = allSubProgressions.find((sp) => sp.sub.id === sub.id);
-            const p = target?.progress ?? animationProgressRef.current;
-            allSubProgressions.forEach((sp) => {
-                if (sp.progress <= p) {
+            const targetIdx = allSubProgressions.findIndex((sp) => sp.sub.id === sub.id);
+            const p = targetIdx >= 0 ? allSubProgressions[targetIdx].progress : animationProgressRef.current;
+            // Mark by position in the shared order, not by progress <= p: cards tied
+            // with this one but due after it must stay unshown, or this device's
+            // replay would skip them and run ahead to a card the host isn't on.
+            allSubProgressions.forEach((sp, idx) => {
+                if (targetIdx >= 0 ? idx <= targetIdx : sp.progress <= p) {
                     shownSubIdsRef.current.add(sp.sub.id);
                     allShownSubIdsRef.current.add(sp.sub.id);
                 }
