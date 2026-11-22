@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
             userAgent: '*',
             allow: '/',
         },
-        sitemap: 'https://geobingbong.leonardsima.de/sitemap.xml',
-        host: 'https://geobingbong.leonardsima.de',
+        sitemap: 'https://geobingbong.leoshub.de/sitemap.xml',
+        host: 'https://geobingbong.leoshub.de',
     };
 }

@@ -33,7 +33,7 @@ const SITE_TITLE = 'Geo BingBong — Free Multiplayer Street View Bingo';
 const SITE_DESCRIPTION = 'Play Geo-Bingo online for free! Challenge your friends, explore the world, and test your geography skills. Who will get the first bingo?';
 
 export const metadata: Metadata = {
-    metadataBase: new URL('https://geobingbong.leonardsima.de'),
+    metadataBase: new URL('https://geobingbong.leoshub.de'),
     title: {
         default: SITE_TITLE,
         // Sub-pages can set their own title; it renders as "<page> | Geo BingBong".
