@@ -1192,9 +1192,9 @@ BEGIN
     -- open-world: the play view drops the player on a world map to navigate freely
     -- (no forced spawn that could trap them indoors).
     INSERT INTO daily_challenges
-        (challenge_date, candidate_id, category, source, lat, lng, heading, pitch, zoom, boundary, start_lat, start_lng)
+        (challenge_date, candidate_id, category, category_translations, source, lat, lng, heading, pitch, zoom, boundary, start_lat, start_lng)
     VALUES
-        (today, cand.id, cand.category, cand.source, cand.lat, cand.lng, cand.heading, cand.pitch, cand.zoom,
+        (today, cand.id, cand.category, cand.category_translations, cand.source, cand.lat, cand.lng, cand.heading, cand.pitch, cand.zoom,
          cand.boundary, cand.start_lat, cand.start_lng);
 
     UPDATE daily_challenge_candidates SET status = 'used' WHERE id = cand.id;
