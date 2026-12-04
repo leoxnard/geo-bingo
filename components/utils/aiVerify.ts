@@ -111,6 +111,14 @@ export interface ViewToVerify {
     pano_id?: string | null;
 }
 
+// Thinking tokens are billed as output and used to be most of a call's cost, and
+// a YES/NO image check barely needs them. Flash-Lite (tried first) takes
+// 'minimal', which skips thinking; Flash rejects 'minimal' with a 400, so the
+// Flash fallbacks keep the small budget they always had.
+function thinkingConfigFor(model: string): Record<string, unknown> {
+    return model.includes('flash-lite') ? { thinkingLevel: 'minimal' } : { thinkingBudget: 1024 };
+}
+
 // Verify one Street View camera angle against its claimed category. Shared by the
 // in-game voting auto-verify (verifySubmissions) and the Daily Challenge play view.
 export async function verifySingleView(view: ViewToVerify, mapsKey: string): Promise<{ passed: boolean; reason: string }> {
@@ -147,12 +155,11 @@ Reply with your verdict as the FIRST word — exactly YES or NO — then " - " a
         generationConfig: {
             temperature: 0,
             maxOutputTokens: 2000,
-            thinkingConfig: { thinkingBudget: 1024 },
         },
     };
 
     return await withModelFallback(async (model) => {
-        const res = await callGemini(model, payload, 'paid');
+        const res = await callGemini(model, { ...payload, generationConfig: { ...payload.generationConfig, thinkingConfig: thinkingConfigFor(model) } }, 'paid');
         if (!res.ok) {
             const errBody = await res.json().catch(() => ({}));
             const msg = errBody?.error?.message || res.statusText;

@@ -14,12 +14,14 @@ blow past the free tier's per-minute limit. See app/api/gemini/route.ts.
 Model fallback: `withModelFallback` tries the last known-good model first, then
 the full list from the top, until one succeeds — and remembers the winner so we
 don't keep hammering a rate-limited ("full") model on every call. The remembered
-model is kept per-tier (free/paid have separate keys and quotas). The model list
-itself lives in lib/geminiModels.ts — see that file to add/remove/reorder models.
+model is kept per-tier (free/paid have separate keys and quotas). The 'paid'
+tier skips that memory and always starts with its cheapest model: remembering a
+pricier fallback after one hiccup would keep a device on it for good. The model
+lists live in lib/geminiModels.ts — see that file to add/remove/reorder models.
 ================================================================================
 */
 
-import { GEMINI_MODELS } from '@/lib/geminiModels';
+import { GEMINI_MODELS, GEMINI_PAID_MODELS } from '@/lib/geminiModels';
 
 export type GeminiTier = 'free' | 'paid';
 
@@ -55,6 +57,7 @@ function rememberModel(tier: GeminiTier, model: string): void {
 // Last known-good model first (fast path), then the full list from the top so a
 // recovered/stronger model gets picked back up once the remembered one fails.
 function getModelOrder(tier: GeminiTier): string[] {
+    if (tier === 'paid') return [...GEMINI_PAID_MODELS];
     const remembered = getRememberedModel(tier);
     if (remembered) {
         return [remembered, ...GEMINI_MODELS.filter((m) => m !== remembered)];

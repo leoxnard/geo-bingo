@@ -12,9 +12,18 @@ GEMINI_MODELS is what the client tries, in order (see geminiClient.ts). The
 server's ALLOWED_MODELS (app/api/gemini/route.ts) must stay a superset of this
 list or calls 400 — importing it here instead of duplicating the array is what
 guarantees that.
+
+GEMINI_PAID_MODELS is the order for the 'paid' tier (AI verification), which is
+the only path that actually costs money. A YES/NO check of one image does not
+need a big model, so it goes cheapest first: Flash-Lite costs well under half
+of Flash per token, and Flash doubles in price on 2027-01-01. It must only
+reorder models from GEMINI_MODELS, never add new ones, or the proxy rejects them.
+
+gemini-3.7-flash and gemini-3.5-flash were deprecated on 2026-10-08 (Google
+silently routes them to 3.8 / 3.6 Flash), so they are no longer listed.
 ================================================================================
 */
 
-// old ones: , 'gemini-3.1-flash-lite', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'
+export const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
 
-export const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+export const GEMINI_PAID_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
