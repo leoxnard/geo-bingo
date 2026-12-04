@@ -108,9 +108,12 @@ export default function StreetViewMapPanel(props: StreetViewMapPanelProps) {
                 />
             </GoogleMap>
 
-            {/* Minimap */}
-            {inStreetView && !hideMiniMap && (
-                <div style={{ transform: isFullscreen && fsPanelOpen ? `translateX(${measuredPanelWidth}px)` : undefined }} className={`absolute ${isNarrow ? 'w-20 h-20 bottom-1 left-1 hover:w-28 hover:h-28' : 'w-28 h-28 bottom-6 left-6 hover:w-44 hover:h-44'} z-[500] rounded-xl overflow-hidden border-2 border-indigo-500 shadow-[0_0_20px_rgba(79,70,229,0.5)] transition-all duration-300 minimap-wrapper duration-300 ease-out`}>
+            {/* Minimap — stays mounted for the whole round and is only hidden
+                outside Street View. Every new GoogleMap instance is a billed
+                "Dynamic Maps" load, and unmounting it on each Street View exit
+                made every re-entry cost one. */}
+            {!hideMiniMap && (
+                <div style={{ transform: isFullscreen && fsPanelOpen ? `translateX(${measuredPanelWidth}px)` : undefined }} className={`${inStreetView ? '' : 'invisible pointer-events-none'} absolute ${isNarrow ? 'w-20 h-20 bottom-1 left-1 hover:w-28 hover:h-28' : 'w-28 h-28 bottom-6 left-6 hover:w-44 hover:h-44'} z-[500] rounded-xl overflow-hidden border-2 border-indigo-500 shadow-[0_0_20px_rgba(79,70,229,0.5)] transition-all duration-300 minimap-wrapper duration-300 ease-out`}>
                     <style>{`.minimap-wrapper .gmnoprint { display: none !important; }`}</style>
                     <GoogleMap mapContainerClassName="w-full h-full" onLoad={(map) => setMinimapInstance(map)} onUnmount={() => setMinimapInstance(null)} center={minimapCenter} zoom={isNarrow ? 14 : 16} options={mapOptions(additionalMiniMapOptions)}>
                         {renderBoundaries('mini')}
