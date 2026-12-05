@@ -13,11 +13,16 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 
 import CommunityBuilder from '@/components/community/CommunityBuilder';
+import { getServerLocale } from '@/lib/i18n/getServerLocale';
+import { translate } from '@/lib/i18n/translate';
 
-export const metadata: Metadata = {
-    title: 'Create a Preset · Geo BingBong',
-    robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const locale = await getServerLocale();
+    return {
+        title: translate(locale, 'meta.createPresetTitle'),
+        robots: { index: false },
+    };
+}
 
 export default function CreatePresetPage() {
     // Suspense boundary required because CommunityBuilder reads useSearchParams (?edit).

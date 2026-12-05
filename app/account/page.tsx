@@ -14,11 +14,17 @@ import { notFound } from 'next/navigation';
 
 import AccountProfile from '@/components/account/AccountProfile';
 import { FEATURES } from '@/lib/featureFlags';
+import { getServerLocale } from '@/lib/i18n/getServerLocale';
+import { translate } from '@/lib/i18n/translate';
 
-export const metadata: Metadata = {
-    title: 'Profile · Geo BingBong',
-    alternates: { canonical: '/account' },
-};
+// Personal page (signed-in profile, friends): no search value, keep it out of the index.
+export async function generateMetadata(): Promise<Metadata> {
+    const locale = await getServerLocale();
+    return {
+        title: translate(locale, 'account.myProfile'),
+        robots: { index: false },
+    };
+}
 
 export default function AccountPage() {
     if (!FEATURES.playerProfiles) notFound();

@@ -1,7 +1,15 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import GlassAmbience from '@/components/utils/GlassAmbience';
+
+// The page content is English-only, so the metadata is too.
+export const metadata: Metadata = {
+    title: 'Legal Notice',
+    description: 'Legal notice (Impressum) for Geo BingBong: who runs the site and how to get in touch.',
+    alternates: { canonical: '/impressum' },
+};
 
 export default function Impressum() {
     return (

@@ -12,11 +12,17 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 
 import CommunityBrowse from '@/components/community/CommunityBrowse';
+import { getServerLocale } from '@/lib/i18n/getServerLocale';
+import { translate } from '@/lib/i18n/translate';
 
-export const metadata: Metadata = {
-    title: 'Community Presets · Geo BingBong',
-    alternates: { canonical: '/community' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const locale = await getServerLocale();
+    return {
+        title: translate(locale, 'community.title'),
+        description: translate(locale, 'meta.communityDescription'),
+        alternates: { canonical: '/community' },
+    };
+}
 
 export default function CommunityPage() {
     return (

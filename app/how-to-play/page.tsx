@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     const locale = await getServerLocale();
     return {
         title: translate(locale, 'landing.howTitle'),
-        description: translate(locale, 'landing.aboutText'),
+        description: translate(locale, 'meta.howDescription'),
         alternates: { canonical: '/how-to-play' },
     };
 }

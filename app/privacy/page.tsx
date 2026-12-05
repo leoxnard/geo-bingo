@@ -1,6 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import GlassAmbience from '@/components/utils/GlassAmbience';
+
+// The page content is English-only, so the metadata is too.
+export const metadata: Metadata = {
+    title: 'Privacy Policy',
+    description: 'Which data Geo BingBong processes, why, and who it is shared with: Supabase, Google Maps, Gemini, Cloudflare and cookie-free analytics.',
+    alternates: { canonical: '/privacy' },
+};
 
 export default function PrivacyPolicy() {
     return (

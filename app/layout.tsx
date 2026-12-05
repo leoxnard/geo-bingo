@@ -18,6 +18,8 @@ import AppToaster from '@/components/utils/AppToaster';
 import WebVitals from '@/components/utils/WebVitals';
 import { getServerLocale } from '@/lib/i18n/getServerLocale';
 import { I18nProvider } from '@/lib/i18n/I18nProvider';
+import { Locale } from '@/lib/i18n/locales';
+import { translate } from '@/lib/i18n/translate';
 import { SettingsProvider } from '@/lib/settings/SettingsProvider';
 import { SoundProvider } from '@/lib/sound/SoundProvider';
 
@@ -29,51 +31,88 @@ const geistMono = Geist_Mono({
     preload: false,
 });
 
-const SITE_TITLE = 'Geo BingBong — Free Multiplayer Street View Bingo';
-const SITE_DESCRIPTION = 'Play Geo-Bingo online for free! Challenge your friends, explore the world, and test your geography skills. Who will get the first bingo?';
+const SITE_URL = 'https://geobingbong.leoshub.de';
 
-export const metadata: Metadata = {
-    metadataBase: new URL('https://geobingbong.leoshub.de'),
-    title: {
-        default: SITE_TITLE,
-        // Sub-pages can set their own title; it renders as "<page> | Geo BingBong".
-        template: '%s | Geo BingBong',
-    },
-    description: SITE_DESCRIPTION,
-    applicationName: 'Geo BingBong',
-    keywords: ['Geo-Bingo', 'Geobingo', 'Geography Game', 'Street View Game', 'Online Multiplayer Game', 'Bingo', 'Leonard Sima'],
-    authors: [{ name: 'Leonard Sima' }],
-    icons: {
-        icon: '/logo.png',
-        apple: '/logo.png',
-    },
-    robots: {
-        index: true,
-        follow: true,
-    },
-    openGraph: {
-        type: 'website',
-        siteName: 'Geo BingBong',
-        title: SITE_TITLE,
-        description: SITE_DESCRIPTION,
-        url: '/',
-        locale: 'en_US',
-        images: [
+// Open Graph wants language_TERRITORY, the UI locale is a bare language code.
+const OG_LOCALES: Record<Locale, string> = { de: 'de_DE', en: 'en_US', es: 'es_ES', fr: 'fr_FR', zh: 'zh_CN' };
+
+// Metadata follows the server-resolved UI locale (cookie, then Accept-Language),
+// so title and description always match the language of the rendered page.
+// Crawlers send neither, so they get English (see getServerLocale). The share image comes from
+// app/opengraph-image.tsx (file convention), not from here.
+export async function generateMetadata(): Promise<Metadata> {
+    const locale = await getServerLocale();
+    const title = translate(locale, 'meta.siteTitle');
+    const description = translate(locale, 'meta.siteDescription');
+    return {
+        metadataBase: new URL(SITE_URL),
+        title: {
+            default: title,
+            // Sub-pages set a bare title; it renders as "<page> | Geo BingBong".
+            template: '%s | Geo BingBong',
+        },
+        description,
+        applicationName: 'Geo BingBong',
+        authors: [{ name: 'Leonard Sima' }],
+        icons: {
+            icon: '/logo.png',
+            apple: '/logo.png',
+        },
+        robots: {
+            index: true,
+            follow: true,
+        },
+        openGraph: {
+            type: 'website',
+            siteName: 'Geo BingBong',
+            title,
+            description,
+            url: '/',
+            locale: OG_LOCALES[locale],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+        },
+    };
+}
+
+// Structured data for the site as a whole: the WebSite entity plus the game
+// itself. Kept to facts that never change per page or per locale.
+function siteJsonLd(locale: Locale): string {
+    const data = {
+        '@context': 'https://schema.org',
+        '@graph': [
             {
-                url: '/logo.png',
-                width: 512,
-                height: 512,
-                alt: 'Geo BingBong',
+                '@type': 'WebSite',
+                '@id': `${SITE_URL}/#website`,
+                url: SITE_URL,
+                name: 'Geo BingBong',
+                inLanguage: locale,
+            },
+            {
+                '@type': ['VideoGame', 'WebApplication'],
+                '@id': `${SITE_URL}/#game`,
+                name: 'Geo BingBong',
+                url: SITE_URL,
+                description: translate(locale, 'meta.siteDescription'),
+                image: `${SITE_URL}/logo.png`,
+                applicationCategory: 'GameApplication',
+                genre: ['Geography game', 'Bingo', 'Scavenger hunt'],
+                gamePlatform: 'Web browser',
+                operatingSystem: 'Any',
+                playMode: ['MultiPlayer', 'SinglePlayer'],
+                inLanguage: ['de', 'en', 'es', 'fr', 'zh'],
+                isAccessibleForFree: true,
+                offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+                author: { '@type': 'Person', name: 'Leonard Sima', url: 'https://leonardsima.de' },
             },
         ],
-    },
-    twitter: {
-        card: 'summary',
-        title: SITE_TITLE,
-        description: SITE_DESCRIPTION,
-        images: ['/logo.png'],
-    },
-};
+    };
+    // Escape "<" so no string value can close the surrounding <script> tag.
+    return JSON.stringify(data).replace(/</g, '\\u003c');
+}
 
 export const viewport: Viewport = {
     themeColor: '#0f172a',
@@ -89,6 +128,7 @@ export default async function RootLayout({
     return (
         <html lang={locale} className={`${geistMono.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd(locale) }} />
                 <I18nProvider initialLocale={locale}>
                     <SettingsProvider>
                         <SoundProvider>

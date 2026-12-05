@@ -30,8 +30,10 @@ import DailyStats from './DailyStats';
 
 const atUtc = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
-const weekdayShort = (iso: string) => atUtc(iso).toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' });
-const monthDay = (iso: string) => atUtc(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+// Formatted in the UI locale (not the runtime default) so the server-rendered
+// HTML and the client hydration produce the same strings.
+const weekdayShort = (iso: string, locale: string) => atUtc(iso).toLocaleDateString(locale, { weekday: 'short', timeZone: 'UTC' });
+const monthDay = (iso: string, locale: string) => atUtc(iso).toLocaleDateString(locale, { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 // Played status for a recent day, used for tile colour + spotlight badge.
 type DayStatus = 'won' | 'done' | 'forfeit' | 'open';
@@ -55,11 +57,18 @@ const streakOf = (rows: DailyRecentChallenge[], todayStr: string) => {
     return streak;
 };
 
-export default function DailyHub() {
-    const { t } = useT();
+interface Props {
+    // Anonymous snapshot fetched by the server page, so the first HTML already
+    // shows today's category (crawlers and no-JS readers see real content).
+    // Refetched on mount with the user's session for streaks and own times.
+    initialRecent?: DailyRecentChallenge[] | null;
+}
+
+export default function DailyHub({ initialRecent = null }: Props) {
+    const { t, locale } = useT();
     const { user } = useUser();
     const todayStr = useMemo(() => todayUtc(), []);
-    const [recent, setRecent] = useState<DailyRecentChallenge[] | null>(null);
+    const [recent, setRecent] = useState<DailyRecentChallenge[] | null>(initialRecent);
     const [selected, setSelected] = useState<string>(todayStr);
 
     useEffect(() => {
@@ -106,7 +115,7 @@ export default function DailyHub() {
                         <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-400">
                             <FaTrophy className="text-amber-400" size={13} /> {t('daily.leaderboard')}
                         </h2>
-                        <span className="text-xs font-medium text-slate-500">{isToday ? t('daily.today') : monthDay(selected)}</span>
+                        <span className="text-xs font-medium text-slate-500">{isToday ? t('daily.today') : monthDay(selected, locale)}</span>
                     </div>
                     <DailyLeaderboard date={selected} />
                 </div>
@@ -133,7 +142,7 @@ export default function DailyHub() {
 
 function Spotlight({ day, isToday, selected, streak }: { day: DailyRecentChallenge | null; isToday: boolean; selected: string; streak: number }) {
     const { t, locale } = useT();
-    const eyebrow = isToday ? t('daily.today') : `${weekdayShort(selected)}, ${monthDay(selected)}`;
+    const eyebrow = isToday ? t('daily.today') : `${weekdayShort(selected, locale)}, ${monthDay(selected, locale)}`;
 
     return (
         <section className="glass relative overflow-hidden rounded-3xl p-6">
@@ -227,6 +236,7 @@ function MetaChip({ children }: { children: React.ReactNode }) {
 }
 
 function DayTile({ r, todayStr, selected, onSelect }: { r: DailyRecentChallenge; todayStr: string; selected: string; onSelect: (d: string) => void }) {
+    const { locale } = useT();
     const isToday = r.challenge_date === todayStr;
     const isSel = selected === r.challenge_date;
     const status = statusOf(r);
@@ -235,7 +245,7 @@ function DayTile({ r, todayStr, selected, onSelect }: { r: DailyRecentChallenge;
 
     return (
         <button type="button" onClick={() => onSelect(r.challenge_date)} className={`press flex min-w-[64px] flex-1 flex-col items-center gap-1.5 rounded-2xl px-2 py-3 transition-all ${ring}`}>
-            <span className={`text-[10px] font-bold uppercase tracking-wide ${isToday ? 'text-indigo-300' : 'text-slate-500'}`}>{weekdayShort(r.challenge_date)}</span>
+            <span className={`text-[10px] font-bold uppercase tracking-wide ${isToday ? 'text-indigo-300' : 'text-slate-500'}`}>{weekdayShort(r.challenge_date, locale)}</span>
             <span className="text-lg font-bold leading-none text-white">{atUtc(r.challenge_date).getUTCDate()}</span>
             <StatusDot status={status} isToday={isToday} />
         </button>
