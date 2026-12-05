@@ -6,7 +6,8 @@ PODIUM VIEW COMPONENT
 ================================================================================
 Displays final game results and winner announcements.
 Shows player rankings, scores, and voting statistics.
-Supports both individual and team game modes with animated podium display.
+Supports both individual and team game modes. The podium steps are road-sign
+plates (winner on a yellow plate); the reveal is a plain grow/fade sequence.
 ================================================================================
 */
 
@@ -23,7 +24,6 @@ import { useSounds } from '@/lib/sound/SoundProvider';
 
 import { getHostToken } from '../lib/hostToken';
 import { supabase } from '../lib/supabase';
-import GlassAmbience from './utils/GlassAmbience';
 import { GameFind, ScoreEntity, PlayerStats, PodiumViewProps } from './utils/types';
 import { isScaleCategory, mixedScaleScore, tallyVotes, tallyScale, type CategoryVoteModes, type VotingMode } from './utils/votes';
 
@@ -386,11 +386,10 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
     if (loading)
         return (
             <div className="relative min-h-screen flex flex-col items-center p-4 bg-slate-950 text-white overflow-hidden">
-                <GlassAmbience alpha={0.3} />
                 <div className="w-full max-w-6xl mx-auto flex flex-col items-center text-white relative z-10">
                     <div className="w-full flex md:mb-4">
                         <div className="flex items-center gap-4">
-                            <h1 className="text-4xl font-black uppercase tracking-widest text-indigo-200">{t('podium.results')}</h1>
+                            <h1 className="text-4xl font-black tracking-[-0.02em] text-sign-white">{t('podium.results')}</h1>
                         </div>
                     </div>
                 </div>
@@ -425,32 +424,30 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
 
     return (
         <div className="relative min-h-screen flex flex-col items-center p-4 bg-slate-950 text-white overflow-hidden">
-            <GlassAmbience alpha={0.3} />
             {animPhase >= 4 && !prefersReducedMotion && (
                 <div className="absolute inset-0 pointer-events-none z-[100] overflow-hidden">
                     <Confetti width={windowDim.width} height={windowDim.height} recycle={false} numberOfPieces={500} gravity={0.15} />
                 </div>
             )}
             <style>{`
-                @keyframes bounceIn {
-                    0% { opacity: 0; transform: scale(0.1) translateY(50px); }
-                    60% { opacity: 1; transform: scale(1.2) translateY(-10px); }
-                    80% { transform: scale(0.95) translateY(5px); }
-                    100% { opacity: 1; transform: scale(1) translateY(0); }
+                /* Plain fade for the name labels (no bounce or overshoot). */
+                @keyframes revealIn {
+                    0% { opacity: 0; }
+                    100% { opacity: 1; }
                 }
-                .animate-bounce-in {
-                    animation: bounceIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+                .animate-reveal {
+                    animation: revealIn 0.4s ease-out both;
                 }
-                
+
                 @keyframes growUp {
                     0% { transform: scaleY(0); opacity: 0; }
                     100% { transform: scaleY(1); opacity: 1; }
                 }
                 .animate-grow-up {
-                    animation: growUp 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.1) both;
+                    animation: growUp 0.7s ease-out both;
                 }
 
-                /* NEU: Der Fade-In für die Statistiken */
+                /* Fade-in for the statistics block */
                 @keyframes fadeIn {
                     0% { opacity: 0; transform: translateY(20px); }
                     100% { opacity: 1; transform: translateY(0); }
@@ -458,12 +455,20 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                 .animate-fade-in {
                     animation: fadeIn 1.5s ease-in-out both;
                 }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .animate-reveal,
+                    .animate-grow-up,
+                    .animate-fade-in {
+                        animation: none;
+                    }
+                }
             `}</style>
             <div className="w-full max-w-6xl mx-auto flex flex-col items-center text-white relative z-10">
                 {/* HEADER / TOP BAR */}
                 <div className="w-full flex md:mb-4">
                     <div className="flex items-center gap-4">
-                        <h1 className="text-4xl font-black uppercase tracking-widest text-indigo-200">{t('podium.results')}</h1>
+                        <h1 className="text-4xl font-black tracking-[-0.02em] text-sign-white">{t('podium.results')}</h1>
                     </div>
                 </div>
 
@@ -474,7 +479,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                         <div className={`relative flex flex-col items-center w-32 md:w-40 origin-bottom ${animPhase >= 1 ? 'animate-grow-up' : 'scale-y-0 opacity-0'}`}>
                             <div className="relative w-full min-h-[5rem] md:min-h-[6.5rem]">
                                 {animPhase >= 3 && (
-                                    <div className="animate-bounce-in absolute bottom-0 left-1/2 mb-2 flex w-max max-w-[min(18rem,90vw)] -translate-x-1/2 flex-col items-center gap-1 text-center">
+                                    <div className="animate-reveal absolute bottom-0 left-1/2 mb-2 flex w-max max-w-[min(18rem,90vw)] -translate-x-1/2 flex-col items-center gap-1 text-center">
                                         <div className="flex w-full flex-col items-center gap-1 text-center">
                                             {rank2.map((p) => (
                                                 <span key={p.id} className="block max-w-full whitespace-nowrap text-center text-xl font-bold leading-tight md:text-2xl" title={p.name}>
@@ -482,12 +487,12 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                 </span>
                                             ))}
                                         </div>
-                                        <span className="glass text-slate-300 mb-4 font-bold px-4 py-1 rounded-full">{renderScoreBadge(rank2[0])}</span>
+                                        <span className="glass text-sign-white mb-4 font-bold px-4 py-1 rounded-lg">{renderScoreBadge(rank2[0])}</span>
                                     </div>
                                 )}
                             </div>
-                            <div className="w-full bg-slate-300 h-24 md:h-32 rounded-t-2xl flex justify-center items-start pt-6">
-                                <span className="text-5xl font-black text-slate-500">2</span>
+                            <div className="sign-plate !rounded-b-none bg-sign-blue [--plate:var(--color-sign-blue)] w-full h-24 md:h-32 flex justify-center items-start pt-6">
+                                <span className="text-5xl font-black text-sign-white">2</span>
                             </div>
                         </div>
                     )}
@@ -497,21 +502,20 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                         <div className={`relative flex flex-col items-center w-40 md:w-48 origin-bottom ${animPhase >= 1 ? 'animate-grow-up' : 'scale-y-0 opacity-0'}`} style={{ animationDelay: '0.1s' }}>
                             <div className="relative w-full min-h-[6rem] md:min-h-[7.5rem]">
                                 {animPhase >= 4 && (
-                                    <div className="animate-bounce-in absolute bottom-0 left-1/2 mb-2 flex w-max max-w-[min(20rem,90vw)] -translate-x-1/2 flex-col items-center gap-1 text-center">
+                                    <div className="animate-reveal absolute bottom-0 left-1/2 mb-2 flex w-max max-w-[min(20rem,90vw)] -translate-x-1/2 flex-col items-center gap-1 text-center">
                                         <div className="flex w-full flex-col items-center gap-1 text-center">
                                             {rank1.map((p) => (
-                                                <span key={p.id} className="block max-w-full whitespace-nowrap text-center text-2xl font-black leading-tight text-yellow-400 md:text-3xl" title={p.name}>
+                                                <span key={p.id} className="block max-w-full whitespace-nowrap text-center text-2xl font-black leading-tight text-sign-white md:text-3xl" title={p.name}>
                                                     {p.name}
                                                 </span>
                                             ))}
                                         </div>
-                                        <span className="text-yellow-200 mb-4 font-bold bg-yellow-900/50 px-5 py-1 rounded-full">{renderScoreBadge(rank1[0])}</span>
+                                        <span className="bg-sign-yellow text-[#111] mb-4 font-black px-5 py-1 rounded-lg">{renderScoreBadge(rank1[0])}</span>
                                     </div>
                                 )}
                             </div>
-                            <div className="w-full bg-yellow-400 h-36 md:h-48 rounded-t-2xl flex justify-center items-start pt-6 relative overflow-hidden">
-                                <div className="absolute top-0 left-0 w-full h-full bg-white/20"></div>
-                                <span className="text-6xl font-black text-yellow-600 relative z-10">1</span>
+                            <div className="sign-plate !rounded-b-none bg-sign-yellow [--plate:var(--color-sign-yellow)] [--plate-line:#111] w-full h-36 md:h-48 flex justify-center items-start pt-6">
+                                <span className="text-6xl font-black text-[#111]">1</span>
                             </div>
                         </div>
                     )}
@@ -521,7 +525,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                         <div className={`relative flex flex-col items-center w-32 md:w-40 origin-bottom ${animPhase >= 1 ? 'animate-grow-up' : 'scale-y-0 opacity-0'}`} style={{ animationDelay: '0.2s' }}>
                             <div className="relative w-full min-h-[5rem] md:min-h-[6.5rem]">
                                 {animPhase >= 2 && (
-                                    <div className="animate-bounce-in absolute bottom-0 left-1/2 mb-2 flex w-max max-w-[min(18rem,90vw)] -translate-x-1/2 flex-col items-center gap-1 text-center">
+                                    <div className="animate-reveal absolute bottom-0 left-1/2 mb-2 flex w-max max-w-[min(18rem,90vw)] -translate-x-1/2 flex-col items-center gap-1 text-center">
                                         <div className="flex w-full flex-col items-center gap-1 text-center">
                                             {rank3.map((p) => (
                                                 <span key={p.id} className="block max-w-full whitespace-nowrap text-center text-xl font-bold leading-tight md:text-2xl" title={p.name}>
@@ -529,12 +533,12 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                 </span>
                                             ))}
                                         </div>
-                                        <span className="text-amber-600 mb-4 font-bold bg-amber-900/30 px-4 py-1 rounded-full">{renderScoreBadge(rank3[0])}</span>
+                                        <span className="glass text-sign-white mb-4 font-bold px-4 py-1 rounded-lg">{renderScoreBadge(rank3[0])}</span>
                                     </div>
                                 )}
                             </div>
-                            <div className="w-full bg-amber-700 h-18 md:h-24 rounded-t-2xl flex justify-center items-start pt-6">
-                                <span className="text-5xl font-black text-amber-900">3</span>
+                            <div className="sign-plate !rounded-b-none bg-sign-green [--plate:var(--color-sign-green)] w-full h-18 md:h-24 flex justify-center items-start pt-6">
+                                <span className="text-5xl font-black text-sign-white">3</span>
                             </div>
                         </div>
                     )}
@@ -544,45 +548,45 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                 {animPhase >= 5 && (
                     <div className="w-full animate-fade-in">
                         <div className="my-3 md:my-6 w-full flex justify-center">
-                            <span className="glass text-slate-200 px-6 py-2 rounded-full text-sm font-bold uppercase tracking-wide text-center">{getWinningMessage()}</span>
+                            <span className="glass text-sign-white px-6 py-2 rounded-lg text-sm font-bold text-center">{getWinningMessage()}</span>
                         </div>
 
                         {/* DETAILED STATISTICS */}
-                        <div className="glass w-full rounded-3xl p-3 md:p-6">
-                            <h3 className="text-2xl font-black text-white mb-4 md:mb-8 uppercase tracking-widest border-b border-white/10 pb-2 md:pb-4 text-center">{t('podium.matchStatistics')}</h3>
+                        <div className="glass w-full rounded-xl p-3 md:p-6">
+                            <h3 className="text-2xl font-black tracking-[-0.02em] text-sign-white mb-4 md:mb-8 border-b-2 border-sign-white/30 pb-2 md:pb-4 text-center">{t('podium.matchStatistics')}</h3>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-6">
                                 {stats.map((player) => (
-                                    <div key={player.id} className="glass-inset p-3 md:p-6 rounded-2xl flex flex-col gap-4">
+                                    <div key={player.id} className="glass-inset p-3 md:p-6 rounded-xl flex flex-col gap-4">
                                         {/* Header: Rank & Name */}
-                                        <div className="flex justify-between items-center border-b border-white/10 pb-2 md:pb-4">
+                                        <div className="flex justify-between items-center border-b border-sign-white/30 pb-2 md:pb-4">
                                             <div className="flex items-center gap-3">
-                                                <span className="text-2xl font-black text-slate-600">#{player.rank}</span>
-                                                <span className="font-bold text-xl text-indigo-300">{player.name}</span>
+                                                <span className="text-2xl font-black text-slate-300">#{player.rank}</span>
+                                                <span className="font-bold text-xl text-sign-white">{player.name}</span>
                                             </div>
-                                            <span className="bg-indigo-500 px-4 py-1 rounded-lg text-lg font-bold text-white">{t('podium.points', { score: player.score })}</span>
+                                            <span className="bg-sign-white text-sign-blue px-4 py-1 rounded-md text-lg font-black">{t('podium.points', { score: player.score })}</span>
                                         </div>
 
                                         {/* Stats Grid */}
                                         {votingMode === 'scale' ? (
                                             <div className="grid grid-cols-3 gap-3">
                                                 {/* Total rating (= score) */}
-                                                <div className="bg-white/5 p-3 rounded-xl flex flex-col items-center h-full">
-                                                    <span className="text-[10px] text-slate-400 uppercase font-bold text-center leading-tight shrink-0">{t('podium.totalRating')}</span>
+                                                <div className="bg-white/5 p-3 rounded-lg flex flex-col items-center h-full">
+                                                    <span className="text-[10px] text-slate-300 uppercase font-bold text-center leading-tight shrink-0">{t('podium.totalRating')}</span>
                                                     <div className="flex-1 flex items-center justify-center w-full">
-                                                        <span className="text-xl font-medium text-indigo-400 leading-none">{player.scaleTotal || 0}</span>
+                                                        <span className="text-xl font-medium text-sign-white leading-none">{player.scaleTotal || 0}</span>
                                                     </div>
                                                 </div>
                                                 {/* Average rating */}
-                                                <div className="bg-white/5 p-3 rounded-xl flex flex-col items-center h-full">
-                                                    <span className="text-[10px] text-slate-400 uppercase font-bold text-center leading-tight shrink-0">{t('podium.avgRating')}</span>
+                                                <div className="bg-white/5 p-3 rounded-lg flex flex-col items-center h-full">
+                                                    <span className="text-[10px] text-slate-300 uppercase font-bold text-center leading-tight shrink-0">{t('podium.avgRating')}</span>
                                                     <div className="flex-1 flex items-center justify-center w-full">
                                                         <span className={`text-xl font-medium leading-none ${player.scaleAvg >= 7 ? 'text-green-400' : player.scaleAvg >= 4 ? 'text-yellow-400' : 'text-red-400'}`}>{player.scaleAvg.toFixed(1)}</span>
                                                     </div>
                                                 </div>
                                                 {/* Ratings received */}
-                                                <div className="bg-white/5 p-3 rounded-xl flex flex-col items-center h-full">
-                                                    <span className="text-[10px] text-slate-400 uppercase font-bold text-center leading-tight shrink-0">{t('podium.ratingsReceived')}</span>
+                                                <div className="bg-white/5 p-3 rounded-lg flex flex-col items-center h-full">
+                                                    <span className="text-[10px] text-slate-300 uppercase font-bold text-center leading-tight shrink-0">{t('podium.ratingsReceived')}</span>
                                                     <div className="flex-1 flex items-center justify-center w-full">
                                                         <span className="text-xl font-medium leading-none">{player.scaleCount || 0}</span>
                                                     </div>
@@ -592,24 +596,24 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                             <div className={`grid ${gameMode === 'bingo' ? 'grid-cols-4' : 'grid-cols-3'} gap-3`}>
                                                 {/* Bingos */}
                                                 {gameMode === 'bingo' && (
-                                                    <div className="bg-white/5 p-3 rounded-xl flex flex-col items-center h-full">
-                                                        <span className="text-[10px] text-slate-400 uppercase font-bold text-center leading-tight shrink-0">{t('podium.bingos')}</span>
+                                                    <div className="bg-white/5 p-3 rounded-lg flex flex-col items-center h-full">
+                                                        <span className="text-[10px] text-slate-300 uppercase font-bold text-center leading-tight shrink-0">{t('podium.bingos')}</span>
                                                         <div className="flex-1 flex items-center justify-center w-full">
-                                                            <span className="text-xl font-medium text-yellow-400 leading-none">{player.bingos || 0}</span>
+                                                            <span className="text-xl font-medium text-sign-yellow leading-none">{player.bingos || 0}</span>
                                                         </div>
                                                     </div>
                                                 )}
                                                 {/* Approved Words */}
-                                                <div className="bg-white/5 p-3 rounded-xl flex flex-col items-center h-full">
-                                                    <span className="text-[10px] text-slate-400 uppercase font-bold text-center leading-tight shrink-0">{t('podium.approvedWords')}</span>
+                                                <div className="bg-white/5 p-3 rounded-lg flex flex-col items-center h-full">
+                                                    <span className="text-[10px] text-slate-300 uppercase font-bold text-center leading-tight shrink-0">{t('podium.approvedWords')}</span>
                                                     <div className="flex-1 flex items-center justify-center w-full">
                                                         <span className="text-xl font-medium leading-none">{player.totalFound || 0}</span>
                                                     </div>
                                                 </div>
                                                 {/* Mini Bingo Board */}
                                                 {gameMode === 'bingo' ? (
-                                                    <div className="relative group bg-white/5 p-3 rounded-xl flex flex-col items-center justify-center">
-                                                        <span className="text-[10px] text-slate-400 uppercase font-bold mb-2 text-center">{t('podium.bingoBoard')}</span>
+                                                    <div className="relative group bg-white/5 p-3 rounded-lg flex flex-col items-center justify-center">
+                                                        <span className="text-[10px] text-slate-300 uppercase font-bold mb-2 text-center">{t('podium.bingoBoard')}</span>
                                                         <div
                                                             className="grid gap-1"
                                                             style={{
@@ -617,12 +621,12 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                             }}
                                                         >
                                                             {player.gridStatus?.map((status: number, idx: number) => (
-                                                                <div key={idx} className={`w-2 h-2 rounded-sm ${status === 3 ? 'bg-yellow-400  z-10' : status === 1 ? 'bg-green-500 ' : status === 2 ? 'bg-red-500 ' : 'bg-slate-700'}`} />
+                                                                <div key={idx} className={`w-2 h-2 rounded-sm ${status === 3 ? 'bg-sign-yellow z-10' : status === 1 ? 'bg-green-500' : status === 2 ? 'bg-red-500' : 'bg-slate-700'}`} />
                                                             ))}
                                                         </div>
 
                                                         {/* --- HOVER OVERLAY --- */}
-                                                        <div className="glass-dark absolute bottom-full mb-3 left-1/2 -translate-x-1/2 hidden group-hover:flex z-50 w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] p-3 !border-indigo-400/50 rounded-xl pointer-events-none flex-col">
+                                                        <div className="glass-dark absolute bottom-full mb-3 left-1/2 -translate-x-1/2 hidden group-hover:flex z-50 w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] p-3 rounded-xl pointer-events-none flex-col">
                                                             <div
                                                                 className="grid gap-1.5 flex-1"
                                                                 style={{
@@ -632,11 +636,11 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                             >
                                                                 {player.bingoBoard?.map((word: string, idx: number) => {
                                                                     const status = player.gridStatus[idx];
-                                                                    let styleClass = 'bg-slate-800 text-slate-400 border-slate-700';
+                                                                    let styleClass = 'bg-slate-800 text-slate-300 border-slate-700';
 
-                                                                    if (status === 3) styleClass = 'bg-yellow-900/40 text-yellow-400 border-yellow-500/50  font-bold';
-                                                                    else if (status === 1) styleClass = 'bg-green-900/30 text-green-400 border-green-500/40';
-                                                                    else if (status === 2) styleClass = 'bg-red-900/20 text-red-500 border-red-500/30 opacity-60';
+                                                                    if (status === 3) styleClass = 'bg-sign-yellow text-[#111] border-sign-yellow font-bold';
+                                                                    else if (status === 1) styleClass = 'bg-sign-green text-sign-white border-sign-white/60';
+                                                                    else if (status === 2) styleClass = 'bg-red-900/30 text-red-400 border-red-500/40 opacity-70';
 
                                                                     return (
                                                                         <div key={idx} className={`text-[9px] sm:text-[11px] flex items-center justify-center text-center p-1.5 rounded-lg border overflow-hidden hyphens-auto break-all leading-tight h-full w-full ${styleClass}`}>
@@ -646,29 +650,29 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                                 })}
                                                             </div>
 
-                                                            {/* Pfeil-Icon unten */}
-                                                            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-slate-900 border-b border-r border-indigo-500/50 rotate-45"></div>
+                                                            {/* Arrow pointing down at the board */}
+                                                            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-slate-900 border-b border-r border-sign-white/50 rotate-45"></div>
                                                         </div>
                                                     </div>
                                                 ) : (
-                                                    <div className="bg-white/5 p-3 rounded-xl flex flex-col items-center h-full">
-                                                        <span className="text-[10px] text-slate-400 uppercase font-bold mb-1 text-center">{t('podium.approveRate')}</span>
+                                                    <div className="bg-white/5 p-3 rounded-lg flex flex-col items-center h-full">
+                                                        <span className="text-[10px] text-slate-300 uppercase font-bold mb-1 text-center">{t('podium.approveRate')}</span>
                                                         <span className={`text-xl font-medium ${player.communityApproval >= 75 ? 'text-green-400' : player.communityApproval >= 50 ? 'text-yellow-400' : 'text-red-400'}`}>{player.communityApproval}%</span>
                                                     </div>
                                                 )}
 
                                                 {/* Hype */}
-                                                <div className="bg-white/5 p-3 rounded-xl flex flex-col items-center h-full">
-                                                    <span className="text-[10px] text-slate-400 uppercase font-bold text-center leading-tight shrink-0">{t('podium.bonus')}</span>
+                                                <div className="bg-white/5 p-3 rounded-lg flex flex-col items-center h-full">
+                                                    <span className="text-[10px] text-slate-300 uppercase font-bold text-center leading-tight shrink-0">{t('podium.bonus')}</span>
                                                     <div className="flex-1 flex items-center justify-center w-full">
-                                                        <span className="text-xl font-medium text-amber-400 leading-none">{player.totalHype || 0}</span>
+                                                        <span className="text-xl font-medium text-sign-white leading-none">{player.totalHype || 0}</span>
                                                     </div>
                                                 </div>
 
-                                                <div className={`bg-white/5 p-3 rounded-xl flex flex-col ${gameMode === 'bingo' ? 'col-span-4' : 'col-span-3'}`}>
-                                                    <span className="text-xs text-slate-400 uppercase font-bold mb-2">{t('podium.totalVotesReceived')}</span>
+                                                <div className={`bg-white/5 p-3 rounded-lg flex flex-col ${gameMode === 'bingo' ? 'col-span-4' : 'col-span-3'}`}>
+                                                    <span className="text-xs text-slate-300 uppercase font-bold mb-2">{t('podium.totalVotesReceived')}</span>
                                                     <div className="flex items-center gap-4">
-                                                        <div className="flex-1 h-3 bg-white/10 rounded-full overflow-hidden flex">
+                                                        <div className="flex-1 h-3 bg-white/10 rounded-md overflow-hidden flex">
                                                             <div
                                                                 className="bg-green-500 h-full"
                                                                 style={{
@@ -684,7 +688,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                         </div>
                                                         <div className="flex gap-3 text-sm font-bold">
                                                             <span className="text-green-500">{t('podium.yesCount', { count: player.totalYes })}</span>
-                                                            <span className="text-slate-500">|</span>
+                                                            <span className="text-slate-300">|</span>
                                                             <span className="text-red-500">{t('podium.noCount', { count: player.totalNo })}</span>
                                                         </div>
                                                     </div>
@@ -719,7 +723,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     else window.location.href = '/community/create'; // blocked anyway → same tab
                                 });
                             }}
-                            className="glass press text-white font-bold py-3 px-8 rounded-lg uppercase text-sm tracking-wide"
+                            className="press border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors font-bold py-3 px-8 rounded-lg uppercase text-sm"
                         >
                             {t('community.createFromGame')}
                         </button>
@@ -734,7 +738,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     const { data, error } = await supabase.rpc('set_game_status', { p_game_id: gameId, p_host_id: hostToken, p_status: 'lobby' });
                                     if (error || (data && data.success === false)) console.error('Error returning to lobby:', error || data?.error);
                                 }}
-                                className="btn-sheen press bg-violet-500 text-white font-bold py-3 px-8 rounded-lg uppercase text-sm tracking-wide"
+                                className="press bg-sign-yellow text-[#111] hover:brightness-110 font-black py-3 px-8 rounded-lg uppercase text-sm"
                             >
                                 {t('podium.backToLobby')}
                             </button>
@@ -742,7 +746,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
 
                         {/* Non-hosts can't restart the lobby, so give them a way out instead. */}
                         {!isHost && (
-                            <button type="button" onClick={() => router.push('/')} className="glass press text-white font-bold py-3 px-8 rounded-lg uppercase text-sm tracking-wide">
+                            <button type="button" onClick={() => router.push('/')} className="press border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors font-bold py-3 px-8 rounded-lg uppercase text-sm">
                                 {t('sidebar.leaveLobby')}
                             </button>
                         )}

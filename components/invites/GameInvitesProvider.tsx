@@ -106,13 +106,13 @@ function ActiveProvider({ children }: { children: React.ReactNode }) {
                                 toast.dismiss(tt.id);
                                 join(invite);
                             }}
-                            className="press shrink-0 rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white"
+                            className="press shrink-0 rounded-lg bg-sign-yellow px-3 py-1.5 text-xs font-black uppercase tracking-wide text-[#111] hover:brightness-105"
                         >
                             {t('invites.join')}
                         </button>
                     </div>
                 ),
-                { duration: 15000, icon: <FaGamepad className="text-indigo-400" /> },
+                { duration: 15000, icon: <FaGamepad className="text-sign-yellow" /> },
             );
         },
         [join, t],

@@ -103,7 +103,7 @@ export default function PresetExportTool() {
             <Centered>
                 <div className="w-full max-w-md">
                     <AuthGate>
-                        <p className="text-sm text-emerald-300">{t('community.signedIn')}</p>
+                        <p className="text-sm text-sign-white">{t('community.signedIn')}</p>
                     </AuthGate>
                 </div>
             </Centered>
@@ -120,12 +120,12 @@ export default function PresetExportTool() {
         );
 
     return (
-        <main className="min-h-dvh bg-slate-900 px-4 py-8 text-white">
+        <main className="min-h-dvh bg-slate-900 px-4 py-8 text-sign-white">
             <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
-                <h1 className="text-2xl font-bold text-indigo-300">Boundary Preset Export</h1>
-                <p className="text-xs text-slate-500">
-                    Draw and close one or more areas on the map, name the preset, pick its dropdown group, then paste the snippet inside the top-level braces of <code className="text-slate-400">scripts/manual_overrides.json</code> (comma-separated) and re-run <code className="text-slate-400">getProcessedCountryBorders.py</code>. A key matching an existing preset (e.g. <code className="text-slate-400">Europe</code> — mind the exact spelling, <code className="text-slate-400">North_America</code>{' '}
-                    not <code className="text-slate-400">North-America</code>) replaces it; a new key adds a brand-new preset filed under the chosen group. Name everything in English — the script translates it into all UI languages via DeepL (set <code className="text-slate-400">DEEPL_API_KEY</code> when running it). Keep every area within ±180° longitude — for Antarctica-style shapes, close along the bottom instead of looping around the pole.
+                <h1 className="text-2xl font-bold text-sign-white">Boundary Preset Export</h1>
+                <p className="text-xs text-slate-300">
+                    Draw and close one or more areas on the map, name the preset, pick its dropdown group, then paste the snippet inside the top-level braces of <code className="text-slate-300">scripts/manual_overrides.json</code> (comma-separated) and re-run <code className="text-slate-300">getProcessedCountryBorders.py</code>. A key matching an existing preset (e.g. <code className="text-slate-300">Europe</code> — mind the exact spelling, <code className="text-slate-300">North_America</code>{' '}
+                    not <code className="text-slate-300">North-America</code>) replaces it; a new key adds a brand-new preset filed under the chosen group. Name everything in English — the script translates it into all UI languages via DeepL (set <code className="text-slate-300">DEEPL_API_KEY</code> when running it). Keep every area within ±180° longitude — for Antarctica-style shapes, close along the bottom instead of looping around the pole.
                 </p>
 
                 <LobbyMap
@@ -141,8 +141,8 @@ export default function PresetExportTool() {
                 />
 
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <input type="text" value={presetKey} onChange={(e) => setPresetKey(e.target.value)} placeholder="Preset key, e.g. Europe or North_America" className="flex-1 rounded-xl border border-slate-600 bg-slate-900 p-3 text-white outline-none focus:border-indigo-500" />
-                    <select value={presetGroup} onChange={(e) => setPresetGroup(e.target.value)} className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-white outline-none focus:border-indigo-500" aria-label="Dropdown group">
+                    <input type="text" value={presetKey} onChange={(e) => setPresetKey(e.target.value)} placeholder="Preset key, e.g. Europe or North_America" className="flex-1 rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-sign-yellow" />
+                    <select value={presetGroup} onChange={(e) => setPresetGroup(e.target.value)} className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-sign-yellow" aria-label="Dropdown group">
                         {PRESET_GROUPS.map((g) => (
                             <option key={g} value={g}>
                                 {g}
@@ -150,13 +150,13 @@ export default function PresetExportTool() {
                         ))}
                         <option value={CUSTOM_GROUP}>Custom…</option>
                     </select>
-                    {presetGroup === CUSTOM_GROUP && <input type="text" value={customGroup} onChange={(e) => setCustomGroup(e.target.value)} placeholder="New group name" className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-white outline-none focus:border-indigo-500" aria-label="Custom group name" />}
-                    <button type="button" onClick={copySnippet} disabled={!snippet} className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-indigo-500 disabled:opacity-50">
+                    {presetGroup === CUSTOM_GROUP && <input type="text" value={customGroup} onChange={(e) => setCustomGroup(e.target.value)} placeholder="New group name" className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-sign-yellow" aria-label="Custom group name" />}
+                    <button type="button" onClick={copySnippet} disabled={!snippet} className="flex items-center justify-center gap-2 rounded-xl border-2 border-sign-white bg-sign-blue px-4 py-3 text-sm font-bold uppercase text-sign-white transition-colors hover:brightness-110 disabled:opacity-50">
                         <FaCopy /> Copy snippet ({exportedAreas.length} area{exportedAreas.length === 1 ? '' : 's'})
                     </button>
                 </div>
 
-                {snippet ? <pre className="max-h-72 overflow-auto rounded-xl border border-slate-700 bg-slate-950 p-4 text-xs text-slate-300">{snippet}</pre> : <p className="text-xs text-slate-600">{exportedAreas.length === 0 ? 'No closed areas drawn yet.' : 'Enter a preset key to build the snippet.'}</p>}
+                {snippet ? <pre className="max-h-72 overflow-auto rounded-xl border border-slate-700 bg-slate-950 p-4 text-xs text-slate-300">{snippet}</pre> : <p className="text-xs text-slate-300">{exportedAreas.length === 0 ? 'No closed areas drawn yet.' : 'Enter a preset key to build the snippet.'}</p>}
             </div>
         </main>
     );

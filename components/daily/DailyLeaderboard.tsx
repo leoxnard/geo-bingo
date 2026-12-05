@@ -15,8 +15,6 @@ import type { DailyLeaderboardEntry } from '@/components/utils/types';
 import { formatDuration, getDailyLeaderboard } from '@/lib/daily';
 import { useT } from '@/lib/i18n/I18nProvider';
 
-const medal = (rank: number) => (rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `${rank}`);
-
 export default function DailyLeaderboard({ date, refreshKey = 0 }: { date: string; refreshKey?: number }) {
     const { t } = useT();
     const [entries, setEntries] = useState<DailyLeaderboardEntry[] | null>(null);
@@ -31,18 +29,18 @@ export default function DailyLeaderboard({ date, refreshKey = 0 }: { date: strin
         };
     }, [date, refreshKey]);
 
-    if (entries === null) return <p className="text-slate-400 text-sm">{t('common.loading')}</p>;
-    if (entries.length === 0) return <p className="text-slate-400 text-sm">{t('daily.noEntries')}</p>;
+    if (entries === null) return <p className="text-sign-white/85 text-sm">{t('common.loading')}</p>;
+    if (entries.length === 0) return <p className="text-sign-white/85 text-sm">{t('daily.noEntries')}</p>;
 
     return (
         <ol className="flex flex-col gap-1">
             {entries.map((e) => {
                 const mine = e.mine;
                 return (
-                    <li key={`${e.rank}-${e.name}-${e.created_at}`} className={`flex items-center gap-3 rounded-lg px-3 py-2 ${mine ? 'glass-inset ring-1 ring-indigo-400/50' : 'glass-inset'}`}>
-                        <span className="w-7 text-center text-sm font-bold text-slate-300">{medal(e.rank)}</span>
-                        <span className="flex-1 truncate font-medium text-white">{e.name}</span>
-                        <span className="font-mono text-sm tabular-nums text-indigo-300">{formatDuration(e.duration_ms)}</span>
+                    <li key={`${e.rank}-${e.name}-${e.created_at}`} className={`flex items-center gap-3 rounded-md px-3 py-2 ${mine ? 'bg-sign-white text-sign-blue' : 'glass-inset text-sign-white'}`}>
+                        <span className="w-7 text-center text-base font-black">{e.rank}</span>
+                        <span className="flex-1 truncate font-bold">{e.name}</span>
+                        <span className="font-mono text-sm font-bold tabular-nums">{formatDuration(e.duration_ms)}</span>
                     </li>
                 );
             })}

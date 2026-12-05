@@ -57,7 +57,7 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
             <GameInvitesButton />
 
             <div ref={ref} className="relative">
-                <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="dialog" aria-expanded={open} aria-label={t('options.title')} className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-800/70 hover:text-white">
+                <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="dialog" aria-expanded={open} aria-label={t('options.title')} className="rounded-lg p-2 text-sign-white/85 transition-colors hover:bg-sign-white hover:text-sign-blue">
                     <FaCog size={18} />
                 </button>
 
@@ -69,7 +69,7 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
                     player profiles are switched off. */}
                     <div className="mb-4">
                         {FEATURES.playerProfiles ? (
-                            <Link href="/account" onClick={() => setOpen(false)} className="glass press inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-white">
+                            <Link href="/account" onClick={() => setOpen(false)} className="press inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
                                 <FaUserCircle /> {user ? displayNameFor(user) : t('community.signIn')}
                             </Link>
                         ) : (
@@ -78,13 +78,13 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
                     </div>
 
                     {/* UI language */}
-                    <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-slate-400">{t('options.language')}</p>
+                    <p className="mb-1.5 text-xs font-bold uppercase text-sign-white/85">{t('options.language')}</p>
                     <div className="mb-4 flex flex-col gap-1">
                         {LOCALE_CODES.map((code) => {
                             const item = LOCALES[code];
                             const selected = code === locale;
                             return (
-                                <button key={code} type="button" aria-pressed={selected} onClick={() => setLocale(code)} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-white/10 ${selected ? 'bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]' : 'text-slate-300'}`}>
+                                <button key={code} type="button" aria-pressed={selected} onClick={() => setLocale(code)} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors ${selected ? 'bg-sign-white font-bold text-sign-blue' : 'text-sign-white hover:bg-sign-white/15'}`}>
                                     <span className="text-base leading-none">{item.flag}</span>
                                     <span>{item.label}</span>
                                 </button>
@@ -93,11 +93,11 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
                     </div>
 
                     {/* Audio volume */}
-                    <label htmlFor="options-volume" className="mb-1.5 flex items-center justify-between text-xs font-bold uppercase tracking-wide text-slate-400">
+                    <label htmlFor="options-volume" className="mb-1.5 flex items-center justify-between text-xs font-bold uppercase text-sign-white/85">
                         <span>{t('options.volume')}</span>
-                        <span className="text-slate-500">{volumePct}%</span>
+                        <span>{volumePct}%</span>
                     </label>
-                    <input id="options-volume" type="range" min={0} max={100} value={volumePct} onChange={(e) => setSetting('volume', Number(e.target.value) / 100)} className="w-full accent-indigo-500" />
+                    <input id="options-volume" type="range" min={0} max={100} value={volumePct} onChange={(e) => setSetting('volume', Number(e.target.value) / 100)} className="w-full accent-sign-yellow" />
                 </div>
             </div>
         </div>

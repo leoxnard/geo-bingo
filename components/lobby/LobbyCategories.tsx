@@ -134,17 +134,17 @@ const CategoryItem = ({ initialValue, index, gameMode, draggedIndex, gridSize, v
                 onDragStart={(e) => onDragStart(e, index)}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => onDrop(e, index)}
-                className={`relative flex flex-col rounded-lg text-center min-h-[80px] overflow-hidden transition-all focus-within:ring-1 focus-within:ring-indigo-500
-                    ${currentValue ? 'glass cursor-grab active:cursor-grabbing hover:brightness-125' : 'glass-inset border-dashed border-white/15 text-slate-500'}
-                    ${draggedIndex === index ? 'opacity-50 scale-95 ring-1 ring-indigo-500' : ''}
+                className={`relative flex flex-col rounded-lg text-center min-h-[80px] overflow-hidden transition-all focus-within:ring-1 focus-within:ring-sign-yellow
+                    ${currentValue ? 'glass cursor-grab active:cursor-grabbing hover:brightness-125' : 'bg-black/25 border-2 border-dashed border-sign-white/50 text-sign-white/70'}
+                    ${draggedIndex === index ? 'opacity-50 scale-95 ring-1 ring-sign-yellow' : ''}
                 `}
             >
                 {/* Top part */}
                 <div className="flex w-full bg-white/[0.04] border-b border-white/10 shrink-0">
-                    <button type="button" onClick={() => onRemove(index)} disabled={!currentValue} className={`flex-1 flex justify-center items-center py-1.5 text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors ${!currentValue ? 'opacity-0 hover:bg-transparent' : ''}`} title={t('cat.remove')}>
+                    <button type="button" onClick={() => onRemove(index)} disabled={!currentValue} className={`flex-1 flex justify-center items-center py-1.5 text-sign-white hover:bg-red-600 transition-colors ${!currentValue ? 'opacity-0 hover:bg-transparent' : ''}`} title={t('cat.remove')}>
                         <CiCircleRemove size={18} />
                     </button>
-                    <button type="button" onClick={() => onRandomize(index)} className="flex-1 flex justify-center items-center py-1.5 text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10 border-l border-white/10 transition-colors" title={t('cat.randomizeWord')}>
+                    <button type="button" onClick={() => onRandomize(index)} className="flex-1 flex justify-center items-center py-1.5 text-sign-white hover:bg-sign-white/15 border-l border-white/10 transition-colors" title={t('cat.randomizeWord')}>
                         <CiCircleQuestion size={18} />
                     </button>
                 </div>
@@ -163,7 +163,7 @@ const CategoryItem = ({ initialValue, index, gameMode, draggedIndex, gridSize, v
                             if (e.key === 'Enter') e.currentTarget.blur();
                         }}
                         placeholder={t('cat.emptyInput')}
-                        className={`w-full bg-transparent text-white text-center outline-none placeholder:text-slate-500/50 italic font-medium ${getTextSize(gameMode, gridSize)}`}
+                        className={`w-full bg-transparent text-sign-white text-center outline-none placeholder:text-sign-white/50 italic font-medium ${getTextSize(gameMode, gridSize)}`}
                     />
                 </div>
             </div>
@@ -175,8 +175,8 @@ const CategoryItem = ({ initialValue, index, gameMode, draggedIndex, gridSize, v
     // horizontal row. Reordering is bingo-only, so list rows are not draggable.
     return (
         <div
-            className={`group relative flex items-center gap-1 rounded-xl overflow-hidden h-[46px] pr-1.5 transition-all focus-within:ring-1 focus-within:ring-indigo-500
-                ${currentValue ? 'glass hover:brightness-125' : 'glass-inset border-dashed border-white/15'}
+            className={`group relative flex items-center gap-1 rounded-xl overflow-hidden h-[46px] pr-1.5 transition-all focus-within:ring-1 focus-within:ring-sign-yellow
+                ${currentValue ? 'glass hover:brightness-125' : 'bg-black/25 border-2 border-dashed border-sign-white/50'}
             `}
         >
             <input
@@ -191,29 +191,22 @@ const CategoryItem = ({ initialValue, index, gameMode, draggedIndex, gridSize, v
                     if (e.key === 'Enter') e.currentTarget.blur();
                 }}
                 placeholder={t('cat.emptyCategoryInput')}
-                className="flex-1 min-w-0 bg-transparent text-white outline-none placeholder:text-slate-500/50 italic font-medium px-4 h-full"
+                className="flex-1 min-w-0 bg-transparent text-sign-white outline-none placeholder:text-sign-white/50 italic font-medium px-4 h-full"
             />
 
             {/* Floating edge-lit icon buttons — softer and airier than a solid tray. */}
             <div className="flex shrink-0 items-center gap-1">
-                {/* <button type="button" onClick={() => onRandomize(index)} className="flex items-center justify-center h-9 w-9 rounded-lg text-indigo-400 hover:text-indigo-300 hover:bg-white/10 hover:scale-105 active:scale-95 transition-all" title={t('cat.randomizeWord')}>
+                {/* <button type="button" onClick={() => onRandomize(index)} className="flex items-center justify-center h-9 w-9 rounded-lg text-sign-white hover:bg-white/10 transition-all" title={t('cat.randomizeWord')}>
                     <CiCircleQuestion size={22} />
                 </button> */}
                 {/* Mixed mode only: flip this one category between yes/no and 0–10. */}
                 {voteMode !== null && (
-                    <button
-                        type="button"
-                        onClick={() => onToggleVoteMode(index)}
-                        disabled={!currentValue}
-                        className={'flex items-center justify-center h-9 w-9 rounded-lg transition-all hover:bg-white/10 hover:scale-105 active:scale-95 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:scale-100 text-slate-400 hover:text-white'}
-                        title={voteMode === 'scale' ? t('cat.voteModeScale') : t('cat.voteModeYesNo')}
-                        aria-label={voteMode === 'scale' ? t('cat.voteModeScale') : t('cat.voteModeYesNo')}
-                    >
+                    <button type="button" onClick={() => onToggleVoteMode(index)} disabled={!currentValue} className={'flex items-center justify-center h-9 w-9 rounded-lg transition-all hover:bg-white/10  disabled:opacity-30 disabled:hover:bg-transparent text-sign-white/85 hover:text-sign-white'} title={voteMode === 'scale' ? t('cat.voteModeScale') : t('cat.voteModeYesNo')} aria-label={voteMode === 'scale' ? t('cat.voteModeScale') : t('cat.voteModeYesNo')}>
                         {/* {voteMode === 'scale' ? <FaSlidersH size={14} /> : <FaRegThumbsUp size={14} />} */}
                         <MaskIcon name={voteMode === 'scale' ? 'lines.measurement.horizontal.aligned.bottom' : 'hand.thumbsdown.hand.thumbsup'} className="h-5 w-5" />
                     </button>
                 )}
-                <button type="button" onClick={() => onRemove(index)} className="flex items-center justify-center h-9 w-9 rounded-lg text-red-400 hover:text-red-300 hover:bg-white/10 hover:scale-105 active:scale-95 transition-all" title={t('cat.remove')}>
+                <button type="button" onClick={() => onRemove(index)} className="flex items-center justify-center h-9 w-9 rounded-lg text-sign-white hover:bg-red-600  transition-all" title={t('cat.remove')}>
                     <CiCircleRemove size={22} />
                 </button>
             </div>
@@ -947,7 +940,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
     };
 
     return (
-        <div className="glass p-6 rounded-2xl flex-1 h-fit">
+        <div className="glass p-6 rounded-xl flex-1 h-fit">
             {showSourceSwitcher && (
                 <MultiToggleButton
                     title={t('cat.sourceTitle')}
@@ -966,8 +959,8 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
 
             {effectiveSource === 'ai' && (
                 <div className="py-3 border-t border-white/10">
-                    <label className="flex justify-between font-bold mb-2 text-xl text-slate-300">{t('cat.customPrompt')}</label>
-                    <textarea value={customPrompt} onChange={(e) => setCustomPrompt(e.target.value)} placeholder={isHost ? t('cat.customPromptPlaceholderHost') : t('cat.customPromptPlaceholderWaiting')} className="w-full px-3 py-2 glass-inset rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" rows={2} disabled={!isHost || isGenerating} />
+                    <label className="flex justify-between font-black tracking-[-0.02em] mb-2 text-xl text-sign-white">{t('cat.customPrompt')}</label>
+                    <textarea value={customPrompt} onChange={(e) => setCustomPrompt(e.target.value)} placeholder={isHost ? t('cat.customPromptPlaceholderHost') : t('cat.customPromptPlaceholderWaiting')} className="w-full px-3 py-2 glass-inset rounded-lg text-sign-white placeholder-sign-white/60 focus:outline-none focus:ring-2 focus:ring-sign-yellow resize-none" rows={2} disabled={!isHost || isGenerating} />
                     {/* Only offered when the map actually has context to give: a starting
                         point, or boundaries that came from a named preset. */}
                     {locationContextAvailable && (
@@ -1003,7 +996,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
 
             {isGeneratedSource && isHost && (
                 <div className="flex items-center justify-center pt-3">
-                    <button onClick={handleGenerate} disabled={!isHost || isGenerating} className={`px-4 py-2 rounded-lg font-medium transition-all ${isGenerating ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-indigo-500 text-white  focus:outline-none focus:ring-2 focus:ring-indigo-400'}`}>
+                    <button onClick={handleGenerate} disabled={!isHost || isGenerating} className={`px-4 py-2 rounded-lg font-medium transition-all ${isGenerating ? 'glass-inset text-sign-white/70 cursor-not-allowed' : 'press bg-sign-white text-sign-blue font-black hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-sign-yellow'}`}>
                         {isGenerating ? t('common.generating') : categoriesGenerated ? t('cat.regenerate') : t('cat.generate')}
                     </button>
                 </div>
@@ -1011,12 +1004,12 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
 
             {(effectiveSource === 'manual' || (isGeneratedSource && categoriesGenerated)) && (
                 <>
-                    <h3 className={`text-xl font-bold mb-4 text-slate-300 flex justify-between items-center transition-all ${effectiveSource === 'manual' && showSourceSwitcher ? 'pt-4 border-t border-white/10' : ''}`}>
+                    <h3 className={`text-xl font-black tracking-[-0.02em] mb-4 text-sign-white flex justify-between items-center transition-all ${effectiveSource === 'manual' && showSourceSwitcher ? 'pt-4 border-t border-white/10' : ''}`}>
                         <span>{t('cat.title')}</span>
                         <div className="flex items-center">
-                            <span className={`text-sm font-normal ${filledCategoryCount === 0 || (gameMode === 'bingo' && filledCategoryCount < gridSize * gridSize) ? 'text-red-400' : 'text-slate-400'} glass-inset px-3 py-1 rounded-full`}>{gameMode === 'bingo' ? `${Math.min(filledCategoryCount, gridSize * gridSize)} / ${gridSize * gridSize}` : t('cat.wordsCount', { count: filledCategoryCount })}</span>
+                            <span className={`text-sm font-normal ${filledCategoryCount === 0 || (gameMode === 'bingo' && filledCategoryCount < gridSize * gridSize) ? 'text-sign-yellow font-bold' : 'text-sign-white/85'} glass-inset px-3 py-1 rounded-md`}>{gameMode === 'bingo' ? `${Math.min(filledCategoryCount, gridSize * gridSize)} / ${gridSize * gridSize}` : t('cat.wordsCount', { count: filledCategoryCount })}</span>
                             {isHost && (
-                                <button type="button" onClick={clearCategories} className="glass press text-xs font-bold text-slate-400 hover:text-white px-3 py-1 rounded-full ml-2 transition-colors">
+                                <button type="button" onClick={clearCategories} className="glass press text-xs font-bold text-sign-white/85 hover:text-sign-white px-3 py-1 rounded-md ml-2 transition-colors">
                                     {t('cat.clear')}
                                 </button>
                             )}
@@ -1025,10 +1018,10 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
 
                     {isHost && (
                         <div className="grid grid-cols-2 gap-3 mb-4">
-                            <button title={t('cat.remove')} type="button" onClick={gameMode === 'bingo' ? minusOneGridSize : minusOneListCategory} disabled={gameMode === 'bingo' ? gridSize <= 2 : localCategories.length <= 0} className="press flex items-center justify-center p-2 rounded-lg border border-dashed text-indigo-400 border-indigo-500/50 disabled:border-white/10 disabled:text-slate-500 disabled:opacity-60 hover:bg-white/5 transition-colors">
+                            <button title={t('cat.remove')} type="button" onClick={gameMode === 'bingo' ? minusOneGridSize : minusOneListCategory} disabled={gameMode === 'bingo' ? gridSize <= 2 : localCategories.length <= 0} className="press flex items-center justify-center p-2 rounded-lg border border-dashed text-sign-white border-sign-white/60 disabled:border-white/10 disabled:text-sign-white/70 disabled:opacity-60 hover:bg-white/5 transition-colors">
                                 <CiCircleMinus size={24} />
                             </button>
-                            <button title={t('cat.add')} type="button" onClick={gameMode === 'bingo' ? plusOneGridSize : plusOneListCategory} disabled={gameMode === 'bingo' && gridSize >= maxGridSize} className="press flex items-center justify-center p-2 rounded-lg border border-dashed text-indigo-400 border-indigo-500/50 disabled:border-white/10 disabled:text-slate-500 disabled:opacity-60 hover:bg-white/5 transition-colors">
+                            <button title={t('cat.add')} type="button" onClick={gameMode === 'bingo' ? plusOneGridSize : plusOneListCategory} disabled={gameMode === 'bingo' && gridSize >= maxGridSize} className="press flex items-center justify-center p-2 rounded-lg border border-dashed text-sign-white border-sign-white/60 disabled:border-white/10 disabled:text-sign-white/70 disabled:opacity-60 hover:bg-white/5 transition-colors">
                                 <CiCirclePlus size={24} />
                             </button>
                         </div>
@@ -1050,7 +1043,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                     {localCategories.map((cat, i) => (
                                         <CategoryItem key={`cat-list-${i}`} initialValue={cat} index={i} gameMode={gameMode} draggedIndex={draggedIndex} gridSize={gridSize} voteMode={showPerCategoryVoteMode ? (isScaleCategory(votingMode, categoryVoteModes, cat) ? 'scale' : 'yes_no') : null} onToggleVoteMode={toggleCategoryVoteMode} onSave={handleCategorySave} onRemove={removeCategoryIndex} onRandomize={randomizeSingle} onDragStart={handleDragStart} onDrop={handleDrop} />
                                     ))}
-                                    {localCategories.length === 0 && <div className="text-center text-slate-500 italic py-6 border-2 border-dashed border-white/15 rounded-lg">{t('cat.noCategoriesHostList')}</div>}
+                                    {localCategories.length === 0 && <div className="text-center text-sign-white/70 italic py-6 border-2 border-dashed border-sign-white/50 rounded-lg">{t('cat.noCategoriesHostList')}</div>}
                                 </div>
                             )}
 
@@ -1059,14 +1052,14 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                 {/* Icon utilities + Explore — Explore grows to fill the icon row on mobile. */}
                                 <div className="flex gap-2 items-center">
                                     <input ref={importInputRef} type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" onChange={handleImportFile} className="hidden" />
-                                    <button type="button" onClick={() => setShowImport(true)} className="glass press flex items-center justify-center text-slate-300 hover:text-white w-[42px] h-[42px] rounded-lg shrink-0 transition-colors" title={t('cat.importTitle')} aria-label={t('cat.importTitle')}>
+                                    <button type="button" onClick={() => setShowImport(true)} className="glass press flex items-center justify-center text-sign-white/85 hover:text-sign-white w-[42px] h-[42px] rounded-lg shrink-0 transition-colors" title={t('cat.importTitle')} aria-label={t('cat.importTitle')}>
                                         <CiImport size={15} />
                                     </button>
-                                    <button type="button" onClick={handleExportFile} className="glass press flex items-center justify-center text-slate-300 hover:text-white w-[42px] h-[42px] rounded-lg shrink-0 transition-colors" title={t('cat.exportTitle')} aria-label={t('cat.exportTitle')}>
+                                    <button type="button" onClick={handleExportFile} className="glass press flex items-center justify-center text-sign-white/85 hover:text-sign-white w-[42px] h-[42px] rounded-lg shrink-0 transition-colors" title={t('cat.exportTitle')} aria-label={t('cat.exportTitle')}>
                                         <CiExport size={15} />
                                     </button>
                                     {FEATURES.exploreWords && (
-                                        <button type="button" onClick={() => setShowExplore(true)} className="glass press flex flex-1 sm:flex-none min-w-0 items-center justify-center gap-2 text-slate-300 hover:text-white px-4 rounded-lg font-bold whitespace-nowrap h-[42px] transition-colors" title={t('explore.title')}>
+                                        <button type="button" onClick={() => setShowExplore(true)} className="glass press flex flex-1 sm:flex-none min-w-0 items-center justify-center gap-2 text-sign-white/85 hover:text-sign-white px-4 rounded-lg font-bold whitespace-nowrap h-[42px] transition-colors" title={t('explore.title')}>
                                             <FaCompass /> {t('explore.button')}
                                         </button>
                                     )}
@@ -1075,7 +1068,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                 {/* Database picker + primary Fill Up — full width on its own row on mobile. */}
                                 <div className="flex flex-1 gap-2 items-end justify-end min-w-0">
                                     <Selection title={t('cat.database')} options={ENABLED_DATABASES.map((d) => ({ label: t(d.labelKey as Parameters<typeof t>[0]), value: d.key }))} value={wordSource} onChange={setWordSource} position="clean" />
-                                    <button type="button" onClick={fillUpRandom} className="btn-sheen press bg-indigo-500 text-white px-4 rounded-lg font-bold whitespace-nowrap h-[42px] shrink-0">
+                                    <button type="button" onClick={fillUpRandom} className="press bg-sign-white text-sign-blue font-black hover:brightness-95 px-4 rounded-lg font-bold whitespace-nowrap h-[42px] shrink-0">
                                         {t('cat.fillUp')}
                                     </button>
                                 </div>
@@ -1093,10 +1086,10 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                         <div
                                             key={`view-bingo-${i}`}
                                             className={`relative flex items-center justify-center p-2 rounded-lg text-center min-h-[80px] [hyphens:auto] break-words transition-all
-                                            ${cat ? 'glass' : 'glass-inset border-dashed border-white/15 text-slate-500'}
+                                            ${cat ? 'glass' : 'bg-black/25 border-2 border-dashed border-sign-white/50 text-sign-white/70'}
                                             `}
                                         >
-                                            <span className={`italic w-full ${cat ? 'text-white font-medium' : 'text-slate-500'}`}>{cat || t('cat.empty')}</span>
+                                            <span className={`italic w-full ${cat ? 'text-sign-white font-medium' : 'text-sign-white/70'}`}>{cat || t('cat.empty')}</span>
                                         </div>
                                     );
                                 })}
@@ -1105,12 +1098,12 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                             <ul className="mb-6 space-y-2">
                                 {categories.map((cat, i) => (
                                     <li key={`view-list-${i}`} className="glass rounded-xl flex items-center italic overflow-hidden h-[46px]">
-                                        <span className="break-words px-4 flex items-center text-white w-full h-full">{cat || <span className="text-slate-400">{t('cat.emptySlot')}</span>}</span>
+                                        <span className="break-words px-4 flex items-center text-sign-white w-full h-full">{cat || <span className="text-sign-white/85">{t('cat.emptySlot')}</span>}</span>
                                     </li>
                                 ))}
                             </ul>
                         ) : (
-                            <div className="text-center text-slate-500 italic py-6 border-2 border-dashed border-white/15 rounded-lg">{t('cat.noCategoriesPlayer')}</div>
+                            <div className="text-center text-sign-white/70 italic py-6 border-2 border-dashed border-sign-white/50 rounded-lg">{t('cat.noCategoriesPlayer')}</div>
                         )}
 
                     {FEATURES.categorySuggestions && !isHost && (
@@ -1123,13 +1116,13 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                     if (e.key === 'Enter') handleSuggestCategory();
                                 }}
                                 placeholder={t('cat.suggestPlaceholder')}
-                                className="flex-1 p-3 rounded-lg glass-inset text-white outline-none focus:ring-1 focus:ring-indigo-500"
+                                className="flex-1 p-3 rounded-lg glass-inset text-sign-white outline-none focus:ring-1 focus:ring-sign-yellow"
                             />
-                            <button type="button" onClick={handleSuggestCategory} className="btn-sheen press bg-indigo-500 text-white px-6 rounded-lg font-bold">
+                            <button type="button" onClick={handleSuggestCategory} className="press bg-sign-white text-sign-blue font-black hover:brightness-95 px-6 rounded-lg font-bold">
                                 {t('cat.suggest')}
                             </button>
                             {FEATURES.exploreWords && (
-                                <button type="button" onClick={() => setShowExplore(true)} className="glass press flex items-center gap-2 text-slate-300 hover:text-white px-4 rounded-lg font-bold transition-colors" title={t('explore.title')}>
+                                <button type="button" onClick={() => setShowExplore(true)} className="glass press flex items-center gap-2 text-sign-white/85 hover:text-sign-white px-4 rounded-lg font-bold transition-colors" title={t('explore.title')}>
                                     <FaCompass />
                                     <span className="hidden sm:inline">{t('explore.button')}</span>
                                 </button>
@@ -1138,28 +1131,28 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                     )}
 
                     {FEATURES.categorySuggestions && (
-                        <div className="p-4 glass rounded-xl border-dashed border-indigo-500/40 mt-6">
+                        <div className="p-4 glass rounded-xl border-dashed border-sign-white/60 mt-6">
                             <div className="flex items-center justify-between gap-2 mb-3">
-                                <h4 className="text-xs font-bold text-indigo-400 uppercase tracking-wider">{t('cat.suggestions')}</h4>
+                                <h4 className="text-base font-black tracking-[-0.02em] text-sign-white">{t('cat.suggestions')}</h4>
                                 {isHost && (
-                                    <button type="button" onClick={clearSuggestions} className="glass press shrink-0 text-xs font-bold text-slate-400 hover:text-white px-3 py-1 rounded-full transition-colors">
+                                    <button type="button" onClick={clearSuggestions} className="glass press shrink-0 text-xs font-bold text-sign-white/85 hover:text-sign-white px-3 py-1 rounded-md transition-colors">
                                         {t('cat.clear')}
                                     </button>
                                 )}
                             </div>
                             <ul className="space-y-2">
                                 {localSuggested.length === 0 ? (
-                                    <li className="text-slate-500 italic py-2">{t('cat.noSuggestions')}</li>
+                                    <li className="text-sign-white/70 italic py-2">{t('cat.noSuggestions')}</li>
                                 ) : (
                                     localSuggested.map((cat, i) => (
                                         <li key={i} className="glass-inset rounded-lg flex justify-between items-center italic overflow-hidden p-1 h-[42px]">
-                                            <span className="break-words py-2 px-3 flex items-center text-white">{cat}</span>
+                                            <span className="break-words py-2 px-3 flex items-center text-sign-white">{cat}</span>
                                             {isHost && (
                                                 <div className="flex shrink-0 border-l border-white/10">
-                                                    <button type="button" onClick={() => acceptSuggestion(cat)} className="text-green-400 hover:text-green-300 px-4 transition-colors border-r border-white/10 flex items-center justify-center h-[42px]" title={t('cat.accept')}>
+                                                    <button type="button" onClick={() => acceptSuggestion(cat)} className="text-sign-white hover:bg-sign-green px-4 transition-colors border-r border-white/10 flex items-center justify-center h-[42px]" title={t('cat.accept')}>
                                                         <CiCircleCheck size={30} />
                                                     </button>
-                                                    <button type="button" onClick={() => rejectSuggestion(cat)} className="text-red-400 hover:text-red-300 pl-4 pr-2 transition-colors flex items-center justify-center h-[42px]" title={t('cat.reject')}>
+                                                    <button type="button" onClick={() => rejectSuggestion(cat)} className="text-sign-white hover:bg-red-600 pl-4 pr-2 transition-colors flex items-center justify-center h-[42px]" title={t('cat.reject')}>
                                                         <CiCircleRemove size={30} />
                                                     </button>
                                                 </div>
@@ -1177,29 +1170,29 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
 
             {showImport && (
                 <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onClick={() => setShowImport(false)}>
-                    <div className="glass-dark rounded-2xl w-full max-w-md p-6 flex flex-col gap-5" onClick={(e) => e.stopPropagation()}>
+                    <div className="glass-dark rounded-xl w-full max-w-md p-6 flex flex-col gap-5" onClick={(e) => e.stopPropagation()}>
                         <div>
-                            <h3 className="text-lg font-bold text-white">{t('cat.importOverlayTitle')}</h3>
-                            <p className="text-sm text-slate-400 mt-1">{t('cat.pasteDesc')}</p>
+                            <h3 className="text-lg font-bold text-sign-white">{t('cat.importOverlayTitle')}</h3>
+                            <p className="text-sm text-sign-white/85 mt-1">{t('cat.pasteDesc')}</p>
                         </div>
 
-                        <textarea value={pasteText} onChange={(e) => setPasteText(e.target.value)} rows={8} placeholder={t('cat.pastePlaceholder')} className="w-full p-3 rounded-lg glass-inset text-white outline-none placeholder:text-slate-500 focus:ring-1 focus:ring-indigo-500 resize-none" autoFocus />
+                        <textarea value={pasteText} onChange={(e) => setPasteText(e.target.value)} rows={8} placeholder={t('cat.pastePlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white outline-none placeholder:text-sign-white/60 focus:ring-1 focus:ring-sign-yellow resize-none" autoFocus />
 
-                        <div className="flex items-center gap-3 text-xs uppercase tracking-wide text-slate-500">
+                        <div className="flex items-center gap-3 text-xs uppercase tracking-wide text-sign-white/70">
                             <span className="h-px flex-1 bg-white/10" />
                             {t('cat.importOr')}
                             <span className="h-px flex-1 bg-white/10" />
                         </div>
 
-                        <button type="button" onClick={() => importInputRef.current?.click()} className="glass press flex items-center justify-center gap-2 text-slate-300 hover:text-white px-4 rounded-lg font-bold h-[42px]">
+                        <button type="button" onClick={() => importInputRef.current?.click()} className="glass press flex items-center justify-center gap-2 text-sign-white/85 hover:text-sign-white px-4 rounded-lg font-bold h-[42px]">
                             <CiImport size={18} /> {t('cat.importLoadFile')}
                         </button>
 
                         <div className="flex gap-2 justify-end">
-                            <button type="button" onClick={() => setShowImport(false)} className="glass press text-slate-300 hover:text-white px-4 rounded-lg font-bold h-[42px]">
+                            <button type="button" onClick={() => setShowImport(false)} className="glass press text-sign-white/85 hover:text-sign-white px-4 rounded-lg font-bold h-[42px]">
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={handlePasteImport} disabled={!pasteText.trim()} className="btn-sheen press bg-indigo-500 text-white px-4 rounded-lg font-bold h-[42px] disabled:opacity-50">
+                            <button type="button" onClick={handlePasteImport} disabled={!pasteText.trim()} className="press bg-sign-white text-sign-blue font-black hover:brightness-95 px-4 rounded-lg font-bold h-[42px] disabled:opacity-50">
                                 {t('cat.pasteContinue')}
                             </button>
                         </div>
@@ -1209,10 +1202,10 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
 
             {importPending && (
                 <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onClick={() => setImportPending(null)}>
-                    <div className="glass-dark rounded-2xl w-full max-w-md p-6 flex flex-col gap-5" onClick={(e) => e.stopPropagation()}>
+                    <div className="glass-dark rounded-xl w-full max-w-md p-6 flex flex-col gap-5" onClick={(e) => e.stopPropagation()}>
                         <div>
-                            <h3 className="text-lg font-bold text-white">{t('cat.importOptionsTitle')}</h3>
-                            <p className="text-sm text-slate-400 mt-1">{t('cat.importFound', { count: importPending.length })}</p>
+                            <h3 className="text-lg font-bold text-sign-white">{t('cat.importOptionsTitle')}</h3>
+                            <p className="text-sm text-sign-white/85 mt-1">{t('cat.importFound', { count: importPending.length })}</p>
                         </div>
 
                         <RangeSlider title={t('cat.importCount')} min={1} max={importPending.length} value={importCount} displayValue={String(importCount)} onChange={setImportCount} onCommit={() => {}} position="middle" />
@@ -1220,10 +1213,10 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                         <ToggleSwitch checked={importShuffle} onChange={setImportShuffle} label={t('cat.importShuffle')} tooltip={t('cat.importShuffleDesc')} />
 
                         <div className="flex gap-2 justify-end">
-                            <button type="button" onClick={() => setImportPending(null)} className="glass press text-slate-300 hover:text-white px-4 rounded-lg font-bold h-[42px]">
+                            <button type="button" onClick={() => setImportPending(null)} className="glass press text-sign-white/85 hover:text-sign-white px-4 rounded-lg font-bold h-[42px]">
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={applyImport} className="btn-sheen press bg-indigo-500 text-white px-4 rounded-lg font-bold h-[42px]">
+                            <button type="button" onClick={applyImport} className="press bg-sign-white text-sign-blue font-black hover:brightness-95 px-4 rounded-lg font-bold h-[42px]">
                                 {t('cat.importConfirm', { count: importCount })}
                             </button>
                         </div>

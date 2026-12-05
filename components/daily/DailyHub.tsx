@@ -4,22 +4,23 @@
 ================================================================================
 DAILY CHALLENGE — HUB
 ================================================================================
-The landing screen behind the home "Play Daily Challenge" button. Built around a
-single interactive unit: a spotlight for the selected day (today by default), a
-calendar week strip to jump between the last 7 days, and that day's global
-leaderboard. Signed-in players get a streak flame + lifetime stats; logged-out
-players get a sign-in nudge (they can still play, just not rank).
+The landing screen behind the home "Play Daily Challenge" button. Road-sign
+world: the selected day's category (today by default) is one big blue sign plate
+with the yellow Play action, below it the last 7 days as a row of small plates
+(the selected day is the inverted white one), then that day's global leaderboard.
+Signed-in players get a streak tag + lifetime stats; logged-out players get the
+sign-in plate (they can still play, just not rank).
 ================================================================================
 */
 
 import { useEffect, useMemo, useState } from 'react';
 
 import Link from 'next/link';
-import { FaArrowLeft, FaCheck, FaCrown, FaEye, FaFire, FaFlag, FaMapMarkedAlt, FaPlay, FaRedo, FaTrophy } from 'react-icons/fa';
+import { MdCheck, MdEmojiEvents, MdFlag, MdLocalFireDepartment, MdReplay, MdVisibility } from 'react-icons/md';
 
 import AuthGate from '@/components/community/AuthGate';
 import { useUser } from '@/components/community/useUser';
-import GlassAmbience from '@/components/utils/GlassAmbience';
+import SignArrow from '@/components/home/SignArrow';
 import type { DailyRecentChallenge } from '@/components/utils/types';
 import { formatDuration, getRecentDailyChallenges, resolveDailyCategory, todayUtc } from '@/lib/daily';
 import { useT } from '@/lib/i18n/I18nProvider';
@@ -87,22 +88,19 @@ export default function DailyHub({ initialRecent = null }: Props) {
     const streak = recent && user ? streakOf(recent, todayStr) : 0;
 
     return (
-        <main className="relative min-h-dvh overflow-hidden bg-slate-950 px-4 py-8 text-white">
-            <GlassAmbience />
+        <main className="sign-world relative min-h-dvh overflow-hidden bg-slate-950 px-4 py-8 text-sign-white">
             <OptionsButton />
             <div className="relative mx-auto flex w-full max-w-2xl flex-col gap-5">
-                <div className="flex items-center justify-between gap-3">
-                    <Link href="/" className="glass press inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white">
-                        <FaArrowLeft size={12} /> {t('daily.backHome')}
-                    </Link>
-                </div>
+                <Link href="/" className="sign-plate press inline-flex w-fit items-center gap-2 bg-sign-blue px-4 py-2.5 text-base font-bold [--plate:var(--color-sign-blue)] hover:brightness-110">
+                    <SignArrow rotate={-90} className="h-5 w-5" /> {t('daily.backHome')}
+                </Link>
 
-                {/* Spotlight — the selected day (today by default) */}
-                {recent === null ? <div className="glass h-52 animate-pulse rounded-3xl" /> : <Spotlight day={day} isToday={isToday} selected={selected} streak={streak} />}
+                {/* Hero plate: the selected day (today by default) */}
+                {recent === null ? <div className="glass h-52 animate-pulse rounded-xl" /> : <Spotlight day={day} isToday={isToday} selected={selected} streak={streak} />}
 
-                {/* Calendar week strip */}
+                {/* Last 7 days as small plates */}
                 {week.length > 0 && (
-                    <div className="flex gap-2 overflow-x-auto pb-1">
+                    <div className="flex gap-1.5 p-1 sm:gap-2">
                         {week.map((r) => (
                             <DayTile key={r.id} r={r} todayStr={todayStr} selected={selected} onSelect={setSelected} />
                         ))}
@@ -110,30 +108,26 @@ export default function DailyHub({ initialRecent = null }: Props) {
                 )}
 
                 {/* Leaderboard for the selected day */}
-                <div className="glass rounded-2xl p-4">
+                <div className="glass rounded-xl p-5">
                     <div className="mb-3 flex items-center justify-between gap-2">
-                        <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-400">
-                            <FaTrophy className="text-amber-400" size={13} /> {t('daily.leaderboard')}
+                        <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-[-0.02em]">
+                            <MdEmojiEvents size={22} aria-hidden /> {t('daily.leaderboard')}
                         </h2>
-                        <span className="text-xs font-medium text-slate-500">{isToday ? t('daily.today') : monthDay(selected, locale)}</span>
+                        <span className="text-sm font-bold text-sign-white/85">{isToday ? t('daily.today') : monthDay(selected, locale)}</span>
                     </div>
                     <DailyLeaderboard date={selected} />
                 </div>
 
-                {/* Stats or sign-in nudge */}
+                {/* Stats or sign-in plate */}
                 {user ? (
                     <div className="flex flex-col gap-3">
-                        <h2 className="text-sm font-bold uppercase tracking-wide text-slate-400">{t('daily.yourStats')}</h2>
+                        <h2 className="text-xl font-extrabold tracking-[-0.02em]">{t('daily.yourStats')}</h2>
                         <DailyStats refreshKey={recent ? 1 : 0} />
                     </div>
                 ) : (
-                    <div className="glass rounded-2xl p-5">
-                        <h2 className="text-lg font-bold text-indigo-300">{t('daily.signInToRank')}</h2>
-                        <p className="mb-4 mt-1 text-sm text-slate-400">{t('daily.signInPrompt')}</p>
-                        <AuthGate>
-                            <p className="text-sm text-emerald-300">{t('community.signedIn')}</p>
-                        </AuthGate>
-                    </div>
+                    <AuthGate title={t('daily.signInToRank')} description={t('daily.signInPrompt')}>
+                        <p className="text-sm text-sign-white">{t('community.signedIn')}</p>
+                    </AuthGate>
                 )}
             </div>
         </main>
@@ -142,21 +136,19 @@ export default function DailyHub({ initialRecent = null }: Props) {
 
 function Spotlight({ day, isToday, selected, streak }: { day: DailyRecentChallenge | null; isToday: boolean; selected: string; streak: number }) {
     const { t, locale } = useT();
-    const eyebrow = isToday ? t('daily.today') : `${weekdayShort(selected, locale)}, ${monthDay(selected, locale)}`;
+    const dateTag = isToday ? t('daily.today') : `${weekdayShort(selected, locale)}, ${monthDay(selected, locale)}`;
 
     return (
-        <section className="glass relative overflow-hidden rounded-3xl p-6">
-            <div aria-hidden className="pointer-events-none absolute inset-0 hidden" />
-            <FaMapMarkedAlt className="pointer-events-none absolute -right-6 -top-6 text-indigo-500/10" size={170} />
-
-            <div className="relative z-10 flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-3">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-300/80">
-                        {t('daily.title')} · {eyebrow}
-                    </p>
+        <section className="sign-plate bg-sign-blue px-6 py-7 [--plate:var(--color-sign-blue)] sm:px-9 sm:py-9">
+            <div className="flex flex-col gap-5">
+                <div className="flex flex-wrap items-center gap-2">
+                    {/* Route-number box, like the exit number on an exit sign. */}
+                    <span className="inline-flex items-center rounded-md border-[3px] border-sign-white px-2.5 py-0.5 text-sm font-black">
+                        {t('daily.title')} · {dateTag}
+                    </span>
                     {streak >= 2 && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-3 py-1 text-xs font-bold text-orange-300 ring-1 ring-orange-500/30">
-                            <FaFire size={11} /> {t('daily.streak', { count: streak })}
+                        <span className="inline-flex items-center gap-1 rounded-md bg-sign-white px-2.5 py-1 text-sm font-black text-sign-blue">
+                            <MdLocalFireDepartment size={16} aria-hidden /> {t('daily.streak', { count: streak })}
                         </span>
                     )}
                 </div>
@@ -164,15 +156,15 @@ function Spotlight({ day, isToday, selected, streak }: { day: DailyRecentChallen
                 {day ? (
                     <>
                         <div>
-                            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{t('daily.find')}</p>
-                            <h1 className="mt-1 text-3xl font-black leading-tight text-white sm:text-4xl">{resolveDailyCategory(day, locale)}</h1>
+                            <h1 className="text-5xl leading-[0.95] font-black tracking-[-0.02em] break-words sm:text-7xl">{resolveDailyCategory(day, locale)}</h1>
+                            <p className="mt-3 text-base font-medium text-sign-white/85 sm:text-lg">{t('daily.find')}</p>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
-                            <MetaChip>{t('daily.players', { count: day.players })}</MetaChip>
+                            {day.players > 0 && <MetaChip>{t('daily.players', { count: day.players })}</MetaChip>}
                             {day.top_time != null && (
                                 <MetaChip>
-                                    <FaTrophy className="text-amber-400" size={10} /> {t('daily.best')} {formatDuration(day.top_time)}
+                                    <MdEmojiEvents size={14} aria-hidden /> {t('daily.best')} {formatDuration(day.top_time)}
                                 </MetaChip>
                             )}
                             <YourBadge day={day} />
@@ -182,8 +174,8 @@ function Spotlight({ day, isToday, selected, streak }: { day: DailyRecentChallen
                     </>
                 ) : (
                     <>
-                        <h1 className="text-2xl font-black text-white sm:text-3xl">{t('daily.subtitle')}</h1>
-                        <p className="text-sm text-slate-400">{t('daily.noChallenge')}</p>
+                        <h1 className="text-3xl leading-tight font-black tracking-[-0.02em] sm:text-4xl">{t('daily.subtitle')}</h1>
+                        <p className="text-base text-sign-white/85">{t('daily.noChallenge')}</p>
                     </>
                 )}
             </div>
@@ -195,11 +187,15 @@ function CtaButton({ day, isToday }: { day: DailyRecentChallenge; isToday: boole
     const { t } = useT();
     const status = statusOf(day);
     const href = isToday ? '/daily/today' : `/daily/${day.challenge_date}`;
-    const [Icon, label] = status === 'won' || status === 'done' ? [FaEye, t('daily.viewResult')] : status === 'forfeit' ? [FaRedo, t('daily.replay')] : [FaPlay, t('daily.play')];
+    const isPlayable = status === 'open';
+    const label = status === 'won' || status === 'done' ? t('daily.viewResult') : status === 'forfeit' ? t('daily.replay') : t('daily.play');
+
+    // Yellow is the one primary action: playing. Looking at a finished day is secondary.
+    const style = isPlayable || status === 'forfeit' ? 'bg-sign-yellow text-[#111] hover:brightness-105' : 'border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue';
 
     return (
-        <Link href={href} className="btn-sheen press inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-violet-500 px-6 py-3 font-bold uppercase tracking-wide text-white">
-            <Icon size={13} /> {label}
+        <Link href={href} className={`press inline-flex w-full items-center justify-center gap-3 rounded-lg px-5 py-3.5 text-base font-black tracking-wide uppercase sm:w-fit sm:px-7 sm:text-lg ${style}`}>
+            {label} {isPlayable ? <SignArrow className="h-6 w-6" /> : status === 'forfeit' ? <MdReplay size={22} aria-hidden /> : <MdVisibility size={22} aria-hidden />}
         </Link>
     );
 }
@@ -209,22 +205,22 @@ function YourBadge({ day }: { day: DailyRecentChallenge }) {
     const status = statusOf(day);
     if (status === 'won') {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300 ring-1 ring-amber-500/30">
-                <FaCrown size={10} /> {t('daily.you')} {formatDuration(day.my_time!)}
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-sign-white px-2.5 py-1 text-sm font-bold text-sign-blue">
+                <MdEmojiEvents size={15} aria-hidden /> {t('daily.you')} {formatDuration(day.my_time!)}
             </span>
         );
     }
     if (status === 'done') {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300 ring-1 ring-emerald-500/30">
-                <FaCheck size={10} /> {t('daily.you')} {formatDuration(day.my_time!)}
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-sign-green px-2.5 py-1 text-sm font-bold text-sign-white">
+                <MdCheck size={15} aria-hidden /> {t('daily.you')} {formatDuration(day.my_time!)}
             </span>
         );
     }
     if (status === 'forfeit') {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-700/60 px-3 py-1 text-xs font-bold text-slate-300">
-                <FaFlag size={10} /> {t('daily.gaveUp')}
+            <span className="glass-inset inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-bold text-sign-white">
+                <MdFlag size={15} aria-hidden /> {t('daily.gaveUp')}
             </span>
         );
     }
@@ -232,7 +228,7 @@ function YourBadge({ day }: { day: DailyRecentChallenge }) {
 }
 
 function MetaChip({ children }: { children: React.ReactNode }) {
-    return <span className="glass-inset inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-slate-300">{children}</span>;
+    return <span className="glass-inset inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-bold text-sign-white">{children}</span>;
 }
 
 function DayTile({ r, todayStr, selected, onSelect }: { r: DailyRecentChallenge; todayStr: string; selected: string; onSelect: (d: string) => void }) {
@@ -241,20 +237,23 @@ function DayTile({ r, todayStr, selected, onSelect }: { r: DailyRecentChallenge;
     const isSel = selected === r.challenge_date;
     const status = statusOf(r);
 
-    const ring = isSel ? 'glass ring-2 ring-indigo-400/60' : isToday ? 'glass ring-1 ring-indigo-400/40' : 'glass opacity-70 hover:opacity-100';
+    // Selected = inverted white plate (today by default); today stays marked by a
+    // white outline once another day is selected.
+    const look = isSel ? 'bg-sign-white text-sign-blue' : `glass text-sign-white hover:brightness-110 ${isToday ? 'ring-2 ring-sign-white' : ''}`;
 
     return (
-        <button type="button" onClick={() => onSelect(r.challenge_date)} className={`press flex min-w-[64px] flex-1 flex-col items-center gap-1.5 rounded-2xl px-2 py-3 transition-all ${ring}`}>
-            <span className={`text-[10px] font-bold uppercase tracking-wide ${isToday ? 'text-indigo-300' : 'text-slate-500'}`}>{weekdayShort(r.challenge_date, locale)}</span>
-            <span className="text-lg font-bold leading-none text-white">{atUtc(r.challenge_date).getUTCDate()}</span>
-            <StatusDot status={status} isToday={isToday} />
+        <button type="button" onClick={() => onSelect(r.challenge_date)} aria-pressed={isSel} className={`press flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg px-1 py-2.5 ${look}`}>
+            <span className="text-xs font-bold uppercase">{weekdayShort(r.challenge_date, locale)}</span>
+            <span className="text-xl leading-none font-black">{atUtc(r.challenge_date).getUTCDate()}</span>
+            <StatusDot status={status} />
         </button>
     );
 }
 
-function StatusDot({ status, isToday }: { status: DayStatus; isToday: boolean }) {
-    if (status === 'won') return <FaCrown className="text-amber-400" size={12} />;
-    if (status === 'done') return <FaCheck className="text-emerald-400" size={11} />;
-    if (status === 'forfeit') return <FaFlag className="text-slate-500" size={10} />;
-    return <span className={`h-1.5 w-1.5 rounded-full ${isToday ? 'animate-pulse bg-indigo-400' : 'bg-slate-600'}`} />;
+// Icons inherit the tile's colour, so they stay readable on both the blue and the inverted plate.
+function StatusDot({ status }: { status: DayStatus }) {
+    if (status === 'won') return <MdEmojiEvents size={16} aria-hidden />;
+    if (status === 'done') return <MdCheck size={16} aria-hidden />;
+    if (status === 'forfeit') return <MdFlag size={16} aria-hidden />;
+    return <span className="h-2 w-2 rounded-full bg-current opacity-50" />;
 }

@@ -692,27 +692,27 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
     };
 
     return (
-        <div className="glass p-4 sm:p-6 rounded-2xl flex-1 h-fit">
+        <div className="glass p-4 sm:p-6 rounded-xl flex-1 h-fit">
             {/* use icon public/map.boundary.howto.svg as description */}
             {!hideDescription && (
                 <div className="grid grid-cols-2 gap-4 mb-4">
                     <div className="flex flex-col items-center">
-                        <p className="text-xl font-bold text-slate-200 mb-2">{t('map.boundaryTitle')}</p>
-                        <MaskIcon name="map.boundary.howto" className="h-24 w-48 text-slate-400" />
-                        <p className="text-xs text-slate-400 mt-2">{t('map.boundaryDescription')}</p>
+                        <p className="text-xl font-black tracking-[-0.02em] text-sign-white mb-2">{t('map.boundaryTitle')}</p>
+                        <MaskIcon name="map.boundary.howto" className="h-24 w-48 text-sign-white/85" />
+                        <p className="text-xs text-sign-white/85 mt-2">{t('map.boundaryDescription')}</p>
                     </div>
                     <div className="flex flex-col items-center">
-                        <p className="text-xl font-bold text-slate-200 mb-2">{t('map.startingPointTitle')}</p>
-                        <MaskIcon name="map.startingpoint.howto" className="h-24 w-48 text-slate-400" />
-                        <p className="text-xs text-slate-400 mt-2">{t('map.pegmanDescription')}</p>
+                        <p className="text-xl font-black tracking-[-0.02em] text-sign-white mb-2">{t('map.startingPointTitle')}</p>
+                        <MaskIcon name="map.startingpoint.howto" className="h-24 w-48 text-sign-white/85" />
+                        <p className="text-xs text-sign-white/85 mt-2">{t('map.pegmanDescription')}</p>
                     </div>
                 </div>
             )}
 
             <div className="mt-4 flex flex-col gap-2">
-                <div className="h-[320px] min-h-[320px] sm:h-[400px] sm:min-h-[400px] w-full rounded-lg overflow-hidden border border-slate-700 relative bg-slate-800/50 flex flex-col items-center justify-center">
+                <div className="h-[320px] min-h-[320px] sm:h-[400px] sm:min-h-[400px] w-full rounded-lg overflow-hidden border-2 border-sign-white/60 relative bg-sign-blue-deep flex flex-col items-center justify-center">
                     {!isLoaded || presetsLoading ? (
-                        <div className="text-slate-400">{t('map.loadingPresets')}</div>
+                        <div className="text-sign-white/85">{t('map.loadingPresets')}</div>
                     ) : (
                         <div ref={containerRef} className="absolute inset-0 w-full h-full">
                             <GoogleMap
@@ -770,9 +770,9 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                                             icon: {
                                                 path: google.maps.SymbolPath.CIRCLE,
                                                 scale: 8,
-                                                fillColor: '#4f46e5',
+                                                fillColor: '#1d5fae',
                                                 fillOpacity: 1,
-                                                strokeColor: '#a4b3ff',
+                                                strokeColor: '#154a8a',
                                                 strokeWeight: 2,
                                             },
                                         }}
@@ -786,7 +786,7 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                                         radius={generationRadius * 100}
                                         options={{
                                             fillOpacity: 0,
-                                            strokeColor: '#625fff',
+                                            strokeColor: '#1d5fae',
                                             strokeOpacity: 0.8,
                                             strokeWeight: 3,
                                             clickable: false,
@@ -914,8 +914,8 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
 
                     {/* Street View coverage toggle: overlaid on the map's top-right corner, available to host and players alike since it's a local display preference, not game state. */}
                     <div className="absolute top-3 right-3 z-[5] flex items-center gap-2 glass-dark rounded-lg px-3 py-2 text-sm shadow-lg">
-                        <span className="text-slate-400 text-xs">{t('map.streetViewCoverage')}</span>
-                        <label className={`relative inline-flex h-7 w-14 cursor-pointer items-center rounded-full transition-colors ${showCoverage ? 'bg-indigo-600/60' : 'bg-slate-700'}`} title={t('map.toggleCoverageHint')}>
+                        <span className="text-sign-white/85 text-xs">{t('map.streetViewCoverage')}</span>
+                        <label className={`relative inline-flex h-7 w-14 cursor-pointer items-center rounded-full transition-colors ${showCoverage ? 'bg-sign-green' : 'bg-sign-blue-deep'}`} title={t('map.toggleCoverageHint')}>
                             <input type="checkbox" role="switch" className="sr-only" checked={showCoverage} onChange={() => setShowCoverage((v) => !v)} aria-label={t('map.streetViewCoverage')} />
                             <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${showCoverage ? 'translate-x-8' : 'translate-x-1'}`} />
                         </label>
@@ -925,10 +925,10 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                     {isHost && hasMixedZones && (
                         <div className="absolute top-3 left-3 z-[5] flex items-center gap-2 glass-dark rounded-lg px-3 py-2 text-sm shadow-lg">
                             <div className="flex flex-col">
-                                <span className="text-slate-400 text-xs">{t('map.worldDefaultLabel')}</span>
-                                <span className={`text-xs font-semibold ${worldDefault === 'allow' ? 'text-green-400' : 'text-red-400'}`}>{worldDefault === 'allow' ? t('map.allow') : t('map.forbid')}</span>
+                                <span className="text-sign-white/85 text-xs">{t('map.worldDefaultLabel')}</span>
+                                <span className={`text-xs font-bold text-sign-white`}>{worldDefault === 'allow' ? t('map.allow') : t('map.forbid')}</span>
                             </div>
-                            <label className={`relative inline-flex h-7 w-14 cursor-pointer items-center rounded-full transition-colors ${worldDefault === 'allow' ? 'bg-green-600/60' : 'bg-red-600/60'}`} title={t('map.worldDefaultHint')}>
+                            <label className={`relative inline-flex h-7 w-14 cursor-pointer items-center rounded-full transition-colors ${worldDefault === 'allow' ? 'bg-sign-green' : 'bg-red-600'}`} title={t('map.worldDefaultHint')}>
                                 <input type="checkbox" role="switch" className="sr-only" checked={worldDefault === 'allow'} onChange={() => handleSetWorldDefault(worldDefault === 'allow' ? 'forbid' : 'allow')} aria-label={t('map.worldDefaultLabel')} />
                                 <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${worldDefault === 'allow' ? 'translate-x-8' : 'translate-x-1'}`} />
                             </label>
@@ -938,12 +938,12 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
 
                 {isHost && (
                     <div className="flex flex-col gap-4 my-2">
-                        <div className="flex flex-col sm:flex-row justify-between items-center w-full text-sm text-slate-400 gap-2">
+                        <div className="flex flex-col sm:flex-row justify-between items-center w-full text-sm text-sign-white/85 gap-2">
                             <div className="flex gap-2 flex-wrap justify-center">
-                                <button type="button" onClick={() => handleAddBoundary()} className="px-3 py-2 bg-emerald-900/60 border border-emerald-700 hover:bg-emerald-800 text-emerald-100 rounded-lg flex gap-2 items-center transition-colors">
+                                <button type="button" onClick={() => handleAddBoundary()} className="px-3 py-2 bg-sign-green border border-sign-white/70 hover:brightness-110 text-sign-white rounded-lg flex gap-2 items-center transition-colors">
                                     <FaPlus /> {t('map.addArea')}
                                 </button>
-                                <button type="button" onClick={handleUndoBoundary} disabled={boundaryHistory.length === 0} className="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 rounded-lg flex gap-2 items-center transition-colors disabled:opacity-50" title={boundaryHistory.length === 0 ? t('map.nothingToUndo') : t('map.undoLastChange', { count: boundaryHistory.length, limit: HISTORY_LIMIT })}>
+                                <button type="button" onClick={handleUndoBoundary} disabled={boundaryHistory.length === 0} className="px-3 py-2 bg-sign-blue-deep border border-sign-white/70 hover:bg-sign-white/15 text-sign-white rounded-lg flex gap-2 items-center transition-colors disabled:opacity-50" title={boundaryHistory.length === 0 ? t('map.nothingToUndo') : t('map.undoLastChange', { count: boundaryHistory.length, limit: HISTORY_LIMIT })}>
                                     <FaUndo /> {t('map.undo')}
                                 </button>
                                 <button
@@ -954,7 +954,7 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                                         setSelectedBoundaryId(null);
                                     }}
                                     disabled={draftBoundaries.length === 0}
-                                    className="px-3 py-2 bg-rose-900 border border-rose-700 hover:bg-rose-800 text-slate-200 rounded-lg flex gap-2 items-center transition-colors disabled:opacity-50"
+                                    className="px-3 py-2 bg-red-700 border border-sign-white/70 hover:bg-red-600 text-sign-white rounded-lg flex gap-2 items-center transition-colors disabled:opacity-50"
                                 >
                                     {t('map.resetAreas')}
                                 </button>
@@ -969,7 +969,7 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                                     })
                                 }
                                 disabled={actualStart === 'open-world'}
-                                className="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 rounded-lg flex gap-2 items-center transition-colors disabled:opacity-50 disabled:bg-slate-800 disabled:border-slate-700 disabled:text-slate-500"
+                                className="px-3 py-2 bg-sign-blue-deep border border-sign-white/70 hover:bg-sign-white/15 text-sign-white rounded-lg flex gap-2 items-center transition-colors disabled:opacity-50 disabled:text-sign-white/60"
                             >
                                 {t('map.resetStartingPoint')}
                             </button>
@@ -978,9 +978,9 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                         {/* Live place search: real OSM administrative boundaries (e.g. "Munich"). */}
                         <div className="flex flex-wrap items-center justify-start gap-3 text-sm">
                             <div ref={placeDropdownRef} className="relative w-full sm:min-w-[280px] sm:flex-1">
-                                <span className="block text-xs text-slate-400 mb-1">{t('map.searchPlaceLabel')}</span>
-                                <div className="w-full bg-slate-900 border border-slate-700 hover:border-slate-500 focus-within:border-indigo-500 rounded-lg flex items-center transition-colors">
-                                    <span className="pl-3 text-slate-400">
+                                <span className="block text-xs text-sign-white/85 mb-1">{t('map.searchPlaceLabel')}</span>
+                                <div className="w-full bg-sign-blue-deep border border-sign-white/60 hover:border-sign-white focus-within:border-sign-yellow rounded-lg flex items-center transition-colors">
+                                    <span className="pl-3 text-sign-white/85">
                                         <FaSearchLocation size={14} />
                                     </span>
                                     <input
@@ -992,40 +992,40 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                                             setPlaceMenuOpen(true);
                                         }}
                                         onFocus={() => setPlaceMenuOpen(true)}
-                                        className="w-full bg-transparent px-3 py-2 text-slate-200 outline-none placeholder:text-slate-400 text-sm"
+                                        className="w-full bg-transparent px-3 py-2 text-sign-white/85 outline-none placeholder:text-sign-white/60 text-sm"
                                     />
                                     {placeLoading && (
-                                        <span className="pr-3 text-slate-400">
+                                        <span className="pr-3 text-sign-white/85">
                                             <FaSpinner className="animate-spin" size={14} />
                                         </span>
                                     )}
                                 </div>
-                                <p className="text-[11px] text-slate-500 mt-1">{t('map.searchPlaceHint')}</p>
+                                <p className="text-[11px] text-sign-white/85 mt-1">{t('map.searchPlaceHint')}</p>
 
                                 {/* Results — portaled above every panel, see menuRef comment */}
                                 {placeMenuOpen &&
                                     placeMenuRect &&
                                     createPortal(
                                         <div ref={placeMenuRef} style={{ left: placeMenuRect.left, top: placeMenuRect.top, width: placeMenuRect.width }} className="fixed z-[9999] pt-1">
-                                            <div className="bg-slate-900 border border-white/15 rounded-lg py-1 max-h-64 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                                            <div className="bg-sign-blue-deep border border-sign-white/60 rounded-lg shadow-[0_20px_40px_-14px_rgba(0,0,0,0.6)] py-1 max-h-64 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                                                 {placeLoading ? (
-                                                    <div className="px-4 py-2 text-slate-400 text-sm flex items-center gap-2">
+                                                    <div className="px-4 py-2 text-sign-white/85 text-sm flex items-center gap-2">
                                                         <FaSpinner className="animate-spin" size={12} /> {t('map.searchPlaceSearching')}
                                                     </div>
                                                 ) : placeErrored ? (
                                                     <div className="px-4 py-2 text-red-400 text-sm italic">{t('map.searchPlaceError')}</div>
                                                 ) : placeResults.length > 0 ? (
                                                     placeResults.map((r) => (
-                                                        <div key={r.osmId} onMouseDown={(e) => e.preventDefault()} onClick={() => handleSelectPlace(r)} className="px-4 py-2 cursor-pointer text-sm transition-colors text-slate-300 hover:bg-indigo-600/50 hover:text-white">
+                                                        <div key={r.osmId} onMouseDown={(e) => e.preventDefault()} onClick={() => handleSelectPlace(r)} className="px-4 py-2 cursor-pointer text-sm transition-colors text-sign-white/90 hover:bg-sign-white hover:text-sign-blue">
                                                             <div className="flex items-center gap-2">
-                                                                <span className="font-medium text-slate-100 truncate">{r.name}</span>
-                                                                {r.type && <span className="text-[10px] uppercase tracking-wide text-slate-500 shrink-0">{r.type.replace(/_/g, ' ')}</span>}
+                                                                <span className="font-medium text-sign-white truncate">{r.name}</span>
+                                                                {r.type && <span className="text-[10px] uppercase tracking-wide text-sign-white/85 shrink-0">{r.type.replace(/_/g, ' ')}</span>}
                                                             </div>
-                                                            <div className="text-[11px] text-slate-500 truncate">{r.label}</div>
+                                                            <div className="text-[11px] text-sign-white/85 truncate">{r.label}</div>
                                                         </div>
                                                     ))
                                                 ) : placeSearch.trim().length >= 2 ? (
-                                                    <div className="px-4 py-2 text-slate-500 text-sm italic">{t('map.searchPlaceNoResults')}</div>
+                                                    <div className="px-4 py-2 text-sign-white/85 text-sm italic">{t('map.searchPlaceNoResults')}</div>
                                                 ) : null}
                                             </div>
                                         </div>,
@@ -1054,21 +1054,21 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                                             e.preventDefault();
                                         }}
                                         onDrop={() => handleDrop(index)}
-                                        className={`flex items-center justify-between p-3 rounded-lg border cursor-grab active:cursor-grabbing transition-all ${draggedIndex === index ? 'opacity-50 scale-95 border-dashed' : ''} ${activeBoundaryId === g.key ? 'border-indigo-500 bg-indigo-900/40' : 'border-slate-700 bg-slate-800 hover:border-slate-500'}`}
+                                        className={`flex items-center justify-between p-3 rounded-lg border cursor-grab active:cursor-grabbing transition-all ${draggedIndex === index ? 'opacity-50 scale-95 border-dashed' : ''} ${activeBoundaryId === g.key ? 'border-sign-yellow border-2 bg-sign-blue-deep' : 'border-sign-white/50 bg-sign-blue-deep hover:border-sign-white'}`}
                                         onClick={() => setSelectedBoundaryId(g.key)}
                                     >
                                         <div className="flex items-center gap-4">
-                                            <span className="text-slate-500 cursor-grab px-1 text-lg">⋮⋮</span>
-                                            <span className="text-slate-200 font-medium text-sm flex flex-col">
+                                            <span className="text-sign-white/85 cursor-grab px-1 text-lg">⋮⋮</span>
+                                            <span className="text-sign-white/85 font-medium text-sm flex flex-col">
                                                 <span>{getDisplayName(g.name)}</span>
-                                                <span className="text-[10px] text-slate-500 font-normal">{index === displayBoundaries.length - 1 ? t('map.highestPriority') : index === 0 ? t('map.lowestPriority') : t('map.priority', { n: index + 1 })}</span>
+                                                <span className="text-[10px] text-sign-white/85 font-normal">{index === displayBoundaries.length - 1 ? t('map.highestPriority') : index === 0 ? t('map.lowestPriority') : t('map.priority', { n: index + 1 })}</span>
                                             </span>
                                             <button
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     handleToggleGroupType(g.key);
                                                 }}
-                                                className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${g.type === 'allow' ? 'bg-green-600/20 text-green-400 border border-green-700 hover:bg-green-600/40' : 'bg-red-600/20 text-red-400 border border-red-700 hover:bg-red-600/40'}`}
+                                                className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${g.type === 'allow' ? 'bg-sign-green text-sign-white border border-sign-white/70 hover:brightness-110' : 'bg-red-600 text-white border border-sign-white/70 hover:brightness-110'}`}
                                             >
                                                 {g.type === 'allow' ? t('map.allow') : t('map.forbid')}
                                             </button>
@@ -1079,7 +1079,7 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                                                 e.stopPropagation();
                                                 handleRemoveGroup(g.key);
                                             }}
-                                            className="text-slate-500 hover:text-red-400 p-1"
+                                            className="text-sign-white/85 hover:text-sign-white hover:bg-red-600 rounded-md p-1"
                                         >
                                             <FaTimes />
                                         </button>

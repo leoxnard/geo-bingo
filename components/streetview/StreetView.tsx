@@ -722,7 +722,7 @@ export default function StreetView({ myBoard, gameId, playerId, gameMode = 'list
         return 2;
     }, [polyZoom, startingPoint]);
 
-    if (!isLoaded) return <div className="h-screen flex items-center justify-center bg-slate-950 text-indigo-300">Loading Maps...</div>;
+    if (!isLoaded) return <div className="h-screen flex items-center justify-center bg-slate-950 text-sign-white">Loading Maps...</div>;
 
     const getSidebarWidthClass = () => {
         if (gameMode !== 'bingo') return 'w-96';

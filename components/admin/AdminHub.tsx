@@ -54,7 +54,7 @@ export default function AdminHub() {
             <Centered>
                 <div className="w-full max-w-md">
                     <AuthGate>
-                        <p className="text-sm text-emerald-300">{t('community.signedIn')}</p>
+                        <p className="text-sm text-sign-white">{t('community.signedIn')}</p>
                     </AuthGate>
                 </div>
             </Centered>
@@ -79,29 +79,29 @@ export default function AdminHub() {
     const active = tools.filter((tool) => tool.enabled);
 
     return (
-        <main className="min-h-dvh bg-slate-900 px-4 py-8 text-white">
+        <main className="min-h-dvh bg-slate-900 px-4 py-8 text-sign-white">
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                        <h1 className="text-2xl font-bold text-indigo-300">{t('admin.title')}</h1>
-                        <p className="mt-1 text-sm text-slate-400">{t('admin.subtitle')}</p>
+                        <h1 className="text-2xl font-bold text-sign-white">{t('admin.title')}</h1>
+                        <p className="mt-1 text-sm text-slate-300">{t('admin.subtitle')}</p>
                     </div>
                     <AccountButton />
                 </div>
 
                 {active.length === 0 ? (
-                    <p className="text-sm text-slate-400">{t('admin.noTools')}</p>
+                    <p className="text-sm text-slate-300">{t('admin.noTools')}</p>
                 ) : (
                     <ul className="flex flex-col gap-3">
                         {active.map((tool) => (
                             <li key={tool.href}>
-                                <Link href={tool.href} className="flex items-center gap-4 rounded-xl border border-slate-700 bg-slate-800 p-4 transition-colors hover:border-indigo-500 hover:bg-slate-700">
-                                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-600/20 text-lg text-indigo-300">{tool.icon}</span>
+                                <Link href={tool.href} className="flex items-center gap-4 rounded-xl border border-slate-700 bg-slate-800 p-4 transition-colors hover:bg-slate-700">
+                                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-sign-blue text-lg text-sign-white">{tool.icon}</span>
                                     <div className="min-w-0 flex-1">
-                                        <p className="font-bold text-white">{t(tool.titleKey)}</p>
-                                        <p className="text-sm text-slate-400">{t(tool.descKey)}</p>
+                                        <p className="font-bold text-sign-white">{t(tool.titleKey)}</p>
+                                        <p className="text-sm text-slate-300">{t(tool.descKey)}</p>
                                     </div>
-                                    <FaChevronRight className="flex-shrink-0 text-slate-500" size={14} />
+                                    <FaChevronRight className="flex-shrink-0 text-slate-300" size={14} />
                                 </Link>
                             </li>
                         ))}

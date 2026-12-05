@@ -33,7 +33,7 @@ export default function TwitchButton({ label, onClick, disabled }: TwitchButtonP
     };
 
     return (
-        <button type="button" onClick={handle} disabled={busy || disabled} className="btn-sheen press flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#9146ff] py-3 font-bold uppercase text-white transition-all disabled:opacity-50">
+        <button type="button" onClick={handle} disabled={busy || disabled} className="press flex w-full items-center justify-center gap-2.5 rounded-lg border-2 border-sign-white py-3 font-bold uppercase text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
             <FaTwitch size={18} /> {label}
         </button>
     );

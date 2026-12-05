@@ -27,7 +27,6 @@ import LobbyMap from './LobbyMap';
 import LobbySettings from './LobbySettings';
 import LobbySidebar from './LobbySidebar';
 import { shuffle } from '../utils/Functions';
-import GlassAmbience from '../utils/GlassAmbience';
 import { GOOGLE_MAPS_LIBRARIES, isLocationAllowed } from '../utils/mapUtils';
 import type { CommunityPreset } from '../utils/types';
 import type { CategoryVoteModes, VotingMode } from '../utils/votes';
@@ -246,11 +245,10 @@ export default function LobbyView(props: LobbyViewProps) {
     };
 
     return (
-        <div className="min-h-screen flex flex-col items-center px-4 pb-6 pt-14 sm:pt-8 sm:pb-8 lg:p-10 bg-slate-950 text-white relative overflow-hidden">
-            <GlassAmbience drifters={false} />
+        <div className="min-h-screen flex flex-col items-center px-4 pb-6 pt-14 sm:pt-8 sm:pb-8 lg:p-10 sign-world bg-slate-950 text-sign-white relative overflow-hidden">
             <OptionsButton />
             <div className="relative flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-8 sm:mb-12 hidden sm:flex">
-                <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-6xl font-extrabold tracking-tighter text-transparent">GeoBingBong</h1>
+                <h1 className="text-6xl font-black tracking-[-0.02em] text-sign-white">GeoBingBong</h1>
             </div>
 
             <div className="relative flex flex-col lg:flex-row gap-4 sm:gap-6 w-full max-w-5xl">

@@ -21,7 +21,8 @@ export const mapOptions = (additionalOptions: { [key: string]: unknown | google.
     fullscreenControl: false,
     zoomControl: false,
     cameraControl: false,
-    colorScheme: 'DARK',
+    // Light basemap: it reads like a paper road map and matches the road-sign world.
+    colorScheme: 'LIGHT',
     scrollwheel: true,
     disableDoubleClickZoom: false,
     clickableIcons: false,

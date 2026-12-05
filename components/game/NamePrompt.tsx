@@ -14,7 +14,7 @@ onSubmit, which gates the rest of the game-room initialization.
 
 import { useState } from 'react';
 
-import GlassAmbience from '@/components/utils/GlassAmbience';
+import SignArrow from '@/components/home/SignArrow';
 import { useT } from '@/lib/i18n/I18nProvider';
 
 import { adjectives, badAdjectives, animals } from '../../lib/names';
@@ -35,23 +35,19 @@ export default function NamePrompt({ onSubmit }: { onSubmit: (name: string) => v
     };
 
     return (
-        <section className="relative min-h-dvh flex flex-col items-center justify-center overflow-hidden bg-slate-950 px-4 py-8">
-            <GlassAmbience />
-            <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-6 sm:mb-8">
-                <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-3xl sm:text-5xl font-extrabold tracking-tighter text-transparent text-center sm:text-left">GeoBingBong</h1>
-            </div>
-
-            <form onSubmit={submit} className="glass animate-fade-in-up p-6 md:p-8 rounded-3xl w-full max-w-md flex flex-col gap-4">
+        <section className="sign-world relative min-h-dvh flex flex-col items-center justify-center overflow-hidden bg-slate-950 px-4 py-8">
+            <form onSubmit={submit} className="sign-plate relative flex w-full max-w-md flex-col gap-5 bg-sign-blue px-6 py-8 text-sign-white [--plate:var(--color-sign-blue)] sm:px-9 sm:py-10">
+                <h1 className="text-center text-4xl font-black tracking-[-0.02em] text-sign-white sm:text-5xl">GeoBingBong</h1>
                 <div>
-                    <button type="button" className="text-sm text-slate-300 font-bold uppercase mb-2 block transition-colors hover:text-fuchsia-300" onClick={() => setShowBadNames(!showBadNames)}>
+                    <button type="button" className="mb-2 block text-sm font-bold uppercase tracking-wide text-sign-white/85 transition-colors hover:text-sign-white" onClick={() => setShowBadNames(!showBadNames)}>
                         {showBadNames ? t('home.yourBadassName') : t('home.yourName')}
                     </button>
-                    <input type="text" autoFocus placeholder={t('home.namePlaceholder')} className="glass-inset w-full p-4 rounded-xl text-white font-medium text-lg placeholder:text-slate-500 transition-shadow focus:shadow-[0_0_0_2px_rgba(129,140,248,0.7)] focus:outline-none" value={name} onChange={(e) => setName(e.target.value)} />
-                    <p className="mt-2 text-sm text-slate-500">{t('game.namePromptHint')}</p>
+                    <input type="text" autoFocus placeholder={t('home.namePlaceholder')} className="w-full rounded-lg bg-sign-blue-deep p-4 text-lg font-medium text-sign-white placeholder:text-sign-white/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sign-yellow" value={name} onChange={(e) => setName(e.target.value)} />
+                    <p className="mt-2 text-sm text-sign-white/85">{t('game.namePromptHint')}</p>
                 </div>
 
-                <button type="submit" className="btn-sheen press w-full bg-violet-500 text-white font-bold py-4 rounded-xl tracking-wide uppercase">
-                    {t('home.joinGame')}
+                <button type="submit" className="press flex w-full items-center justify-center gap-3 rounded-lg bg-sign-yellow px-6 py-4 text-lg font-black uppercase tracking-wide text-[#111] hover:brightness-105">
+                    {t('home.joinGame')} <SignArrow className="h-6 w-6" />
                 </button>
             </form>
         </section>

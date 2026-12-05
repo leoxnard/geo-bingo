@@ -35,25 +35,35 @@ export default async function OpenGraphImage() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 64,
-                background: 'radial-gradient(circle at 20% 20%, #312e81 0%, transparent 55%), radial-gradient(circle at 85% 85%, #701a75 0%, transparent 50%), #0f172a',
-                color: 'white',
+                background: 'linear-gradient(180deg, #a9b8c7 0%, #e3e7ea 100%)',
+                color: '#f2f1ec',
             }}
         >
-            <img src={logoSrc} width={280} height={280} alt="" style={{ borderRadius: 64 }} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div
-                    style={{
-                        fontSize: 108,
-                        fontWeight: 800,
-                        letterSpacing: -4,
-                        backgroundImage: 'linear-gradient(90deg, #a5b4fc, #c4b5fd, #f0abfc)',
-                        backgroundClip: 'text',
-                        color: 'transparent',
-                    }}
-                >
-                    GeoBingBong
+            <div
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 56,
+                    padding: '56px 72px',
+                    background: '#1d5fae',
+                    borderRadius: 28,
+                    border: '10px solid #1d5fae',
+                    boxShadow: 'inset 0 0 0 6px #f2f1ec, 0 30px 50px -24px rgba(0,0,0,0.5)',
+                }}
+            >
+                <img src={logoSrc} width={240} height={240} alt="" style={{ borderRadius: 52 }} />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                    <div
+                        style={{
+                            fontSize: 108,
+                            fontWeight: 900,
+                            letterSpacing: -3,
+                        }}
+                    >
+                        GeoBingBong
+                    </div>
+                    <div style={{ fontSize: 46, fontWeight: 600 }}>Multiplayer Street View Bingo</div>
                 </div>
-                <div style={{ fontSize: 48, color: '#cbd5e1' }}>Multiplayer Street View Bingo</div>
             </div>
         </div>,
         size,

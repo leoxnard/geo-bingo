@@ -4,7 +4,8 @@
 ================================================================================
 CHECKLIST LIST
 ================================================================================
-The list-mode (non-bingo) checklist of categories. Renders either the `compact`
+The list-mode (non-bingo) checklist of categories, drawn as sign plates (open =
+asphalt with a dashed white border, found = motorway green with the find photo). Renders either the `compact`
 layout (single row per category) or the `roomy` layout (stacked label + actions),
 chosen by the parent based on available vertical space.
 ================================================================================
@@ -49,10 +50,14 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                         const streetViewImageUrl = foundSub ? getStreetViewImageUrl(foundSub) : '';
 
                         return (
-                            <li key={`${i}-${cat}`} style={{ minHeight: COMPACT_MIN, maxHeight: COMPACT_MAX }} className={`relative p-1.5 rounded-xl border transition-all cursor-pointer flex items-center gap-1.5 flex-1 w-full ${foundSub ? 'shadow-md border-white/25' : isBlocked ? 'glass-inset !border-red-500 opacity-60' : 'glass hover:brightness-125'} ${foundSub?.ai_verdict === false ? '!border-red-500' : foundSub?.ai_verdict === true ? '!border-green-500' : ''}`}>
-                                <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
+                            <li
+                                key={`${i}-${cat}`}
+                                style={{ minHeight: COMPACT_MIN, maxHeight: COMPACT_MAX }}
+                                className={`relative p-1.5 rounded-lg border-2 transition-colors cursor-pointer flex items-center gap-1.5 flex-1 w-full ${foundSub ? 'bg-sign-green border-sign-white' : isBlocked ? 'bg-slate-900 border-dashed !border-red-500 opacity-60' : 'bg-slate-900 border-dashed border-sign-white/70 hover:bg-slate-800'} ${foundSub?.ai_verdict === false ? '!border-red-500' : foundSub?.ai_verdict === true ? '!border-green-500' : ''}`}
+                            >
+                                <div className="absolute inset-0 rounded-md overflow-hidden pointer-events-none">
                                     {foundSub && <img src={streetViewImageUrl} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
-                                    {foundSub && <div className="absolute inset-0 bg-black/50 z-0"></div>}
+                                    {foundSub && <div className="absolute inset-0 bg-black/30 z-0"></div>}
                                 </div>
 
                                 <div className="relative z-10 flex items-center justify-between w-full h-full gap-1.5 min-w-0">
@@ -60,9 +65,9 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                         <span className={`text-xs leading-tight truncate font-medium px-1 ${foundSub ? 'text-white drop-' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
                                         {hint && (
                                             <div className="relative group flex-shrink-0 cursor-help" onClick={(e) => e.stopPropagation()}>
-                                                <FaInfoCircle className={`transition-colors ${foundSub ? 'text-white/70 hover:text-white' : 'text-slate-400 hover:text-white'}`} size={12} />
+                                                <FaInfoCircle className={`transition-colors ${foundSub ? 'text-white/70 hover:text-white' : 'text-slate-300 hover:text-white'}`} size={12} />
                                                 <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-max max-w-[200px] glass-dark text-white text-xs p-2 rounded-lg z-[100] whitespace-normal text-center cursor-default">
-                                                    <span className="font-bold text-indigo-300">{t('sv.tip')}</span> {hint}
+                                                    <span className="font-bold text-sign-white underline">{t('sv.tip')}</span> {hint}
                                                 </div>
                                             </div>
                                         )}
@@ -77,7 +82,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                                     handleSubmit(cat);
                                                 }}
                                                 disabled={submittingCategory === cat || !inStreetView || isBlocked}
-                                                className={`h-full px-4 py-1 text-[8px] font-bold rounded-lg shadow uppercase transition-all whitespace-nowrap ${isBlocked ? 'bg-red-900/50 text-red-300 cursor-not-allowed' : !inStreetView ? 'bg-slate-600 text-slate-400 cursor-not-allowed' : 'bg-green-600/30 hover:bg-green-500/30 text-white'}`}
+                                                className={`h-full px-4 py-1 text-[8px] font-bold rounded-md uppercase transition-colors whitespace-nowrap ${isBlocked ? 'bg-red-900/50 text-red-300 cursor-not-allowed' : !inStreetView ? 'bg-slate-600 text-slate-300 cursor-not-allowed' : 'bg-sign-white text-[#111] hover:brightness-90'}`}
                                             >
                                                 {submittingCategory === cat ? t('sv.saving') : isBlocked ? t('sv.claimed') : !inStreetView ? t('sv.enterStreetview') : t('sv.save')}
                                             </button>
@@ -91,7 +96,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                                             handleSubmit(cat);
                                                         }}
                                                         disabled={submittingCategory === cat || !inStreetView}
-                                                        className={`px-2 py-1 text-[7px] font-bold rounded-lg shadow uppercase transition-all whitespace-nowrap ${!inStreetView ? 'bg-slate-600/30 text-slate-300 cursor-not-allowed' : 'bg-amber-700/40 hover:bg-amber-600/40 text-white'}`}
+                                                        className={`px-2 py-1 text-[7px] font-bold rounded-md uppercase transition-colors whitespace-nowrap ${!inStreetView ? 'bg-slate-600/30 text-slate-300 cursor-not-allowed' : 'bg-sign-white text-[#111] hover:brightness-90'}`}
                                                     >
                                                         {submittingCategory === cat ? '...' : !inStreetView ? t('sv.enterStreetview') : t('sv.overwrite')}
                                                     </button>
@@ -102,7 +107,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                                         e.stopPropagation();
                                                         jumpToLocation(foundSub);
                                                     }}
-                                                    className={`${exclusiveMode ? 'flex-1' : 'flex-[0.5]'} bg-slate-700/40 hover:bg-slate-500/30 px-2 py-1 text-[7px] text-white font-bold rounded-lg shadow uppercase transition-all whitespace-nowrap`}
+                                                    className={`${exclusiveMode ? 'flex-1' : 'flex-[0.5]'} bg-sign-white text-[#111] hover:brightness-90 px-2 py-1 text-[7px] font-bold rounded-md uppercase transition-colors whitespace-nowrap`}
                                                 >
                                                     {t('sv.view')}
                                                 </button>
@@ -124,10 +129,14 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                         const streetViewImageUrl = foundSub ? getStreetViewImageUrl(foundSub) : '';
 
                         return (
-                            <li key={`${i}-${cat}`} style={{ minHeight: ROOMY_MIN, maxHeight: ROOMY_MAX }} className={`relative p-2 rounded-xl border transition-all cursor-pointer flex flex-col justify-between flex-1 w-full ${foundSub ? 'shadow-md border-white/25' : isBlocked ? 'glass-inset !border-red-500 opacity-60' : 'glass hover:brightness-125'} ${foundSub?.ai_verdict === false ? '!border-red-500' : foundSub?.ai_verdict === true ? '!border-green-500' : ''}`}>
-                                <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
+                            <li
+                                key={`${i}-${cat}`}
+                                style={{ minHeight: ROOMY_MIN, maxHeight: ROOMY_MAX }}
+                                className={`relative p-2 rounded-lg border-2 transition-colors cursor-pointer flex flex-col justify-between flex-1 w-full ${foundSub ? 'bg-sign-green border-sign-white' : isBlocked ? 'bg-slate-900 border-dashed !border-red-500 opacity-60' : 'bg-slate-900 border-dashed border-sign-white/70 hover:bg-slate-800'} ${foundSub?.ai_verdict === false ? '!border-red-500' : foundSub?.ai_verdict === true ? '!border-green-500' : ''}`}
+                            >
+                                <div className="absolute inset-0 rounded-md overflow-hidden pointer-events-none">
                                     {foundSub && <img src={streetViewImageUrl} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
-                                    {foundSub && <div className="absolute inset-0 bg-black/50 z-0"></div>}
+                                    {foundSub && <div className="absolute inset-0 bg-black/30 z-0"></div>}
                                 </div>
 
                                 {/* TOP PART */}
@@ -137,9 +146,9 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                             <span className={`text-sm truncate font-medium pb-1 ${getAiVerdictState(foundSub) === 'rejected' ? 'text-red-400' : foundSub ? 'text-white drop-' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
                                             {hint && (
                                                 <div className="ml-1.5 relative group flex-shrink-0 cursor-help" onClick={(e) => e.stopPropagation()}>
-                                                    <FaInfoCircle className={`transition-colors ${foundSub ? 'text-white/70 hover:text-white' : 'text-slate-400 hover:text-white'}`} size={12} />
+                                                    <FaInfoCircle className={`transition-colors ${foundSub ? 'text-white/70 hover:text-white' : 'text-slate-300 hover:text-white'}`} size={12} />
                                                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-max max-w-[200px] glass-dark text-white text-xs p-2 rounded-lg z-[100] whitespace-normal text-center cursor-default">
-                                                        <span className="font-bold text-indigo-300">{t('sv.tip')}</span> {hint}
+                                                        <span className="font-bold text-sign-white underline">{t('sv.tip')}</span> {hint}
                                                     </div>
                                                 </div>
                                             )}
@@ -147,7 +156,9 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                         {foundSub?.ai_verdict === false && foundSub?.ai_reason ? (
                                             <AiReasonLabel reason={foundSub.ai_reason} />
                                         ) : (
-                                            <span className={`text-[10px] font-bold uppercase whitespace-nowrap flex-shrink-0 ${foundSub?.ai_verdict === false ? 'text-red-400 drop-' : foundSub?.ai_verdict === true ? 'text-green-400 drop-' : isBlocked ? 'text-red-500' : 'text-slate-500'}`}>{foundSub?.ai_verdict === false ? t('sv.aiVerifyFailed') : foundSub?.ai_verdict === true ? t('sv.aiVerified') : foundSub ? t('sv.unverified') : isBlocked ? t('sv.locked') : t('sv.pending')}</span>
+                                            <span className={`text-[10px] font-bold uppercase whitespace-nowrap flex-shrink-0 ${foundSub?.ai_verdict === false ? 'text-red-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : foundSub?.ai_verdict === true ? 'text-green-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : isBlocked ? 'text-red-400' : 'text-slate-300'}`}>
+                                                {foundSub?.ai_verdict === false ? t('sv.aiVerifyFailed') : foundSub?.ai_verdict === true ? t('sv.aiVerified') : foundSub ? t('sv.unverified') : isBlocked ? t('sv.locked') : t('sv.pending')}
+                                            </span>
                                         )}
                                     </div>
                                 </div>
@@ -161,9 +172,9 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                                 handleSubmit(cat);
                                             }}
                                             disabled={submittingCategory === cat || !inStreetView || isBlocked}
-                                            className={`flex-1 text-[10px] px-2 py-1.5 font-bold rounded-lg shadow uppercase transition-all ${isBlocked ? 'bg-red-900/50 text-red-300 cursor-not-allowed' : !inStreetView ? 'bg-slate-600 text-slate-400 cursor-not-allowed' : 'bg-green-600/30 hover:bg-green-500/30 text-white'}`}
+                                            className={`flex-1 text-[10px] px-2 py-1.5 font-bold rounded-md uppercase transition-colors ${isBlocked ? 'bg-red-900/50 text-red-300 cursor-not-allowed' : !inStreetView ? 'bg-slate-600 text-slate-300 cursor-not-allowed' : 'bg-sign-white text-[#111] hover:brightness-90'}`}
                                         >
-                                            {submittingCategory === cat ? 'Saving...' : isBlocked ? 'Claimed' : !inStreetView ? 'Enter Streetview' : 'Save'}
+                                            {submittingCategory === cat ? t('sv.saving') : isBlocked ? t('sv.claimed') : !inStreetView ? t('sv.enterStreetview') : t('sv.save')}
                                         </button>
                                     ) : (
                                         <>
@@ -175,9 +186,9 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                                         handleSubmit(cat);
                                                     }}
                                                     disabled={submittingCategory === cat || !inStreetView}
-                                                    className={`flex-1 text-[9px] px-2 py-1.5 font-bold rounded-lg shadow uppercase transition-all ${!inStreetView ? 'bg-slate-600/30 text-slate-300 cursor-not-allowed' : 'bg-amber-700/40 hover:bg-amber-600/40 text-white'}`}
+                                                    className={`flex-1 text-[9px] px-2 py-1.5 font-bold rounded-md uppercase transition-colors ${!inStreetView ? 'bg-slate-600/30 text-slate-300 cursor-not-allowed' : 'bg-sign-white text-[#111] hover:brightness-90'}`}
                                                 >
-                                                    {submittingCategory === cat ? '...' : !inStreetView ? 'Enter Streetview' : 'Overwrite'}
+                                                    {submittingCategory === cat ? '...' : !inStreetView ? t('sv.enterStreetview') : t('sv.overwrite')}
                                                 </button>
                                             )}
                                             <button
@@ -186,7 +197,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                                     e.stopPropagation();
                                                     jumpToLocation(foundSub);
                                                 }}
-                                                className={`${exclusiveMode ? 'flex-1' : 'flex-[0.5]'} bg-slate-700/40 hover:bg-slate-500/30 text-[9px] px-2 py-1.5 text-white font-bold rounded-lg shadow uppercase transition-all`}
+                                                className={`${exclusiveMode ? 'flex-1' : 'flex-[0.5]'} bg-sign-white text-[#111] hover:brightness-90 text-[9px] px-2 py-1.5 text-white font-bold rounded-md uppercase transition-colors`}
                                             >
                                                 {t('sv.view')}
                                             </button>

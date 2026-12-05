@@ -22,9 +22,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GoogleMap, StreetViewPanorama, useJsApiLoader } from '@react-google-maps/api';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
-import { FaArrowLeft, FaFlag, FaSpinner } from 'react-icons/fa';
+import { FaFlag, FaSpinner } from 'react-icons/fa';
 
 import { useUser } from '@/components/community/useUser';
+import SignArrow from '@/components/home/SignArrow';
 import { initialWorldZoom, panoOptions, safeStartCenter } from '@/components/streetview/streetViewHelpers';
 import { verifySingleView } from '@/components/utils/aiVerify';
 import { ExitButton } from '@/components/utils/Elements';
@@ -277,7 +278,7 @@ export default function DailyChallengeView({ date }: { date: string }) {
     if (phase === 'loading' || !isLoaded) {
         return (
             <div className="flex h-dvh flex-col items-center justify-center gap-3 bg-slate-950 text-slate-300">
-                <FaSpinner className="animate-spin text-indigo-400" size={28} />
+                <FaSpinner className="animate-spin text-sign-white" size={28} />
                 <p>{t('daily.loadingChallenge')}</p>
             </div>
         );
@@ -287,7 +288,7 @@ export default function DailyChallengeView({ date }: { date: string }) {
         return (
             <div className="flex h-dvh flex-col items-center justify-center gap-4 bg-slate-950 px-6 text-center text-slate-300">
                 <p className="text-lg font-medium">{t('daily.noChallenge')}</p>
-                <Link href="/daily" className="press rounded-xl bg-indigo-500 px-5 py-2.5 font-bold uppercase text-white">
+                <Link href="/daily" className="press rounded-lg bg-sign-yellow px-5 py-2.5 font-bold uppercase text-[#111] hover:brightness-105">
                     {t('daily.backToHub')}
                 </Link>
             </div>
@@ -296,37 +297,37 @@ export default function DailyChallengeView({ date }: { date: string }) {
 
     if (phase === 'done') {
         return (
-            <main className="min-h-dvh bg-slate-950 px-4 py-8 text-white">
+            <main className="sign-world min-h-dvh bg-slate-950 px-4 py-8 text-sign-white">
                 <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-                    <Link href="/daily" className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white">
-                        <FaArrowLeft size={12} /> {t('daily.backToHub')}
+                    <Link href="/daily" className="sign-plate press inline-flex w-fit items-center gap-2 bg-sign-blue px-4 py-2.5 text-base font-bold [--plate:var(--color-sign-blue)] hover:brightness-110">
+                        <SignArrow rotate={-90} className="h-5 w-5" /> {t('daily.backToHub')}
                     </Link>
 
-                    <div className="rounded-2xl glass p-6 text-center">
-                        <p className="text-sm uppercase tracking-wide text-slate-400">{resolveDailyCategory(challenge, locale)}</p>
+                    <div className="sign-plate bg-sign-blue px-6 py-7 text-center [--plate:var(--color-sign-blue)]">
+                        <p className="text-lg font-bold text-sign-white/85">{resolveDailyCategory(challenge, locale)}</p>
                         {outcome === 'found' ? (
                             <>
-                                <h1 className="mt-2 text-2xl font-bold text-indigo-300">{t('daily.accepted')}</h1>
-                                {finalMs != null && <p className="mt-1 font-mono text-4xl font-bold tabular-nums">{formatDuration(finalMs)}</p>}
+                                <h1 className="mt-2 text-4xl font-black tracking-[-0.02em]">{t('daily.accepted')}</h1>
+                                {finalMs != null && <p className="mt-2 font-mono text-5xl font-black tabular-nums">{formatDuration(finalMs)}</p>}
                             </>
                         ) : (
-                            <h1 className="mt-2 text-2xl font-bold text-slate-300">{t('daily.gaveUp')}</h1>
+                            <h1 className="mt-2 text-4xl font-black tracking-[-0.02em]">{t('daily.gaveUp')}</h1>
                         )}
-                        {!user && <p className="mt-3 text-xs text-amber-300">{t('daily.anonNote')}</p>}
+                        {!user && <p className="mt-3 text-sm font-medium text-sign-white/90">{t('daily.anonNote')}</p>}
                         {(isAdmin || !user) && (
-                            <button type="button" onClick={playAgain} className="mt-4 press rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-bold uppercase text-white">
+                            <button type="button" onClick={playAgain} className="mt-4 press rounded-lg border-2 border-sign-white px-5 py-2.5 text-sm font-bold uppercase text-sign-white hover:bg-sign-white hover:text-sign-blue">
                                 admin: {t('daily.replay')}
                             </button>
                         )}
                     </div>
 
-                    <div className="rounded-2xl glass p-4">
-                        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-400">{t('daily.leaderboard')}</h2>
+                    <div className="rounded-xl glass p-5">
+                        <h2 className="mb-3 text-xl font-extrabold tracking-[-0.02em]">{t('daily.leaderboard')}</h2>
                         <DailyLeaderboard date={resolvedDate} refreshKey={leaderboardRefresh} />
                     </div>
 
-                    <div className="rounded-2xl glass p-4">
-                        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-400">{t('daily.finds')}</h2>
+                    <div className="rounded-xl glass p-5">
+                        <h2 className="mb-3 text-xl font-extrabold tracking-[-0.02em]">{t('daily.finds')}</h2>
                         <DailyFindFeed date={resolvedDate} answer={answer} isLoaded={isLoaded} />
                     </div>
                 </div>
@@ -346,17 +347,17 @@ export default function DailyChallengeView({ date }: { date: string }) {
                 <div className={`pointer-events-auto ${!inStreetView && 'invisible'}`}>
                     <ExitButton onExit={() => panoRef.current?.setVisible(false)} />
                 </div>
-                <div className="text-center pointer-events-auto max-w-[55vw] rounded-2xl glass-dark px-4 py-2.5 shadow-xl">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{t('daily.find')}</p>
-                    <p className="truncate text-base font-bold text-white sm:text-lg">{resolveDailyCategory(challenge, locale)}</p>
+                <div className="text-center pointer-events-auto max-w-[55vw] rounded-xl glass-dark px-4 py-2.5 shadow-xl">
+                    <p className="text-[11px] font-bold text-sign-white/85">{t('daily.find')}</p>
+                    <p className="truncate text-base font-black text-sign-white sm:text-lg">{resolveDailyCategory(challenge, locale)}</p>
                 </div>
                 <div className="pointer-events-auto flex items-center gap-2">
-                    <div className="rounded-2xl glass-dark px-4 py-2.5 font-mono text-xl font-bold tabular-nums text-indigo-300 shadow-xl" aria-live="off">
+                    <div className="rounded-xl glass-dark px-4 py-2.5 font-mono text-xl font-bold tabular-nums text-sign-white shadow-xl" aria-live="off">
                         {/* tick forces re-render */}
                         <span className="sr-only">{tick}</span>
                         {formatDuration(elapsedMs)}
                     </div>
-                    <button type="button" onClick={() => setConfirmingGiveUp(true)} className="h-full rounded-2xl glass-dark px-4 py-4 text-slate-300 shadow-xl hover:text-red-400" title={t('daily.giveUp')}>
+                    <button type="button" onClick={() => setConfirmingGiveUp(true)} className="h-full rounded-xl glass-dark px-4 py-4 text-sign-white shadow-xl hover:text-red-300" title={t('daily.giveUp')}>
                         <FaFlag />
                     </button>
                 </div>
@@ -364,14 +365,14 @@ export default function DailyChallengeView({ date }: { date: string }) {
 
             {!user && (
                 <div className="pointer-events-none absolute inset-x-0 top-[4.5rem] z-20 flex justify-center px-4 sm:top-20">
-                    <span className="pointer-events-auto rounded-full bg-amber-500/90 px-3 py-1 text-xs font-medium text-slate-900 shadow">{t('daily.guestBanner')}</span>
+                    <span className="pointer-events-auto rounded-md bg-sign-white px-3 py-1 text-xs font-bold text-sign-blue shadow">{t('daily.guestBanner')}</span>
                 </div>
             )}
 
             {/* Bottom: I found it (click-through container so the map's Pegman stays reachable) */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2 p-4 sm:p-6">
                 {lastReason && <p className="max-w-md rounded-xl bg-red-900/80 px-3 py-2 text-center text-xs text-red-100 shadow">{t('daily.notAcceptedReason', { reason: lastReason })}</p>}
-                <button type="button" onClick={onFound} disabled={phase === 'verifying'} className="pointer-events-auto flex items-center gap-2 btn-sheen press rounded-full bg-violet-500 px-8 py-3.5 text-base font-bold uppercase tracking-wide text-white shadow-2xl transition-all disabled:opacity-60">
+                <button type="button" onClick={onFound} disabled={phase === 'verifying'} className="pointer-events-auto flex items-center gap-2 press rounded-lg bg-sign-yellow px-8 py-3.5 text-base font-black uppercase tracking-wide text-[#111] shadow-2xl hover:brightness-105 disabled:opacity-60">
                     {phase === 'verifying' ? (
                         <>
                             <FaSpinner className="animate-spin" /> {t('daily.verifying')}
@@ -385,13 +386,13 @@ export default function DailyChallengeView({ date }: { date: string }) {
             {/* Give-up confirm */}
             {confirmingGiveUp && (
                 <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/60 p-4">
-                    <div className="flex w-full max-w-sm flex-col gap-4 rounded-2xl glass p-6 text-center">
-                        <p className="font-medium text-white">{t('daily.giveUpConfirm')}</p>
+                    <div className="flex w-full max-w-sm flex-col gap-4 rounded-xl glass p-6 text-center">
+                        <p className="font-bold text-sign-white">{t('daily.giveUpConfirm')}</p>
                         <div className="flex justify-center gap-2">
-                            <button type="button" onClick={() => setConfirmingGiveUp(false)} className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-slate-600">
+                            <button type="button" onClick={() => setConfirmingGiveUp(false)} className="rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold uppercase text-sign-white hover:bg-sign-white hover:text-sign-blue">
                                 {t('daily.keepPlaying')}
                             </button>
-                            <button type="button" onClick={onGiveUp} className="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-red-500">
+                            <button type="button" onClick={onGiveUp} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-red-500">
                                 {t('daily.giveUp')}
                             </button>
                         </div>

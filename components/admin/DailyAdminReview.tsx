@@ -65,7 +65,7 @@ export default function DailyAdminReview() {
             <Centered>
                 <div className="w-full max-w-md">
                     <AuthGate>
-                        <p className="text-sm text-emerald-300">{t('community.signedIn')}</p>
+                        <p className="text-sm text-sign-white">{t('community.signedIn')}</p>
                     </AuthGate>
                 </div>
             </Centered>
@@ -91,13 +91,13 @@ export default function DailyAdminReview() {
     };
 
     return (
-        <main className="min-h-dvh bg-slate-900 px-4 py-8 text-white">
+        <main className="min-h-dvh bg-slate-900 px-4 py-8 text-sign-white">
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-                <h1 className="text-2xl font-bold text-indigo-300">{t('daily.admin.title')}</h1>
+                <h1 className="text-2xl font-bold text-sign-white">{t('daily.admin.title')}</h1>
 
                 <div className="flex flex-wrap gap-2">
                     {tabs.map((tb) => (
-                        <button key={tb} type="button" onClick={() => setTab(tb)} className={`rounded-lg px-3 py-1.5 text-sm font-bold uppercase tracking-wide transition-colors ${tab === tb ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>
+                        <button key={tb} type="button" onClick={() => setTab(tb)} className={`rounded-lg px-3 py-1.5 text-sm font-bold uppercase transition-colors ${tab === tb ? 'bg-sign-white text-sign-blue' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>
                             {tabLabel[tb]}
                         </button>
                     ))}
@@ -139,8 +139,8 @@ function GameQueue() {
         if (!res.success) toast.error(t('daily.admin.actionError'));
     };
 
-    if (items === null) return <p className="text-sm text-slate-400">{t('common.loading')}</p>;
-    if (items.length === 0) return <p className="text-sm text-slate-400">{t('daily.admin.noPending')}</p>;
+    if (items === null) return <p className="text-sm text-slate-300">{t('common.loading')}</p>;
+    if (items.length === 0) return <p className="text-sm text-slate-300">{t('daily.admin.noPending')}</p>;
 
     return (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -149,14 +149,14 @@ function GameQueue() {
                     {c.lat != null && c.lng != null && <img src={getStreetViewImageUrl({ lat: c.lat, lng: c.lng, heading: c.heading ?? 0, pitch: c.pitch ?? 0, zoom: c.zoom ?? 1 }, 300)} alt={c.category} className="aspect-video w-full object-cover" loading="lazy" />}
                     <div className="flex items-center justify-between gap-2 p-3">
                         <div className="min-w-0">
-                            <p className="truncate font-bold text-white">{c.category}</p>
-                            <p className="text-[11px] uppercase text-slate-500">{c.source}</p>
+                            <p className="truncate font-bold text-sign-white">{c.category}</p>
+                            <p className="text-[11px] uppercase text-slate-300">{c.source}</p>
                         </div>
                         <div className="flex flex-shrink-0 gap-1">
-                            <button type="button" onClick={() => review(c.id, 'approved')} className="rounded-lg bg-emerald-600 p-2 text-white hover:bg-emerald-500" title={t('daily.admin.approve')}>
+                            <button type="button" onClick={() => review(c.id, 'approved')} className="rounded-lg bg-sign-green p-2 text-sign-white hover:brightness-125" title={t('daily.admin.approve')}>
                                 <FaCheck size={12} />
                             </button>
-                            <button type="button" onClick={() => review(c.id, 'rejected')} className="rounded-lg bg-red-600 p-2 text-white hover:bg-red-500" title={t('daily.admin.reject')}>
+                            <button type="button" onClick={() => review(c.id, 'rejected')} className="rounded-lg bg-red-600 p-2 text-sign-white hover:bg-red-500" title={t('daily.admin.reject')}>
                                 <FaTimes size={12} />
                             </button>
                         </div>
@@ -226,8 +226,8 @@ function AiGenerate({ isLoaded }: { isLoaded: boolean }) {
     return (
         <div className="flex flex-col gap-4">
             <div className="flex gap-2">
-                <input value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && runSearch()} placeholder={t('daily.admin.searchLocation')} className="flex-1 rounded-xl border border-slate-600 bg-slate-900 p-2.5 text-white outline-none focus:border-indigo-500" />
-                <button type="button" onClick={runSearch} className="rounded-xl bg-slate-700 px-4 font-bold text-white hover:bg-slate-600">
+                <input value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && runSearch()} placeholder={t('daily.admin.searchLocation')} className="flex-1 rounded-xl border border-slate-600 bg-slate-900 p-2.5 text-sign-white outline-none focus:border-sign-yellow" />
+                <button type="button" onClick={runSearch} className="rounded-xl bg-slate-700 px-4 font-bold text-sign-white hover:bg-slate-600">
                     {t('daily.admin.searchGo')}
                 </button>
             </div>
@@ -247,30 +247,30 @@ function AiGenerate({ isLoaded }: { isLoaded: boolean }) {
                         <MarkerF position={center} />
                     </GoogleMap>
                 ) : (
-                    <div className="flex h-full items-center justify-center text-slate-400">{t('common.loading')}</div>
+                    <div className="flex h-full items-center justify-center text-slate-300">{t('common.loading')}</div>
                 )}
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-                <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">
+                <label className="flex flex-col gap-1 text-xs font-medium text-slate-300">
                     {t('daily.admin.radius')}
-                    <input type="number" min={1} max={100} value={radius} onChange={(e) => setRadius(Math.max(1, Number(e.target.value)))} className="rounded-lg border border-slate-600 bg-slate-900 p-2 text-white outline-none" />
+                    <input type="number" min={1} max={100} value={radius} onChange={(e) => setRadius(Math.max(1, Number(e.target.value)))} className="rounded-lg border border-slate-600 bg-slate-900 p-2 text-sign-white outline-none" />
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">
+                <label className="flex flex-col gap-1 text-xs font-medium text-slate-300">
                     {t('daily.admin.difficulty')}
-                    <select value={difficulty} onChange={(e) => setDifficulty(e.target.value as 'default' | 'easy' | 'hard')} className="rounded-lg border border-slate-600 bg-slate-900 p-2 text-white outline-none">
+                    <select value={difficulty} onChange={(e) => setDifficulty(e.target.value as 'default' | 'easy' | 'hard')} className="rounded-lg border border-slate-600 bg-slate-900 p-2 text-sign-white outline-none">
                         <option value="default">default</option>
                         <option value="easy">easy</option>
                         <option value="hard">hard</option>
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">
+                <label className="flex flex-col gap-1 text-xs font-medium text-slate-300">
                     {t('daily.admin.count')}
-                    <input type="number" min={1} max={24} value={count} onChange={(e) => setCount(Math.max(1, Number(e.target.value)))} className="rounded-lg border border-slate-600 bg-slate-900 p-2 text-white outline-none" />
+                    <input type="number" min={1} max={24} value={count} onChange={(e) => setCount(Math.max(1, Number(e.target.value)))} className="rounded-lg border border-slate-600 bg-slate-900 p-2 text-sign-white outline-none" />
                 </label>
             </div>
 
-            <button type="button" onClick={generate} disabled={generating} className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 font-bold uppercase text-white hover:bg-indigo-500 disabled:opacity-50">
+            <button type="button" onClick={generate} disabled={generating} className="flex items-center justify-center gap-2 rounded-xl border-2 border-sign-white bg-sign-blue py-3 font-bold uppercase text-sign-white hover:brightness-110 disabled:opacity-50">
                 {generating ? (
                     <>
                         <FaSpinner className="animate-spin" /> {t('daily.admin.generating')}
@@ -282,7 +282,7 @@ function AiGenerate({ isLoaded }: { isLoaded: boolean }) {
 
             {results && (
                 <>
-                    <p className="text-xs text-slate-500">{t('daily.admin.aiTileHelp')}</p>
+                    <p className="text-xs text-slate-300">{t('daily.admin.aiTileHelp')}</p>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         {results.map((cat) => {
                             const place = cat.matchedPlaces[0];
@@ -347,8 +347,8 @@ function AiResultTile({ place, defaultName, onAdd }: { place: { lat: number; lng
         <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-800">
             <div ref={divRef} className="aspect-square w-full bg-slate-900" />
             <div className="flex flex-col gap-1.5 p-2">
-                <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-xs text-white outline-none focus:border-indigo-500" />
-                <button type="button" onClick={add} disabled={added || busy || !name.trim()} className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-indigo-600 py-1.5 text-xs font-bold uppercase text-white hover:bg-indigo-500 disabled:opacity-50">
+                <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-xs text-sign-white outline-none focus:border-sign-yellow" />
+                <button type="button" onClick={add} disabled={added || busy || !name.trim()} className="flex w-full items-center justify-center gap-1.5 rounded-lg border-2 border-sign-white bg-sign-blue py-1.5 text-xs font-bold uppercase text-sign-white hover:brightness-110 disabled:opacity-50">
                     {busy ? <FaSpinner className="animate-spin" /> : null} {added ? t('daily.admin.addedShort') : t('daily.admin.add')}
                 </button>
             </div>
@@ -415,7 +415,7 @@ function ManualSelect({ isLoaded }: { isLoaded: boolean }) {
     if (!captured) {
         return (
             <div className="flex flex-col gap-3">
-                <p className="text-xs text-slate-500">{t('daily.admin.manualHelp')}</p>
+                <p className="text-xs text-slate-300">{t('daily.admin.manualHelp')}</p>
                 <div className="h-[78vh] overflow-hidden rounded-xl border border-slate-700">
                     <StreetViewExplorer isLoaded={isLoaded} mode="capture" onCaptureSpot={(vp) => setCaptured(vp)} panoAspectSquare />
                 </div>
@@ -430,19 +430,19 @@ function ManualSelect({ isLoaded }: { isLoaded: boolean }) {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                 <img src={getStreetViewImageUrl(captured, 240)} alt="" className="h-28 w-28 flex-shrink-0 rounded-xl object-cover" />
                 <div className="flex flex-1 flex-col gap-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{t('daily.admin.exampleLabel')}</p>
-                    <input autoFocus type="text" placeholder={t('community.categoryNamePlaceholder')} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && onAdd()} className="w-full rounded-xl border border-slate-600 bg-slate-900 p-3 text-white outline-none focus:border-indigo-500" />
+                    <p className="text-[11px] font-bold uppercase text-slate-300">{t('daily.admin.exampleLabel')}</p>
+                    <input autoFocus type="text" placeholder={t('community.categoryNamePlaceholder')} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && onAdd()} className="w-full rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-sign-yellow" />
                     <div className="flex gap-2">
-                        <button type="button" onClick={reset} className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-slate-600">
+                        <button type="button" onClick={reset} className="rounded-xl px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue">
                             {t('daily.admin.reframe')}
                         </button>
-                        <button type="button" onClick={onAdd} disabled={!name.trim() || busy} className="flex-1 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-indigo-500 disabled:opacity-50">
+                        <button type="button" onClick={onAdd} disabled={!name.trim() || busy} className="flex-1 rounded-xl border-2 border-sign-white bg-sign-blue px-4 py-2 text-sm font-bold uppercase text-sign-white hover:brightness-110 disabled:opacity-50">
                             {busy ? t('daily.admin.translating') : t('daily.admin.addChallenge')}
                         </button>
                     </div>
                 </div>
             </div>
-            <p className="text-xs text-slate-500">{t('daily.admin.configureHelp')}</p>
+            <p className="text-xs text-slate-300">{t('daily.admin.configureHelp')}</p>
             <LobbyMap
                 isHost
                 isLoaded={isLoaded}
@@ -487,19 +487,19 @@ function DatabaseImport() {
 
     return (
         <div className="flex flex-col gap-4">
-            <p className="text-sm text-slate-400">{t('daily.admin.databaseHelp')}</p>
+            <p className="text-sm text-slate-300">{t('daily.admin.databaseHelp')}</p>
             <div className="flex flex-wrap gap-2">
-                <button type="button" disabled={busy} onClick={() => add(categoriesBalanced.english)} className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-slate-600 disabled:opacity-50">
+                <button type="button" disabled={busy} onClick={() => add(categoriesBalanced.english)} className="rounded-lg px-3 py-1.5 text-sm font-bold border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
                     + {t('daily.admin.importBalanced')}
                 </button>
-                <button type="button" disabled={busy} onClick={() => add(categoriesSimple.english)} className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-slate-600 disabled:opacity-50">
+                <button type="button" disabled={busy} onClick={() => add(categoriesSimple.english)} className="rounded-lg px-3 py-1.5 text-sm font-bold border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
                     + {t('daily.admin.importSimple')}
                 </button>
-                <button type="button" disabled={busy} onClick={() => add(categoriesHard.english)} className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-slate-600 disabled:opacity-50">
+                <button type="button" disabled={busy} onClick={() => add(categoriesHard.english)} className="rounded-lg px-3 py-1.5 text-sm font-bold border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
                     + {t('daily.admin.importHard')}
                 </button>
             </div>
-            <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder={t('daily.admin.dbPlaceholder')} rows={6} className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-white outline-none focus:border-indigo-500" />
+            <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder={t('daily.admin.dbPlaceholder')} rows={6} className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-sign-yellow" />
             <button
                 type="button"
                 disabled={busy}
@@ -507,7 +507,7 @@ function DatabaseImport() {
                     add(text.split('\n'));
                     setText('');
                 }}
-                className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 font-bold uppercase text-white hover:bg-indigo-500 disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-xl border-2 border-sign-white bg-sign-blue py-3 font-bold uppercase text-sign-white hover:brightness-110 disabled:opacity-50"
             >
                 {busy ? (
                     <>
@@ -559,16 +559,16 @@ function TranslationEditor({ initialName, initialTranslations, thumb, saving, on
     };
 
     return (
-        <div className="flex flex-col gap-3 rounded-xl border border-indigo-500/50 bg-slate-800 p-3">
+        <div className="flex flex-col gap-3 rounded-xl border border-sign-white/40 bg-slate-800 p-3">
             <div className="flex items-start gap-3">
                 {thumb}
                 <div className="flex flex-1 flex-col gap-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{t('daily.admin.originalName')}</label>
-                    <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && save()} className="w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-sm font-bold text-white outline-none focus:border-indigo-500" />
+                    <label className="text-[11px] font-bold uppercase text-slate-300">{t('daily.admin.originalName')}</label>
+                    <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && save()} className="w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-sm font-bold text-sign-white outline-none focus:border-sign-yellow" />
                 </div>
             </div>
 
-            <button type="button" onClick={generate} disabled={generating || !name.trim()} className="flex items-center justify-center gap-2 rounded-lg bg-slate-700 py-2 text-xs font-bold uppercase text-white hover:bg-slate-600 disabled:opacity-50">
+            <button type="button" onClick={generate} disabled={generating || !name.trim()} className="flex items-center justify-center gap-2 rounded-lg bg-slate-700 py-2 text-xs font-bold uppercase text-sign-white hover:bg-slate-600 disabled:opacity-50">
                 {generating ? <FaSpinner className="animate-spin" /> : <FaLanguage size={13} />} {t('daily.admin.generateTranslations')}
             </button>
 
@@ -578,7 +578,7 @@ function TranslationEditor({ initialName, initialTranslations, thumb, saving, on
                         <span className="w-7 flex-shrink-0 text-center text-base" title={LOCALES[code].label}>
                             {LOCALES[code].flag}
                         </span>
-                        <input value={tr[code] ?? ''} onChange={(e) => setTr((p) => ({ ...p, [code]: e.target.value }))} placeholder={LOCALES[code].label} className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-slate-900 p-1.5 text-sm text-white outline-none focus:border-indigo-500" />
+                        <input value={tr[code] ?? ''} onChange={(e) => setTr((p) => ({ ...p, [code]: e.target.value }))} placeholder={LOCALES[code].label} className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-slate-900 p-1.5 text-sm text-sign-white outline-none focus:border-sign-yellow" />
                     </label>
                 ))}
             </div>
@@ -587,7 +587,7 @@ function TranslationEditor({ initialName, initialTranslations, thumb, saving, on
                 <button type="button" onClick={onCancel} className="rounded-lg bg-slate-700 px-4 py-2 text-xs font-bold uppercase text-slate-200 hover:bg-slate-600">
                     {t('common.cancel')}
                 </button>
-                <button type="button" onClick={save} disabled={saving || !name.trim()} className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-indigo-600 py-2 text-xs font-bold uppercase text-white hover:bg-indigo-500 disabled:opacity-50">
+                <button type="button" onClick={save} disabled={saving || !name.trim()} className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-sign-white bg-sign-blue py-2 text-xs font-bold uppercase text-sign-white hover:brightness-110 disabled:opacity-50">
                     {saving ? <FaSpinner className="animate-spin" /> : <FaCheck />} {t('daily.admin.save')}
                 </button>
             </div>
@@ -759,11 +759,11 @@ function ApprovedQueue() {
             <li key={c.id} className="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800 p-3">
                 {thumbOf(c)}
                 <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold text-white">{c.category}</p>
-                    <p className="text-[11px] uppercase text-slate-500">
+                    <p className="truncate font-bold text-sign-white">{c.category}</p>
+                    <p className="text-[11px] uppercase text-slate-300">
                         {c.source}
                         {c.is_fallback ? ` · ${t('daily.admin.fallback')}` : ''}
-                        {!localesComplete(c.category_translations) ? <span className="text-amber-400"> · {t('daily.admin.untranslated')}</span> : ''}
+                        {!localesComplete(c.category_translations) ? <span className="text-sign-white"> · {t('daily.admin.untranslated')}</span> : ''}
                     </p>
                 </div>
                 <div className="flex flex-shrink-0 items-center gap-1">
@@ -780,7 +780,7 @@ function ApprovedQueue() {
                             </button>
                         </>
                     )}
-                    <button type="button" onClick={() => removeCandidate(c)} title={t('daily.admin.delete')} className="rounded-lg bg-slate-700 p-2 text-red-300 hover:bg-red-600 hover:text-white">
+                    <button type="button" onClick={() => removeCandidate(c)} title={t('daily.admin.delete')} className="rounded-lg bg-slate-700 p-2 text-red-300 hover:bg-red-600 hover:text-sign-white">
                         <FaTrash size={11} />
                     </button>
                 </div>
@@ -801,11 +801,11 @@ function ApprovedQueue() {
             <li key={c.challenge_date} className="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800 p-3">
                 {thumbOf(c)}
                 <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold text-white">{c.category}</p>
-                    <p className="text-[11px] uppercase text-slate-500">
-                        {isToday ? <span className="text-indigo-300">{t('daily.today')} · </span> : `${c.challenge_date} · `}
+                    <p className="truncate font-bold text-sign-white">{c.category}</p>
+                    <p className="text-[11px] uppercase text-slate-300">
+                        {isToday ? <span className="text-sign-white">{t('daily.today')} · </span> : `${c.challenge_date} · `}
                         {c.source} · {t('daily.admin.plays', { count: c.attempts })}
-                        {!localesComplete(c.category_translations) ? <span className="text-amber-400"> · {t('daily.admin.untranslated')}</span> : ''}
+                        {!localesComplete(c.category_translations) ? <span className="text-sign-white"> · {t('daily.admin.untranslated')}</span> : ''}
                     </p>
                 </div>
                 <div className="flex flex-shrink-0 items-center gap-1">
@@ -829,28 +829,28 @@ function ApprovedQueue() {
         <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{t('daily.admin.scheduled')}</p>
+                    <p className="text-[11px] font-bold uppercase text-slate-300">{t('daily.admin.scheduled')}</p>
                     <button type="button" onClick={fixTranslations} disabled={fixing} title={t('daily.admin.retranslate')} className="flex items-center gap-1.5 rounded-lg bg-slate-700 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-600 disabled:opacity-50">
                         {fixing ? <FaSpinner className="animate-spin" size={11} /> : <FaLanguage size={13} />} {t('daily.admin.retranslate')}
                     </button>
                 </div>
-                {challenges === null ? <p className="text-sm text-slate-400">{t('common.loading')}</p> : challenges.length === 0 ? <p className="text-sm text-slate-400">{t('daily.admin.noChallengesYet')}</p> : <ul className="flex flex-col gap-2 pr-1">{challenges.map(renderChallenge)}</ul>}
+                {challenges === null ? <p className="text-sm text-slate-300">{t('common.loading')}</p> : challenges.length === 0 ? <p className="text-sm text-slate-300">{t('daily.admin.noChallengesYet')}</p> : <ul className="flex flex-col gap-2 pr-1">{challenges.map(renderChallenge)}</ul>}
             </div>
 
             {items === null ? (
-                <p className="text-sm text-slate-400">{t('common.loading')}</p>
+                <p className="text-sm text-slate-300">{t('common.loading')}</p>
             ) : items.length === 0 ? (
-                <p className="text-sm text-slate-400">{t('daily.admin.queueEmpty')}</p>
+                <p className="text-sm text-slate-300">{t('daily.admin.queueEmpty')}</p>
             ) : (
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-2">
-                        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{t('daily.admin.curatedQueue')}</p>
-                        {curated.length === 0 ? <p className="text-sm text-slate-400">{t('daily.admin.curatedEmpty')}</p> : <ul className="flex flex-col gap-2">{curated.map((c, i) => renderRow(c, i, true))}</ul>}
+                        <p className="text-[11px] font-bold uppercase text-slate-300">{t('daily.admin.curatedQueue')}</p>
+                        {curated.length === 0 ? <p className="text-sm text-slate-300">{t('daily.admin.curatedEmpty')}</p> : <ul className="flex flex-col gap-2">{curated.map((c, i) => renderRow(c, i, true))}</ul>}
                     </div>
 
                     {fallback.length > 0 && (
                         <div className="flex flex-col gap-2">
-                            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{t('daily.admin.fallbackPool', { count: fallback.length })}</p>
+                            <p className="text-[11px] font-bold uppercase text-slate-300">{t('daily.admin.fallbackPool', { count: fallback.length })}</p>
                             <ul className="flex max-h-72 flex-col gap-2 overflow-y-auto pr-1">{fallback.map((c, i) => renderRow(c, i, false))}</ul>
                         </div>
                     )}

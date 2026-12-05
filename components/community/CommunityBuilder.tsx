@@ -21,12 +21,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useJsApiLoader } from '@react-google-maps/api';
 import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { FaArrowLeft, FaCaretDown, FaCaretRight, FaExclamationTriangle, FaInfoCircle, FaPen, FaRegTrashAlt } from 'react-icons/fa';
+import { FaCaretDown, FaCaretRight, FaExclamationTriangle, FaInfoCircle, FaPen, FaRegTrashAlt } from 'react-icons/fa';
 
+import SignArrow from '@/components/home/SignArrow';
 import LobbyMap from '@/components/lobby/LobbyMap';
 import { getStreetViewImageUrl } from '@/components/streetview/streetViewHelpers';
 import { RangeSlider } from '@/components/utils/Elements';
-import GlassAmbience from '@/components/utils/GlassAmbience';
 import { countDrawnBoundaries, GOOGLE_MAPS_LIBRARIES } from '@/components/utils/mapUtils';
 import type { BoundaryPolygon, CommunityCategory, PresetSeed, PresetSettings } from '@/components/utils/types';
 import { createPreset, getPreset, updatePreset } from '@/lib/community';
@@ -45,8 +45,8 @@ const TOTAL_STEPS = 3;
 // Fallback banner emoji used when Gemini can't pick one at publish time.
 const ICON_FALLBACK = '🗺️';
 
-// Indigo-themed checkbox (dark-indigo box, bright indigo + white check when on).
-const CHECKBOX_CLASS = "h-4 w-4 shrink-0 cursor-pointer appearance-none rounded border border-indigo-500 bg-indigo-950 transition-colors checked:bg-indigo-600 disabled:opacity-40 relative after:absolute after:inset-0 after:flex after:items-center after:justify-center after:text-[11px] after:leading-none after:text-white checked:after:content-['✓']";
+// Sign-themed checkbox (white outline, filled white with a blue check when on).
+const CHECKBOX_CLASS = "h-4 w-4 shrink-0 cursor-pointer appearance-none rounded border-2 border-sign-white bg-transparent transition-colors checked:bg-sign-white disabled:opacity-40 relative after:absolute after:inset-0 after:flex after:items-center after:justify-center after:text-[11px] after:font-black after:leading-none after:text-sign-blue checked:after:content-['✓']";
 
 export default function CommunityBuilder() {
     const { t } = useT();
@@ -216,22 +216,22 @@ export default function CommunityBuilder() {
     };
 
     const renderCategoryRow = (name: string, viewpoint: CommunityCategory | null) => (
-        <div key={(viewpoint ? 'a-' : 'p-') + name} className="flex items-start gap-3 glass-inset rounded-xl p-2">
+        <div key={(viewpoint ? 'a-' : 'p-') + name} className="flex items-start gap-3 glass-inset rounded-lg p-2">
             {viewpoint ? (
-                <button type="button" onClick={() => focusOnSpot(viewpoint)} onMouseEnter={() => setHoveredCategory(name)} onMouseLeave={() => setHoveredCategory(null)} title={t('community.jumpToSpot')} aria-label={t('community.jumpToSpot')} className="w-14 h-14 rounded-lg overflow-hidden shrink-0 ring-2 ring-transparent hover:ring-indigo-500 transition-shadow">
+                <button type="button" onClick={() => focusOnSpot(viewpoint)} onMouseEnter={() => setHoveredCategory(name)} onMouseLeave={() => setHoveredCategory(null)} title={t('community.jumpToSpot')} aria-label={t('community.jumpToSpot')} className="w-14 h-14 rounded-lg overflow-hidden shrink-0 ring-2 ring-transparent hover:ring-sign-white transition-shadow">
                     <img src={getStreetViewImageUrl(viewpoint, 120)} alt="" className="w-full h-full object-cover" />
                 </button>
             ) : (
-                <div className="w-14 h-14 rounded-lg shrink-0 glass-inset border border-dashed border-amber-500/40 flex items-center justify-center text-center text-[9px] font-bold uppercase text-amber-400 px-1">{t('community.needsSpot')}</div>
+                <div className="w-14 h-14 rounded-lg shrink-0 glass-inset border-2 border-dashed border-sign-white/60 flex items-center justify-center text-center text-[9px] font-bold uppercase text-sign-white px-1">{t('community.needsSpot')}</div>
             )}
             <div className="flex-1 min-w-0 flex flex-col gap-1.5">
                 <div className="flex items-center gap-2">
                     <span className="text-sm font-medium truncate">{name}</span>
                     {viewpoint?.hint && (
                         <div className="relative group flex-shrink-0 cursor-help" onClick={(e) => e.stopPropagation()}>
-                            <FaInfoCircle className="text-slate-400/70 hover:text-white" size={12} />
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-max max-w-[200px] glass-dark text-white text-xs p-2 rounded-lg z-[100] whitespace-normal text-center cursor-default">
-                                <span className="font-bold text-indigo-300">{t('sv.tip')}</span> {viewpoint.hint}
+                            <FaInfoCircle className="text-slate-300/70 " size={12} />
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-max max-w-[200px] glass-dark text-sign-white text-xs p-2 rounded-lg z-[100] whitespace-normal text-center cursor-default">
+                                <span className="font-bold text-sign-white">{t('sv.tip')}</span> {viewpoint.hint}
                             </div>
                         </div>
                     )}
@@ -243,23 +243,23 @@ export default function CommunityBuilder() {
                                 setRenameValue(name);
                                 setRenameHintValue(viewpoint?.hint ?? '');
                             }}
-                            className="text-slate-500 hover:text-indigo-400 p-1"
+                            className="text-slate-300 hover:text-sign-white p-1"
                             aria-label={t('community.renameCategory')}
                         >
                             <FaPen size={13} />
                         </button>
-                        <button type="button" onClick={() => removeByName(name)} className="text-slate-500 hover:text-red-400 p-1" aria-label={t('community.deleteSpot')}>
+                        <button type="button" onClick={() => removeByName(name)} className="text-slate-300 hover:text-red-300 p-1" aria-label={t('community.deleteSpot')}>
                             <FaRegTrashAlt />
                         </button>
                     </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                     {(submissionsByCategory[name]?.length ?? 0) > 0 && (
-                        <button type="button" onClick={() => setPickerCategory(name)} className="glass press text-[11px] font-bold uppercase px-2 py-1 rounded-md text-slate-200 hover:text-white">
+                        <button type="button" onClick={() => setPickerCategory(name)} className="glass press text-[11px] font-bold uppercase px-2 py-1 rounded-md text-sign-white ">
                             {t('community.fromGame')}
                         </button>
                     )}
-                    <button type="button" onClick={() => takeSnapshot(name)} className="glass press text-[11px] font-bold uppercase px-2 py-1 rounded-md text-slate-200 hover:text-white">
+                    <button type="button" onClick={() => takeSnapshot(name)} className="glass press text-[11px] font-bold uppercase px-2 py-1 rounded-md text-sign-white ">
                         {t('community.replaceLocation')}
                     </button>
                 </div>
@@ -350,20 +350,19 @@ export default function CommunityBuilder() {
     const stepTitles = [t('community.step1Title'), t('community.step2Title'), t('community.step3Title')]; // step3Title = Publish (step 2 in 0-indexed)
 
     return (
-        <main className="relative h-dvh flex flex-col overflow-hidden bg-slate-950 text-white">
-            <GlassAmbience drifters={false} />
+        <main className="sign-world relative h-dvh flex flex-col overflow-hidden bg-slate-950 text-sign-white">
             {/* Header / stepper */}
-            <header className="flex items-center gap-3 py-3 pl-4 pr-16 border-b border-white/10 shrink-0">
-                <button type="button" onClick={() => (step === 0 ? router.push('/community') : setStep((s) => s - 1))} className="text-slate-400 hover:text-white p-1" aria-label={t('community.back')}>
-                    <FaArrowLeft />
+            <header className="flex items-center gap-3 py-3 pl-4 pr-16 border-b-2 border-sign-white/30 shrink-0">
+                <button type="button" onClick={() => (step === 0 ? router.push('/community') : setStep((s) => s - 1))} className="rounded-md p-1.5 text-sign-white hover:bg-sign-white hover:text-sign-blue" aria-label={t('community.back')}>
+                    <SignArrow rotate={-90} className="h-5 w-5" />
                 </button>
                 <div className="flex-1 min-w-0">
-                    <p className="text-xs text-slate-500 uppercase font-bold">{t('community.stepLabel', { current: step + 1, total: TOTAL_STEPS })}</p>
-                    <h1 className="font-bold text-indigo-400 truncate">{stepTitles[step]}</h1>
+                    <h1 className="text-lg font-black tracking-[-0.02em] text-sign-white truncate">{stepTitles[step]}</h1>
+                    <p className="text-xs font-bold text-slate-300">{t('community.stepLabel', { current: step + 1, total: TOTAL_STEPS })}</p>
                 </div>
                 <div className="hidden sm:flex gap-1.5">
                     {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-                        <span key={i} className={`h-2 w-2 rounded-full ${i <= step ? 'bg-indigo-500' : 'bg-white/15'}`} />
+                        <span key={i} className={`h-2 w-2 rounded-sm ${i <= step ? 'bg-sign-white' : 'bg-sign-white/25'}`} />
                     ))}
                 </div>
                 <OptionsButton />
@@ -376,9 +375,9 @@ export default function CommunityBuilder() {
                         <div className="flex-1 min-h-0 relative">
                             <StreetViewExplorer ref={explorerRef} isLoaded={isLoaded} mode="capture" onSave={assignViewpoint} onViewpointChange={handleViewpointChange} spots={categories} existingNames={existingNames} gameBoundary={boundaries} hoveredSpot={hoveredCategory} />
                         </div>
-                        <aside className="w-full md:w-80 border-t md:border-t-0 md:border-l border-white/10 overflow-y-auto p-4 flex flex-col gap-3 shrink-0">
-                            <h2 className="font-bold text-sm uppercase text-slate-400">{t('community.savedCategories', { count: categories.length })}</h2>
-                            {categories.length === 0 && pendingNames.length === 0 && <p className="text-slate-500 text-sm">{t('community.noCategoriesYet')}</p>}
+                        <aside className="w-full md:w-80 border-t md:border-t-0 md:border-l-2 border-sign-white/30 overflow-y-auto p-4 flex flex-col gap-3 shrink-0">
+                            <h2 className="font-bold text-sm uppercase text-slate-300">{t('community.savedCategories', { count: categories.length })}</h2>
+                            {categories.length === 0 && pendingNames.length === 0 && <p className="text-slate-300 text-sm">{t('community.noCategoriesYet')}</p>}
                             {categories.map((cat) => renderCategoryRow(cat.categoryName, cat))}
                             {pendingNames.map((n) => renderCategoryRow(n, null))}
                         </aside>
@@ -390,9 +389,9 @@ export default function CommunityBuilder() {
                         <div className="flex-1 min-h-0">
                             <LobbyMap isHost={true} isLoaded={isLoaded} startingPoint={startingPoint} gameBoundary={boundaries} updateGameModeInfo={updateDraft} extraMarkers={extraMarkers} hoveredCategory={hoveredCategory} />
                         </div>
-                        <aside className="w-full md:w-80 border-t md:border-t-0 md:border-l border-white/10 overflow-y-auto p-4 flex flex-col gap-3 shrink-0">
-                            <h2 className="font-bold text-sm uppercase text-slate-400">{t('community.savedCategories', { count: categories.length })}</h2>
-                            {categories.length === 0 && <p className="text-slate-500 text-sm">{t('community.noCategoriesYet')}</p>}
+                        <aside className="w-full md:w-80 border-t md:border-t-0 md:border-l-2 border-sign-white/30 overflow-y-auto p-4 flex flex-col gap-3 shrink-0">
+                            <h2 className="font-bold text-sm uppercase text-slate-300">{t('community.savedCategories', { count: categories.length })}</h2>
+                            {categories.length === 0 && <p className="text-slate-300 text-sm">{t('community.noCategoriesYet')}</p>}
                             {categories.map((cat) => renderCategoryRow(cat.categoryName, cat))}
                         </aside>
                     </div>
@@ -401,36 +400,36 @@ export default function CommunityBuilder() {
                 {step === 2 && (
                     <div className="h-full overflow-y-auto p-4 sm:p-8 flex flex-col items-center">
                         <div className="w-full max-w-md flex flex-col gap-4">
-                            <h2 className="text-xl font-bold text-indigo-400">{t('community.publishTitle')}</h2>
+                            <h2 className="text-xl font-bold text-sign-white">{t('community.publishTitle')}</h2>
                             <div>
-                                <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('community.presetName')}</label>
-                                <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('community.presetNamePlaceholder')} className="w-full p-3 rounded-xl glass-inset focus:!border-indigo-400 text-white outline-none" />
+                                <label className="text-xs text-slate-300 font-bold uppercase mb-1 block">{t('community.presetName')}</label>
+                                <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('community.presetNamePlaceholder')} className="w-full p-3 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)] text-sign-white outline-none" />
                             </div>
                             <div>
-                                <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('community.presetDesc')}</label>
-                                <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t('community.presetDescPlaceholder')} rows={3} className="w-full p-3 rounded-xl glass-inset focus:!border-indigo-400 text-white outline-none resize-none" />
+                                <label className="text-xs text-slate-300 font-bold uppercase mb-1 block">{t('community.presetDesc')}</label>
+                                <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t('community.presetDescPlaceholder')} rows={3} className="w-full p-3 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)] text-sign-white outline-none resize-none" />
                             </div>
 
                             {/* Icon + category translations are generated automatically on publish */}
-                            <p className="text-xs text-slate-400 glass-inset rounded-xl p-3">{t('community.autoFinalizeNote')}</p>
+                            <p className="text-xs text-slate-300 glass-inset rounded-lg p-3">{t('community.autoFinalizeNote')}</p>
 
                             {/* Game mode — Classic List vs Bingo Grid (Bingo only when the count is a supported square). Ordered like the lobby. */}
                             <div>
-                                <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('settings.gameMode')}</label>
+                                <label className="text-xs text-slate-300 font-bold uppercase mb-1 block">{t('settings.gameMode')}</label>
                                 <div className="flex gap-2">
-                                    <button type="button" onClick={() => setBingoEnabled(false)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${!isBingo ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
+                                    <button type="button" onClick={() => setBingoEnabled(false)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${!isBingo ? 'bg-sign-white text-sign-blue' : 'glass text-sign-white hover:brightness-110'}`}>
                                         {t('settings.classicList')}
                                     </button>
-                                    <button type="button" onClick={() => canBingo && setBingoEnabled(true)} disabled={!canBingo} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${isBingo ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'} disabled:opacity-40 disabled:cursor-not-allowed `}>
+                                    <button type="button" onClick={() => canBingo && setBingoEnabled(true)} disabled={!canBingo} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${isBingo ? 'bg-sign-white text-sign-blue' : 'glass text-sign-white hover:brightness-110'} disabled:opacity-40 disabled:cursor-not-allowed `}>
                                         {t('settings.bingoGrid')}
                                     </button>
                                 </div>
-                                <p className="text-xs text-slate-400 mt-1">{canBingo ? t('community.bingoAvailable', { grid: `${bingoGrid}×${bingoGrid}` }) : t('community.bingoNeedsSquare')}</p>
+                                <p className="text-xs text-slate-300 mt-1">{canBingo ? t('community.bingoAvailable', { grid: `${bingoGrid}×${bingoGrid}` }) : t('community.bingoNeedsSquare')}</p>
 
                                 {/* Draggable board preview — swap categories into the desired grid layout. */}
                                 {isBingo && bingoGrid && (
                                     <>
-                                        <p className="text-xs text-slate-500 mt-3 mb-2">{t('community.bingoGridEditHint')}</p>
+                                        <p className="text-xs text-slate-300 mt-3 mb-2">{t('community.bingoGridEditHint')}</p>
                                         <div className={`grid gap-2 bingo-grid-${bingoGrid}`}>
                                             {categories.map((cat, i) => (
                                                 <div
@@ -444,10 +443,10 @@ export default function CommunityBuilder() {
                                                     }}
                                                     onDragEnd={() => setDraggedBingoIndex(null)}
                                                     title={cat.categoryName}
-                                                    className={`relative flex items-center justify-center text-center rounded-lg glass-inset cursor-grab active:cursor-grabbing hover:border-indigo-500 transition-all overflow-hidden aspect-square p-1 ${draggedBingoIndex === i ? 'opacity-50 scale-95 border-indigo-500' : ''}`}
+                                                    className={`relative flex items-center justify-center text-center rounded-lg glass-inset cursor-grab active:cursor-grabbing transition-all overflow-hidden aspect-square p-1 ${draggedBingoIndex === i ? 'opacity-50' : ''}`}
                                                 >
                                                     {cat.lat !== undefined && <img src={getStreetViewImageUrl(cat, 120)} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-30" />}
-                                                    <span className="relative z-10 text-[10px] sm:text-xs font-bold leading-tight line-clamp-3 [word-break:break-word] text-white drop-">{cat.categoryName}</span>
+                                                    <span className="relative z-10 text-[10px] sm:text-xs font-bold leading-tight line-clamp-3 [word-break:break-word] text-sign-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">{cat.categoryName}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -458,10 +457,10 @@ export default function CommunityBuilder() {
                             {/* Win condition — only relevant for a Bingo grid */}
                             {isBingo && (
                                 <div>
-                                    <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('community.endCondition')}</label>
+                                    <label className="text-xs text-slate-300 font-bold uppercase mb-1 block">{t('community.endCondition')}</label>
                                     <div className="flex gap-2">
                                         {(['timer', 'first_bingo'] as const).map((ec) => (
-                                            <button key={ec} type="button" onClick={() => setSetting('endCondition', ec)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${(settings.endCondition ?? 'timer') === ec ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
+                                            <button key={ec} type="button" onClick={() => setSetting('endCondition', ec)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${(settings.endCondition ?? 'timer') === ec ? 'bg-sign-white text-sign-blue' : 'glass text-sign-white hover:brightness-110'}`}>
                                                 {ec === 'timer' ? t('community.endTimer') : t('community.endFirstBingo')}
                                             </button>
                                         ))}
@@ -472,11 +471,11 @@ export default function CommunityBuilder() {
                             {/* Voting mode — only for Classic List mode (mirrors the lobby) */}
                             {FEATURES.scaleVoting && !isBingo && (
                                 <div>
-                                    <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('settings.votingMode')}</label>
+                                    <label className="text-xs text-slate-300 font-bold uppercase mb-1 block">{t('settings.votingMode')}</label>
                                     <div className="flex gap-2">
                                         {/* Mixed is a per-category, per-game choice, so a preset only carries the two board-wide modes. */}
                                         {(['yes_no', 'scale'] as const).map((vm) => (
-                                            <button key={vm} type="button" onClick={() => setSetting('votingMode', vm)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${(settings.votingMode ?? 'yes_no') === vm ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
+                                            <button key={vm} type="button" onClick={() => setSetting('votingMode', vm)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${(settings.votingMode ?? 'yes_no') === vm ? 'bg-sign-white text-sign-blue' : 'glass text-sign-white hover:brightness-110'}`}>
                                                 {vm === 'scale' ? t('settings.scaleVoting') : t('settings.yesNoVoting')}
                                             </button>
                                         ))}
@@ -486,10 +485,10 @@ export default function CommunityBuilder() {
 
                             {/* Difficulty — above the recommended round time, like the lobby's bottom slider. */}
                             <div>
-                                <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('community.difficulty')}</label>
+                                <label className="text-xs text-slate-300 font-bold uppercase mb-1 block">{t('community.difficulty')}</label>
                                 <div className="flex gap-2">
                                     {(['easy', 'medium', 'hard'] as const).map((d) => (
-                                        <button key={d} type="button" onClick={() => setDifficulty(d)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${difficulty === d ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
+                                        <button key={d} type="button" onClick={() => setDifficulty(d)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${difficulty === d ? 'bg-sign-white text-sign-blue' : 'glass text-sign-white hover:brightness-110'}`}>
                                             {d === 'easy' ? t('community.diffEasy') : d === 'medium' ? t('community.diffMedium') : t('community.diffHard')}
                                         </button>
                                     ))}
@@ -500,13 +499,13 @@ export default function CommunityBuilder() {
                             <RangeSlider title={t('community.recommendedTime')} min={1} max={60} step={1} value={recommendedMinutes} displayValue={t('settings.minutes', { count: recommendedMinutes })} onChange={setRecommendedMinutes} onCommit={() => {}} />
 
                             {/* Advanced settings — collapsed by default */}
-                            <div className="glass-inset rounded-xl">
-                                <button type="button" onClick={() => setAdvancedOpen((o) => !o)} className="w-full flex items-center justify-between p-3 text-sm font-bold text-slate-200">
+                            <div className="glass-inset rounded-lg">
+                                <button type="button" onClick={() => setAdvancedOpen((o) => !o)} className="w-full flex items-center justify-between p-3 text-sm font-bold text-sign-white">
                                     <span>{t('community.advancedSettings')}</span>
                                     {advancedOpen ? <FaCaretDown /> : <FaCaretRight />}
                                 </button>
                                 {advancedOpen && (
-                                    <div className="px-3 pb-3 flex flex-col gap-2.5 border-t border-white/10 pt-3">
+                                    <div className="px-3 pb-3 flex flex-col gap-2.5 border-t-2 border-sign-white/30 pt-3">
                                         {(
                                             [
                                                 ['exclusiveMode', 'community.setExclusive'],
@@ -515,7 +514,7 @@ export default function CommunityBuilder() {
                                                 ['aiEndGame', 'community.setAiEnd'],
                                             ] as const
                                         ).map(([key, labelKey]) => (
-                                            <label key={key} className="flex items-center gap-2 text-sm text-slate-200">
+                                            <label key={key} className="flex items-center gap-2 text-sm text-sign-white">
                                                 <input type="checkbox" checked={!!settings[key]} onChange={(e) => setSetting(key, e.target.checked)} className={CHECKBOX_CLASS} />
                                                 {t(labelKey)}
                                             </label>
@@ -524,16 +523,16 @@ export default function CommunityBuilder() {
                                 )}
                             </div>
 
-                            <div className="text-sm text-slate-400 glass-inset rounded-xl p-3 flex flex-col gap-1">
+                            <div className="text-sm text-slate-300 glass-inset rounded-lg p-3 flex flex-col gap-1">
                                 <span>{t('community.categoriesCount', { count: categories.length })}</span>
                                 <span>{countBoundaries(boundaries) > 0 && t('community.boundariesCount', { count: countBoundaries(boundaries) })}</span>
                                 <span>{startingPoint.startsWith('{') && t('community.fixedStart')}</span>
                                 <span>{difficulty}</span>
                             </div>
-                            {!canSubmit && <p className="text-amber-400 text-xs">{t('community.submitRequirements')}</p>}
-                            {!user && <p className="text-xs text-slate-400">{t('community.signUpHint')}</p>}
+                            {!canSubmit && <p className="text-sign-white text-xs">{t('community.submitRequirements')}</p>}
+                            {!user && <p className="text-xs text-slate-300">{t('community.signUpHint')}</p>}
                             <AuthGate>
-                                <button type="button" onClick={handleSubmit} disabled={!canSubmit || submitting} className="w-full btn-sheen press bg-indigo-500 text-white font-bold py-4 rounded-xl uppercase transition-all disabled:opacity-50">
+                                <button type="button" onClick={handleSubmit} disabled={!canSubmit || submitting} className="w-full press bg-sign-yellow text-[#111] hover:brightness-105 font-bold py-4 rounded-lg uppercase transition-all disabled:opacity-50">
                                     {submitting ? t('community.submitting') : editId ? t('community.saveChanges') : t('community.submit')}
                                 </button>
                             </AuthGate>
@@ -544,11 +543,11 @@ export default function CommunityBuilder() {
 
             {/* Footer nav */}
             {step < 2 && (
-                <footer className="flex items-center justify-between gap-3 px-4 py-3 border-t border-white/10 shrink-0">
-                    <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="px-5 py-2.5 glass press rounded-xl text-white font-bold uppercase text-sm disabled:opacity-40">
+                <footer className="flex items-center justify-between gap-3 px-4 py-3 border-t-2 border-sign-white/30 shrink-0">
+                    <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="px-5 py-2.5 glass press rounded-lg text-sign-white font-bold uppercase text-sm disabled:opacity-40">
                         {t('community.back')}
                     </button>
-                    <button type="button" onClick={() => setStep((s) => Math.min(TOTAL_STEPS - 1, s + 1))} disabled={step === 0 && categories.length === 0} className="px-5 py-2.5 rounded-xl btn-sheen press bg-indigo-500 text-white font-bold uppercase text-sm disabled:opacity-40">
+                    <button type="button" onClick={() => setStep((s) => Math.min(TOTAL_STEPS - 1, s + 1))} disabled={step === 0 && categories.length === 0} className="px-5 py-2.5 rounded-lg press bg-sign-yellow text-[#111] hover:brightness-105 font-bold uppercase text-sm disabled:opacity-40">
                         {t('community.next')}
                     </button>
                 </footer>
@@ -557,17 +556,17 @@ export default function CommunityBuilder() {
             {/* Starting-point acknowledgement */}
             {pendingStart && (
                 <div className="absolute inset-0 z-30 bg-black/60 flex items-center justify-center p-4">
-                    <div className="glass-dark rounded-2xl p-5 w-full max-w-md flex flex-col gap-4">
-                        <div className="flex items-center gap-2 text-amber-400">
+                    <div className="glass-dark rounded-xl p-5 w-full max-w-md flex flex-col gap-4">
+                        <div className="flex items-center gap-2 text-sign-white">
                             <FaExclamationTriangle />
                             <h3 className="font-bold">{t('community.startWarnTitle')}</h3>
                         </div>
                         <p className="text-sm text-slate-300">{t('community.startWarnBody')}</p>
                         <div className="flex gap-2 justify-end">
-                            <button type="button" onClick={() => setPendingStart(null)} className="px-4 py-2 rounded-xl glass press text-white font-bold uppercase text-sm">
+                            <button type="button" onClick={() => setPendingStart(null)} className="px-4 py-2 rounded-lg glass press text-sign-white font-bold uppercase text-sm">
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={acknowledgeStart} className="px-4 py-2 rounded-xl btn-sheen press bg-indigo-500 text-white font-bold uppercase text-sm">
+                            <button type="button" onClick={acknowledgeStart} className="px-4 py-2 rounded-lg press bg-sign-yellow text-[#111] hover:brightness-105 font-bold uppercase text-sm">
                                 {t('community.startWarnAck')}
                             </button>
                         </div>
@@ -578,10 +577,10 @@ export default function CommunityBuilder() {
             {/* Rename a category */}
             {renaming !== null && (
                 <div className="absolute inset-0 z-30 bg-black/60 flex items-center justify-center p-4">
-                    <div className="glass-dark rounded-2xl p-5 w-full max-w-md flex flex-col gap-4">
-                        <h3 className="font-bold text-white">{t('community.renameCategory')}</h3>
-                        <input autoFocus type="text" value={renameValue} onChange={(e) => setRenameValue(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && confirmRename()} className="w-full p-3 rounded-xl glass-inset focus:!border-indigo-400 text-white outline-none" />
-                        <input type="text" placeholder={t('community.categoryHintPlaceholder')} value={renameHintValue} onChange={(e) => setRenameHintValue(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && confirmRename()} className="w-full p-3 rounded-xl glass-inset focus:!border-indigo-400 text-white outline-none" />
+                    <div className="glass-dark rounded-xl p-5 w-full max-w-md flex flex-col gap-4">
+                        <h3 className="font-bold text-sign-white">{t('community.renameCategory')}</h3>
+                        <input autoFocus type="text" value={renameValue} onChange={(e) => setRenameValue(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && confirmRename()} className="w-full p-3 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)] text-sign-white outline-none" />
+                        <input type="text" placeholder={t('community.categoryHintPlaceholder')} value={renameHintValue} onChange={(e) => setRenameHintValue(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && confirmRename()} className="w-full p-3 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)] text-sign-white outline-none" />
                         <div className="flex gap-2 justify-end">
                             <button
                                 type="button"
@@ -589,11 +588,11 @@ export default function CommunityBuilder() {
                                     setRenaming(null);
                                     setRenameHintValue('');
                                 }}
-                                className="px-4 py-2 rounded-xl glass press text-white font-bold uppercase text-sm"
+                                className="px-4 py-2 rounded-lg glass press text-sign-white font-bold uppercase text-sm"
                             >
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={confirmRename} disabled={!renameValue.trim()} className="px-4 py-2 rounded-xl btn-sheen press bg-indigo-500 text-white font-bold uppercase text-sm disabled:opacity-50">
+                            <button type="button" onClick={confirmRename} disabled={!renameValue.trim()} className="px-4 py-2 rounded-lg press bg-sign-yellow text-[#111] hover:brightness-105 font-bold uppercase text-sm disabled:opacity-50">
                                 {t('community.rename')}
                             </button>
                         </div>
@@ -604,16 +603,16 @@ export default function CommunityBuilder() {
             {/* Choose-a-find picker (all game submissions for one category) */}
             {pickerCategory && (
                 <div className="absolute inset-0 z-30 bg-black/60 flex items-center justify-center p-4">
-                    <div className="glass-dark rounded-2xl p-5 w-full max-w-lg max-h-[85vh] overflow-y-auto flex flex-col gap-4">
-                        <h3 className="font-bold text-white">{t('community.chooseFindTitle', { name: pickerCategory })}</h3>
+                    <div className="glass-dark rounded-xl p-5 w-full max-w-lg max-h-[85vh] overflow-y-auto flex flex-col gap-4">
+                        <h3 className="font-bold text-sign-white">{t('community.chooseFindTitle', { name: pickerCategory })}</h3>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                             {(submissionsByCategory[pickerCategory] ?? []).map((vp, i) => (
-                                <button key={i} title={pickerCategory} type="button" onClick={() => pickFromGame(vp)} className="rounded-lg overflow-hidden border-2 border-transparent hover:border-indigo-500 transition-colors">
+                                <button key={i} title={pickerCategory} type="button" onClick={() => pickFromGame(vp)} className="rounded-lg overflow-hidden border-2 border-transparent transition-colors">
                                     <img src={getStreetViewImageUrl(vp, 220)} alt="" className="w-full aspect-square object-cover" />
                                 </button>
                             ))}
                         </div>
-                        <button type="button" onClick={() => setPickerCategory(null)} className="self-end px-4 py-2 rounded-xl glass press text-white font-bold uppercase text-sm">
+                        <button type="button" onClick={() => setPickerCategory(null)} className="self-end px-4 py-2 rounded-lg glass press text-sign-white font-bold uppercase text-sm">
                             {t('common.cancel')}
                         </button>
                     </div>

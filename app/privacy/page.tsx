@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import GlassAmbience from '@/components/utils/GlassAmbience';
+import SignArrow from '@/components/home/SignArrow';
 
 // The page content is English-only, so the metadata is too.
 export const metadata: Metadata = {
@@ -12,13 +12,15 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
     return (
-        <main className="relative flex min-h-screen flex-col items-center overflow-hidden bg-slate-950 p-8 md:p-24 text-slate-300 leading-relaxed">
-            <GlassAmbience drifters={false} />
-            <div className="glass relative mt-4 flex w-full max-w-3xl flex-col gap-6 rounded-3xl p-8 md:p-12">
-                <h1 className="pb-[0.12em] text-4xl font-extrabold tracking-tighter text-indigo-200 mb-4">Privacy Policy</h1>
+        <main className="sign-world relative min-h-screen overflow-hidden bg-slate-950 px-6 py-8 text-sign-white/90 leading-relaxed sm:px-10 md:px-16">
+            <div className="relative mx-auto flex w-full max-w-3xl flex-col gap-8">
+                <Link href="/" className="sign-plate press inline-flex w-fit items-center gap-2 bg-sign-blue px-4 py-2.5 text-base font-bold text-sign-white [--plate:var(--color-sign-blue)] hover:brightness-110">
+                    <SignArrow rotate={-90} className="h-5 w-5" /> GeoBingBong
+                </Link>
+                <h1 className="sign-plate bg-sign-blue px-7 py-6 text-4xl leading-none font-black tracking-[-0.02em] text-sign-white [--plate:var(--color-sign-blue)] sm:px-10 sm:py-8 sm:text-5xl">Privacy Policy</h1>
 
-                <section>
-                    <h2 className="text-2xl font-semibold text-slate-100 mb-2">1. Data Controller</h2>
+                <section className="border-t-2 border-sign-white/30 pt-6">
+                    <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-sign-white mb-2">1. Data Controller</h2>
                     <p>
                         Responsible for data processing on this website:
                         <br />
@@ -33,8 +35,8 @@ export default function PrivacyPolicy() {
                     </p>
                 </section>
 
-                <section>
-                    <h2 className="text-2xl font-semibold text-slate-100 mb-2">2. Data We Collect & Why</h2>
+                <section className="border-t-2 border-sign-white/30 pt-6">
+                    <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-sign-white mb-2">2. Data We Collect & Why</h2>
                     <p className="mb-2">We only collect data that is strictly necessary for the technical functionality and multiplayer experience of GeoBingBong:</p>
                     <ul className="list-disc pl-6 space-y-2">
                         <li>
@@ -67,16 +69,16 @@ export default function PrivacyPolicy() {
                     </ul>
                 </section>
 
-                <section>
-                    <h2 className="text-2xl font-semibold text-slate-100 mb-2">3. Local Storage & Cookies</h2>
+                <section className="border-t-2 border-sign-white/30 pt-6">
+                    <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-sign-white mb-2">3. Local Storage & Cookies</h2>
                     <p>
                         We do not use tracking or advertising cookies; our own analytics works entirely without cookies. The only cookie you may receive is a strictly necessary security cookie set by Cloudflare (see section 4). Beyond that we use functional browser storage (LocalStorage and SessionStorage) to remember your player name, current game session, and — if you are signed in — your authentication session token (a JWT issued by Supabase Auth). You can clear this data at any time by
                         signing out and clearing your browser data.
                     </p>
                 </section>
 
-                <section>
-                    <h2 className="text-2xl font-semibold text-slate-100 mb-2">4. Third-Party Services</h2>
+                <section className="border-t-2 border-sign-white/30 pt-6">
+                    <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-sign-white mb-2">4. Third-Party Services</h2>
                     <p className="mb-2">We use the following third-party services to run and operate this application. Where a provider processes data outside the EU, that transfer is governed by the provider&apos;s own data-protection safeguards:</p>
                     <ul className="list-disc pl-6 space-y-2">
                         <li>
@@ -97,8 +99,8 @@ export default function PrivacyPolicy() {
                     </ul>
                 </section>
 
-                <section>
-                    <h2 className="text-2xl font-semibold text-slate-100 mb-2">5. Your Rights</h2>
+                <section className="border-t-2 border-sign-white/30 pt-6">
+                    <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-sign-white mb-2">5. Your Rights</h2>
                     <p className="mb-2">Under the General Data Protection Regulation (GDPR), you have the right to request access to, correction of, or deletion of your personal data.</p>
                     <ul className="list-disc pl-6 space-y-2">
                         <li>
@@ -110,13 +112,11 @@ export default function PrivacyPolicy() {
                     </ul>
                 </section>
 
-                <div className="my-6 h-px w-full bg-transparent"></div>
-
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                    <Link href="/" className="glass press rounded-full px-4 py-2 text-sm font-bold uppercase tracking-widest text-slate-300 transition-colors hover:text-white">
+                <div className="flex flex-wrap items-center gap-3 border-t-2 border-sign-white/30 pt-6">
+                    <Link href="/" className="press rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
                         Back to Home
                     </Link>
-                    <Link href="/impressum" className="glass press rounded-full px-4 py-2 text-sm font-bold uppercase tracking-widest text-slate-300 transition-colors hover:text-white">
+                    <Link href="/impressum" className="press rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
                         Legal Notice
                     </Link>
                 </div>

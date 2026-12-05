@@ -6,8 +6,10 @@ COMMUNITY BROWSE
 ================================================================================
 The interactive community-presets list: sort tabs, optimistic device-id voting,
 and links into the builder (/community/create). Authoring requires an account;
-everything here works logged out. Signed-in users get a name chip (with an
-account-wide rename) plus edit/delete on their own presets.
+everything here works logged out. The header is a blue sign with the yellow
+"create" action; the sort tabs are small plates (active = inverted white).
+Signed-in users get a name chip (with an account-wide rename) plus edit/delete
+on their own presets.
 ================================================================================
 */
 
@@ -16,9 +18,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { FaArrowLeft, FaPlus } from 'react-icons/fa';
+import { FaPlus } from 'react-icons/fa';
 
-import GlassAmbience from '@/components/utils/GlassAmbience';
+import SignArrow from '@/components/home/SignArrow';
 import type { CommunityPreset } from '@/components/utils/types';
 import { getMyVotes, getPreset, listPresets, votePreset, deletePreset, type PresetSort } from '@/lib/community';
 import { useT } from '@/lib/i18n/I18nProvider';
@@ -109,31 +111,29 @@ export default function CommunityBrowse() {
     };
 
     return (
-        <main className="relative min-h-dvh overflow-hidden bg-slate-950 text-white">
-            <GlassAmbience />
+        <main className="sign-world relative min-h-dvh overflow-hidden bg-slate-950 text-sign-white">
             <OptionsButton onRenamed={load} />
             <div className="relative max-w-6xl mx-auto px-4 py-8 flex flex-col gap-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 pr-12">
-                    <div className="flex items-center gap-3">
-                        <Link href="/" className="glass press flex h-9 w-9 items-center justify-center rounded-full text-slate-300 hover:text-white" aria-label={t('landing.backHome')}>
-                            <FaArrowLeft />
+                {/* Header sign: back arrow, title, and the one yellow action */}
+                <header className="sign-plate flex flex-wrap items-center justify-between gap-x-6 gap-y-4 bg-sign-blue px-5 py-5 [--plate:var(--color-sign-blue)] sm:px-8 sm:py-6 mt-9 sm:mt-0 sm:mr-12 xl:mr-0">
+                    <div className="flex items-center gap-4">
+                        <Link href="/" className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue" aria-label={t('landing.backHome')}>
+                            <SignArrow rotate={-90} className="h-5 w-5" />
                         </Link>
                         <div>
-                            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-indigo-200">{t('community.title')}</h1>
-                            <p className="text-sm text-slate-400">{t('community.subtitle')}</p>
+                            <h1 className="text-3xl leading-none font-black tracking-[-0.02em] sm:text-4xl">{t('community.title')}</h1>
+                            <p className="mt-1.5 text-sm font-medium text-sign-white/85 sm:text-base">{t('community.subtitle')}</p>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        <Link href="/community/create" className="btn-sheen press flex items-center gap-2 rounded-xl bg-violet-500 py-2.5 px-5 font-bold uppercase text-white">
-                            <FaPlus size={12} /> {t('community.createCta')}
-                        </Link>
-                    </div>
-                </div>
+                    <Link href="/community/create" className="press flex items-center gap-2 rounded-lg bg-sign-yellow px-5 py-3 font-black uppercase text-[#111] hover:brightness-105">
+                        <FaPlus size={12} /> {t('community.createCta')}
+                    </Link>
+                </header>
 
                 <div className="flex gap-2">
                     {SORTS.map((s) => (
-                        <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`press px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${sort === s.key ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
+                        <button key={s.key} type="button" onClick={() => setSort(s.key)} aria-pressed={sort === s.key} className={`press rounded-lg px-5 py-2 text-sm font-black ${sort === s.key ? 'bg-sign-white text-sign-blue' : 'glass text-sign-white hover:brightness-110'}`}>
                             {t(s.labelKey as Parameters<typeof t>[0])}
                         </button>
                     ))}
@@ -142,20 +142,20 @@ export default function CommunityBrowse() {
                 {loading ? (
                     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label={t('common.loading')}>
                         {Array.from({ length: 6 }).map((_, i) => (
-                            <div key={i} className="glass rounded-2xl overflow-hidden animate-pulse">
-                                <div className="aspect-[2/1] bg-white/5" />
-                                <div className="p-4 flex flex-col gap-3">
-                                    <div className="h-3 w-1/3 rounded bg-white/10" />
-                                    <div className="h-3 w-2/3 rounded bg-white/5" />
-                                    <div className="h-8 w-full rounded-lg bg-white/5" />
+                            <div key={i} className="glass animate-pulse rounded-xl p-5">
+                                <div className="flex flex-col gap-3">
+                                    <div className="h-6 w-2/3 rounded-md bg-sign-white/20" />
+                                    <div className="h-3 w-1/3 rounded bg-sign-white/15" />
+                                    <div className="h-3 w-full rounded bg-sign-white/15" />
+                                    <div className="h-8 w-full rounded-lg bg-sign-white/15" />
                                 </div>
                             </div>
                         ))}
                     </div>
                 ) : presets.length === 0 ? (
                     <div className="py-16 text-center flex flex-col items-center gap-4">
-                        <p className="text-slate-400">{t('community.empty')}</p>
-                        <Link href="/community/create" className="btn-sheen press rounded-xl bg-violet-500 py-2.5 px-5 font-bold uppercase text-white">
+                        <p className="text-slate-300">{t('community.empty')}</p>
+                        <Link href="/community/create" className="press rounded-lg bg-sign-yellow px-5 py-3 font-black uppercase text-[#111] hover:brightness-105">
                             {t('community.createCta')}
                         </Link>
                     </div>

@@ -91,7 +91,7 @@ export default function StreetViewMapPanel(props: StreetViewMapPanelProps) {
         );
 
     return (
-        <div ref={containerRef} className={`${isMobileLandscape ? 'basis-[58%] min-h-0 h-full' : isPortrait ? 'flex-[1.2] min-h-[48svh] h-full' : 'flex-1 h-full'} border border-white/15 rounded-2xl overflow-hidden shadow-2xl relative bg-slate-900 absolute-safari-fix`}>
+        <div ref={containerRef} className={`${isMobileLandscape ? 'basis-[58%] min-h-0 h-full' : isPortrait ? 'flex-[1.2] min-h-[48svh] h-full' : 'flex-1 h-full'} border-2 border-sign-white/70 rounded-xl overflow-hidden relative bg-slate-900 absolute-safari-fix`}>
             <GoogleMap key={gameId} mapContainerClassName="google-map-container absolute inset-0" center={mapCenter} zoom={mapZoom} options={mapOptions(additionalMapOptions)} onLoad={(map) => setMainMapInstance(map)} onUnmount={() => setMainMapInstance(null)}>
                 {renderBoundaries('main')}
 
@@ -113,7 +113,7 @@ export default function StreetViewMapPanel(props: StreetViewMapPanelProps) {
                 "Dynamic Maps" load, and unmounting it on each Street View exit
                 made every re-entry cost one. */}
             {!hideMiniMap && (
-                <div style={{ transform: isFullscreen && fsPanelOpen ? `translateX(${measuredPanelWidth}px)` : undefined }} className={`${inStreetView ? '' : 'invisible pointer-events-none'} absolute ${isNarrow ? 'w-20 h-20 bottom-1 left-1 hover:w-28 hover:h-28' : 'w-28 h-28 bottom-6 left-6 hover:w-44 hover:h-44'} z-[500] rounded-xl overflow-hidden border-2 border-indigo-500  transition-all duration-300 minimap-wrapper duration-300 ease-out`}>
+                <div style={{ transform: isFullscreen && fsPanelOpen ? `translateX(${measuredPanelWidth}px)` : undefined }} className={`${inStreetView ? '' : 'invisible pointer-events-none'} absolute ${isNarrow ? 'w-20 h-20 bottom-1 left-1 hover:w-28 hover:h-28' : 'w-28 h-28 bottom-6 left-6 hover:w-44 hover:h-44'} z-[500] rounded-xl overflow-hidden border-2 border-sign-white transition-all duration-300 minimap-wrapper duration-300 ease-out`}>
                     <style>{`.minimap-wrapper .gmnoprint { display: none !important; }`}</style>
                     <GoogleMap mapContainerClassName="w-full h-full" onLoad={(map) => setMinimapInstance(map)} onUnmount={() => setMinimapInstance(null)} center={minimapCenter} zoom={isNarrow ? 14 : 16} options={mapOptions(additionalMiniMapOptions)}>
                         {renderBoundaries('mini')}
@@ -127,13 +127,13 @@ export default function StreetViewMapPanel(props: StreetViewMapPanelProps) {
             {!inStreetView && <CoverageToggleButton active={showCoverage} onClick={() => setShowCoverage((v) => !v)} className="absolute top-16 right-2 z-5 hidden sm:flex" />}
 
             {props.isHost && (
-                <button type="button" onClick={props.onTogglePlayers} title={t('players.panelTitle')} className={`glass-dark absolute top-2 right-16 z-5 hidden sm:flex h-12 w-12 items-center justify-center rounded-md font-bold transition-transform hover:scale-105 hover:brightness-125 active:scale-95 ${props.showPlayers ? 'text-indigo-400' : 'text-white'}`}>
+                <button type="button" onClick={props.onTogglePlayers} title={t('players.panelTitle')} className={`glass-dark absolute top-2 right-16 z-5 hidden sm:flex h-12 w-12 items-center justify-center rounded-md font-bold press hover:brightness-125 ${props.showPlayers ? 'bg-sign-white !text-sign-blue' : 'text-white'}`}>
                     <FaUsers size={18} />
                 </button>
             )}
 
             {isFullscreen && (
-                <div ref={panelRef} className={`absolute z-10 top-0 left-0 bottom-0 h-full glass-dark border-r border-white/10 transition-transform duration-300 ease-out ${fsPanelOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div ref={panelRef} className={`absolute z-10 top-0 left-0 bottom-0 h-full glass-dark border-r-2 border-sign-white/60 transition-transform duration-300 ease-out ${fsPanelOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                     <ul className={`h-full grid grid-cols-1 auto-rows-min p-1 gap-1.5 overflow-y-auto place-content-center justify-items-stretch ${fsPanelOpen ? '' : 'pointer-events-none'}`}>
                         {myBoard.map((cat, i) => {
                             const foundSub = mySubmissions.find((s) => s.category === cat);
@@ -157,16 +157,16 @@ export default function StreetViewMapPanel(props: StreetViewMapPanelProps) {
                                         if (!isDisabled) handleSubmit(cat);
                                     }}
                                     style={{ minHeight: ROOMY_MIN, maxHeight: ROOMY_MAX }}
-                                    className={`relative p-1 whitespace-nowrap flex items-center justify-center w-full max-w-full rounded-xl border transition-colors ${foundSub ? 'shadow-md border-white/25' : isBlocked ? 'glass-inset !border-red-500 opacity-60' : 'glass hover:brightness-125'} ${foundSub?.ai_verdict === false ? ' !border-red-500' : foundSub?.ai_verdict === true ? ' !border-green-500' : ''} ${!foundSub && !isBlocked && inStreetView ? 'cursor-pointer' : ''} ${isDisabled ? 'opacity-70' : ''}`}
+                                    className={`relative p-1 whitespace-nowrap flex items-center justify-center w-full max-w-full rounded-lg border-2 transition-colors ${foundSub ? 'bg-sign-green border-sign-white' : isBlocked ? 'bg-slate-900 border-dashed !border-red-500 opacity-60' : 'bg-slate-900 border-dashed border-sign-white/70 hover:bg-slate-800'} ${foundSub?.ai_verdict === false ? ' !border-red-500' : foundSub?.ai_verdict === true ? ' !border-green-500' : ''} ${!foundSub && !isBlocked && inStreetView ? 'cursor-pointer' : ''} ${isDisabled ? 'opacity-70' : ''}`}
                                 >
-                                    <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
+                                    <div className="absolute inset-0 rounded-md overflow-hidden pointer-events-none">
                                         {foundSub && <img src={streetViewImageUrl} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
-                                        {foundSub && <div className="absolute inset-0 bg-black/50 z-0"></div>}
+                                        {foundSub && <div className="absolute inset-0 bg-sign-green-deep/70 z-0"></div>}
                                     </div>
                                     <div className={`relative z-10 font-bold text-center ${getAiVerdictState(foundSub) === 'rejected' ? 'text-red-400' : foundSub ? 'text-white' : isBlocked ? 'text-red-400' : 'text-slate-300'} ${textSizeClass}`}>
                                         {labelByCategory[cat] ?? cat}
                                         {hint && (
-                                            <div className="mt-1 text-xs text-slate-400 font-normal">
+                                            <div className="mt-1 text-xs text-slate-300 font-normal">
                                                 {t('sv.hint')} <em>{hint}</em>
                                             </div>
                                         )}
@@ -190,7 +190,7 @@ export default function StreetViewMapPanel(props: StreetViewMapPanelProps) {
             {startingPoint !== 'open-world' && (
                 // Panel-open offset lives on the wrapper so the button's own hover:scale doesn't fight it.
                 <div style={{ transform: isFullscreen && fsPanelOpen ? `translateX(${measuredPanelWidth}px)` : undefined }} className="absolute top-2 left-2 z-5 transition-transform duration-300 ease-out hidden sm:block">
-                    <button type="button" onClick={() => streetViewRef.current?.setPosition(new google.maps.LatLng(startingPoint ? JSON.parse(startingPoint) : safeStartCenter))} className="glass-dark flex w-12 h-12 hover:brightness-125 text-white text-[30px] items-center justify-center rounded-md font-bold transition-transform hover:scale-105 active:scale-95" title={t('sv.returnToStart')}>
+                    <button type="button" onClick={() => streetViewRef.current?.setPosition(new google.maps.LatLng(startingPoint ? JSON.parse(startingPoint) : safeStartCenter))} className="glass-dark flex w-12 h-12 hover:brightness-125 text-white text-[30px] items-center justify-center rounded-md font-bold press" title={t('sv.returnToStart')}>
                         <GoMoveToStart />
                     </button>
                 </div>

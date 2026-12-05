@@ -22,7 +22,6 @@ import { useT } from '@/lib/i18n/I18nProvider';
 import PlayerManagementPanel from './game/PlayerManagementPanel';
 import { supabase } from '../lib/supabase';
 import { resolveHint } from './streetview/streetViewHelpers';
-import GlassAmbience from './utils/GlassAmbience';
 import { mapOptions, GOOGLE_MAPS_LIBRARIES } from './utils/mapUtils';
 import { VotingViewProps, Submission, PathPoint } from './utils/types';
 import { useViewport } from './utils/useViewport';
@@ -32,7 +31,7 @@ import { VotingPanel } from './voting/VotingPanel';
 const MAX_ANIMATION_DURATION = 8000;
 
 // Distinct colours for the simultaneous teammate paths in a team round.
-const PATH_COLORS = ['#22d3ee', '#f472b6', '#a3e635', '#fb923c', '#c084fc', '#fac800'];
+const PATH_COLORS = ['#ffffff', '#f5b800', '#4ade80', '#fb923c', '#60a5fa', '#f87171'];
 
 interface PlayerWithPaths {
     id: string;
@@ -133,7 +132,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
     const [categoryDetails, setCategoryDetails] = useState<BingoCategory[]>([]);
     const [generationRadius, setGenerationRadius] = useState<number>(1000);
     // Preset category target positions, persisted on the game at import time, shown
-    // as purple markers once a journey completes.
+    // as sign-green markers once a journey completes.
     const [presetPositions, setPresetPositions] = useState<{ categoryName: string; lat: number; lng: number }[]>([]);
     const [startingPoint, setStartingPoint] = useState<{
         lat: number;
@@ -1062,15 +1061,15 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                         icon: {
                             path: window.google.maps.SymbolPath.CIRCLE,
                             scale: 8,
-                            fillColor: '#4f46e5',
+                            fillColor: '#1d5fae',
                             fillOpacity: 1,
                             strokeWeight: 1.5,
-                            strokeColor: '#a4b3ff',
+                            strokeColor: '#154a8a',
                         },
                         label: {
                             text: place.name,
-                            className: 'bg-slate-900/90 text-white p-3 rounded-lg border border-indigo-500 text-[10px] font-bold mt-10 whitespace-nowrap shadow-lg',
-                            color: '#a4b3ff',
+                            className: 'bg-slate-900/90 text-white p-3 rounded-lg border border-sign-white text-[10px] font-bold mt-10 whitespace-nowrap shadow-lg',
+                            color: '#f2f1ec',
                         },
                     }}
                     animation={typeof window !== 'undefined' && window.google ? window.google.maps.Animation.DROP : undefined}
@@ -1125,15 +1124,15 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
     let presetCategoryMarkers = null;
 
     if (isLineComplete) {
-        // Purple markers for the preset's target spots (imported games only): hover
+        // Green markers for the preset's target spots (imported games only): hover
         // shows the name + preview, click opens that location in the right Street View.
         if (presetPositions.length > 0) {
             presetCategoryMarkers = presetPositions.map((cat, idx) => {
                 const mId = `preset-${idx}`;
                 const labelConfig = {
                     text: labelForCategory(cat.categoryName),
-                    className: 'bg-slate-900/90 text-white p-3 rounded-lg border border-purple-500 text-[10px] font-bold mt-10 whitespace-nowrap shadow-lg',
-                    color: '#e9d5ff',
+                    className: 'bg-slate-900/90 text-white p-3 rounded-lg border border-sign-white text-[10px] font-bold mt-10 whitespace-nowrap shadow-lg',
+                    color: '#f2f1ec',
                 };
                 return (
                     <MarkerF
@@ -1166,10 +1165,10 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                             icon: {
                                 path: window.google.maps.SymbolPath.CIRCLE,
                                 scale: 7,
-                                fillColor: '#a855f7',
+                                fillColor: '#0f5c3a',
                                 fillOpacity: 1,
                                 strokeWeight: 2,
-                                strokeColor: '#e9d5ff',
+                                strokeColor: '#154a8a',
                             },
                             zIndex: 4,
                         }}
@@ -1228,8 +1227,8 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
 
             const labelConfig = {
                 text: combinedCategories,
-                className: 'bg-slate-900/90 text-white p-3 rounded-lg border border-indigo-500 text-[10px] font-bold mt-10 whitespace-nowrap shadow-lg',
-                color: '#a4b3ff',
+                className: 'bg-slate-900/90 text-white p-3 rounded-lg border border-sign-white text-[10px] font-bold mt-10 whitespace-nowrap shadow-lg',
+                color: '#f2f1ec',
             };
 
             return (
@@ -1273,10 +1272,10 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                         icon: {
                             path: window.google.maps.SymbolPath.CIRCLE,
                             scale: group.categoryNames.length > 1 ? 10 : 8,
-                            fillColor: '#4f46e5',
+                            fillColor: '#1d5fae',
                             fillOpacity: 1,
                             strokeWeight: group.categoryNames.length > 1 ? 2 : 1.5,
-                            strokeColor: '#a4b3ff',
+                            strokeColor: '#154a8a',
                         },
                         zIndex: 5,
                     }}
@@ -1387,17 +1386,16 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
     const panoramaKey = selectedSubmission?.id ? `submission-${selectedSubmission.id}` : selectedFinalMarker ? `final-${selectedFinalMarker.lat}-${selectedFinalMarker.lng}-${selectedFinalMarker.categoryNames.join('|')}` : displaySub?.id ? `display-${displaySub.id}` : 'default';
 
     if (!isLoaded || !isDataLoaded) {
-        return <div className="min-h-screen bg-slate-950 flex items-center justify-center text-indigo-300 font-bold text-2xl tracking-widest uppercase">{t('common.loading')}</div>;
+        return <div className="min-h-screen bg-slate-950 flex items-center justify-center text-sign-white font-black text-2xl tracking-[-0.02em]">{t('common.loading')}</div>;
     }
 
     if (isDataLoaded && playersWithPaths.length === 0) {
         return (
             <div className="relative min-h-screen overflow-hidden bg-slate-950 flex flex-col items-center justify-center text-white">
-                <GlassAmbience drifters={false} />
-                <h2 className="relative text-2xl font-bold mb-4 text-indigo-300 tracking-widest uppercase">{t('voting.noPathsFound')}</h2>
-                <p className="relative text-slate-400 mb-8">{t('voting.noPathsDesc')}</p>
+                <h2 className="relative text-2xl font-black mb-4 text-sign-white tracking-[-0.02em]">{t('voting.noPathsFound')}</h2>
+                <p className="relative text-slate-300 mb-8">{t('voting.noPathsDesc')}</p>
                 {isHost && (
-                    <button type="button" onClick={onFinishGame} className="btn-sheen press relative px-6 py-3 bg-emerald-500 rounded-xl font-bold">
+                    <button type="button" onClick={onFinishGame} className="press relative px-6 py-3 bg-sign-yellow text-[#111] hover:brightness-110 rounded-lg font-black">
                         {t('voting.endGame')}
                     </button>
                 )}
@@ -1441,11 +1439,11 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 warn before jumping to the results. */}
             {showSkipConfirm && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-6 animate-in fade-in duration-200" role="dialog" aria-modal="true" onClick={() => setShowSkipConfirm(false)}>
-                    <div className="glass-dark w-full max-w-md rounded-3xl p-8 ring-1 ring-rose-400/40 animate-in zoom-in-95 duration-200" onClick={(e) => e.stopPropagation()}>
-                        <h2 className="text-2xl font-black uppercase text-rose-300 mb-3 text-center tracking-wide">{t('voting.skipConfirmTitle')}</h2>
+                    <div className="glass-dark w-full max-w-md rounded-xl p-8 animate-in zoom-in-95 duration-200" onClick={(e) => e.stopPropagation()}>
+                        <h2 className="text-2xl font-black text-sign-white mb-3 text-center tracking-[-0.02em]">{t('voting.skipConfirmTitle')}</h2>
                         <p className="text-slate-300 text-center mb-8 leading-relaxed">{t('voting.skipConfirmBody')}</p>
                         <div className="flex gap-3">
-                            <button type="button" onClick={() => setShowSkipConfirm(false)} className="glass press flex-1 py-3 rounded-xl font-bold uppercase text-sm text-slate-300 hover:text-white transition-colors">
+                            <button type="button" onClick={() => setShowSkipConfirm(false)} className="press flex-1 py-3 rounded-lg font-bold uppercase text-sm border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors">
                                 {t('common.cancel')}
                             </button>
                             <button
@@ -1454,7 +1452,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                     setShowSkipConfirm(false);
                                     handleSkipToPodium();
                                 }}
-                                className="btn-sheen press flex-1 py-3 rounded-xl font-black uppercase text-sm bg-rose-500 text-white"
+                                className="press flex-1 py-3 rounded-lg font-black uppercase text-sm bg-red-600 text-white hover:bg-red-500 transition-colors"
                             >
                                 {t('voting.skipConfirmButton')}
                             </button>
@@ -1523,8 +1521,8 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                 y: -(height + 15),
                             })}
                         >
-                            <div className="glass-dark flex flex-col !border-indigo-400/60 rounded-lg overflow-hidden pointer-events-none w-[240px] animate-in fade-in slide-in-from-bottom-2 duration-200">
-                                <div className="bg-indigo-500 text-white px-3 py-2 text-center font-bold text-[11px] uppercase tracking-wider flex flex-col gap-0.5">
+                            <div className="glass-dark flex flex-col rounded-lg overflow-hidden pointer-events-none w-[240px] animate-in fade-in slide-in-from-bottom-2 duration-200">
+                                <div className="bg-sign-white text-sign-blue px-3 py-2 text-center font-black text-[11px] uppercase flex flex-col gap-0.5">
                                     {hoveredFinalMarker.categoryNames.map((name, i) => (
                                         <span key={i}>{labelForCategory(name)}</span>
                                     ))}
@@ -1541,7 +1539,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                             radius={generationRadius * 100}
                             options={{
                                 fillOpacity: 0,
-                                strokeColor: '#625fff',
+                                strokeColor: '#f5b800',
                                 strokeOpacity: 0.8,
                                 strokeWeight: 3,
                                 clickable: false,
@@ -1553,11 +1551,11 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 <div className="absolute top-6 left-6 right-6 z-10 flex justify-between items-start pointer-events-none">
                     <div className="flex items-center gap-4">
                         <div>
-                            <h1 className="text-3xl font-black uppercase text-indigo-300 drop-">{t('voting.journeyReplay')}</h1>
-                            <p className="text-white font-bold drop- mt-1">
+                            <h1 className="text-3xl font-black tracking-[-0.02em] text-sign-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{t('voting.journeyReplay')}</h1>
+                            <p className="text-white font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] mt-1">
                                 {/* color player name with their path color */}
-                                <span className="glass-dark px-4 py-1.5 rounded-full text-slate-300">
-                                    <span className="text-slate-400 font-bold">{t('voting.following')} </span>
+                                <span className="glass-dark px-4 py-1.5 rounded-lg text-slate-300">
+                                    <span className="text-slate-300 font-bold">{t('voting.following')} </span>
                                     {roundData.map((pd, index) => (
                                         <Fragment key={pd.player.id}>
                                             {/* Player name in their specific color */}
@@ -1574,16 +1572,16 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
 
                     {isHost && (
                         <div className="flex flex-col items-end gap-2">
-                            <button type="button" onClick={() => setShowPlayers((v) => !v)} title={t('players.panelTitle')} className={`glass-dark press pointer-events-auto flex h-12 w-12 items-center justify-center rounded-md ${showPlayers ? 'text-indigo-400' : 'text-white'}`}>
+                            <button type="button" onClick={() => setShowPlayers((v) => !v)} title={t('players.panelTitle')} className={`glass-dark press pointer-events-auto flex h-12 w-12 items-center justify-center rounded-md ${showPlayers ? 'bg-sign-white !text-sign-blue' : 'text-white'}`}>
                                 <FaUsers size={18} />
                             </button>
                             {activeSubLatest && (
-                                <button type="button" onClick={handleAcceptVotes} className="btn-sheen press pointer-events-auto font-bold px-6 py-3 rounded-xl bg-violet-500 text-white">
+                                <button type="button" onClick={handleAcceptVotes} className="press pointer-events-auto font-bold px-6 py-3 rounded-lg bg-sign-white text-sign-blue hover:brightness-95">
                                     {t('voting.acceptVotes')}
                                 </button>
                             )}
                             {currentRoundIndex < rounds.length - 1 && (
-                                <button type="button" onClick={() => setShowSkipConfirm(true)} title={t('voting.skipTitle')} className="btn-sheen press pointer-events-auto font-bold px-6 py-3 rounded-xl bg-rose-500 text-white">
+                                <button type="button" onClick={() => setShowSkipConfirm(true)} title={t('voting.skipTitle')} className="press pointer-events-auto font-bold px-6 py-3 rounded-lg bg-red-600 text-white hover:bg-red-500">
                                     {t('voting.skipTitle')}
                                 </button>
                             )}
@@ -1594,9 +1592,9 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 {/* Subtle submission-progress counter: X of Y submissions across the
                     whole game surfaced for voting so far. */}
                 {gameSubTotal > 0 && (
-                    <div className="glass-dark absolute bottom-6 left-6 z-10 flex items-center gap-3 rounded-full px-4 py-2.5 pointer-events-none animate-in fade-in duration-300">
+                    <div className="glass-dark absolute bottom-6 left-6 z-10 flex items-center gap-3 rounded-lg px-4 py-2.5 pointer-events-none animate-in fade-in duration-300">
                         <div className="h-1 w-20 overflow-hidden rounded-full bg-white/15">
-                            <div className="h-full rounded-full bg-indigo-400/90 transition-[width] duration-500 ease-out" style={{ width: `${(gameSubDone / gameSubTotal) * 100}%` }} />
+                            <div className="h-full rounded-full bg-sign-white transition-[width] duration-500 ease-out" style={{ width: `${(gameSubDone / gameSubTotal) * 100}%` }} />
                         </div>
                         <span className="text-xs font-bold tabular-nums text-slate-300">
                             {gameSubDone}/{gameSubTotal}
@@ -1605,30 +1603,29 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 )}
 
                 {isLineComplete && !activeSubLatest && (
-                    <div className="glass-dark absolute bottom-6 left-1/2 -translate-x-1/2 z-40 p-6 rounded-2xl ring-1 ring-indigo-400/40 w-[350px] text-center animate-in zoom-in-90 duration-300">
-                        <h2 className="text-2xl font-black uppercase text-indigo-300 mb-2">{t('voting.journeyOf', { player: roundLabel })}</h2>
+                    <div className="glass-dark absolute bottom-6 left-1/2 -translate-x-1/2 z-40 p-6 rounded-xl w-[350px] text-center animate-in zoom-in-90 duration-300">
+                        <h2 className="text-2xl font-black tracking-[-0.02em] text-sign-white mb-2">{t('voting.journeyOf', { player: roundLabel })}</h2>
                         <p className="text-slate-300 font-medium mb-6">{t('voting.complete')}</p>
 
                         {isHost ? (
-                            <button type="button" onClick={handleNextPlayer} className="btn-sheen press w-full py-3 rounded-xl font-black uppercase text-sm bg-violet-500 text-white">
+                            <button type="button" onClick={handleNextPlayer} className="press w-full py-3 rounded-lg font-black uppercase text-sm bg-sign-yellow text-[#111] hover:brightness-110">
                                 {currentRoundIndex < rounds.length - 1 ? t('voting.nextPlayer') : t('voting.showPodium')}
                             </button>
                         ) : (
-                            <p className="text-sm text-slate-400 uppercase tracking-widest font-bold">{t('common.waitingForHost')}</p>
+                            <p className="text-sm text-slate-300 font-bold">{t('common.waitingForHost')}</p>
                         )}
                     </div>
                 )}
             </div>
 
             {/* Right Panel */}
-            <div className={`relative ${isNarrow ? 'w-full h-1/2' : 'w-1/2 h-full'} bg-slate-950 z-20  overflow-hidden`}>
-                <GlassAmbience drifters={false} alpha={0.3} />
+            <div className={`relative ${isNarrow ? 'w-full h-1/2' : 'w-1/2 h-full'} bg-slate-950 z-20 overflow-hidden`}>
                 {/* Progress Bar */}
                 {isNarrow ? (
-                    <div className="absolute left-0 top-0 right-0 h-1.5 z-40 bg-slate-950/60 border-b border-white/10">
+                    <div className="absolute left-0 top-0 right-0 h-1.5 z-40 bg-slate-950/60 border-b border-sign-white/30">
                         <div
                             ref={progressBarRef}
-                            className={`absolute top-0 left-0 w-full h-full bg-indigo-500  origin-left`}
+                            className={`absolute top-0 left-0 w-full h-full bg-sign-yellow origin-left`}
                             style={{
                                 transform: 'scaleX(0)',
                                 transition: 'transform 0.1s linear',
@@ -1636,10 +1633,10 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                         ></div>
                     </div>
                 ) : (
-                    <div className="absolute left-0 top-0 bottom-0 w-1.5 z-40 bg-slate-950/60 border-r border-white/10">
+                    <div className="absolute left-0 top-0 bottom-0 w-1.5 z-40 bg-slate-950/60 border-r border-sign-white/30">
                         <div
                             ref={progressBarRef}
-                            className={`absolute top-0 left-0 w-full h-full bg-indigo-500  origin-top`}
+                            className={`absolute top-0 left-0 w-full h-full bg-sign-yellow origin-top`}
                             style={{
                                 transform: 'scaleY(0)',
                                 transition: 'transform 0.1s linear',
@@ -1692,36 +1689,36 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                             behind a pole to judge it — but there was no way back to
                             what the player actually claimed. */}
                         {(viewedSub || selectedFinalMarker) && (
-                            <button type="button" onClick={handleResetView} title={t('voting.resetView')} aria-label={t('voting.resetView')} className="glass-dark press absolute right-4 top-4 z-10 flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold text-white hover:brightness-125">
+                            <button type="button" onClick={handleResetView} title={t('voting.resetView')} aria-label={t('voting.resetView')} className="glass-dark press absolute right-4 top-4 z-10 flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-bold text-white hover:brightness-125">
                                 <FaUndoAlt size={13} />
                                 <span className="hidden sm:inline">{t('voting.resetView')}</span>
                             </button>
                         )}
                     </div>
 
-                    <div className="glass-dark w-full !border-x-0 !border-b-0 border-t !border-t-indigo-400/40 rounded-none p-6 z-20">
+                    <div className="glass-dark w-full !border-x-0 !border-b-0 border-t-2 !border-t-sign-white rounded-none p-6 z-20">
                         {displaySub && !selectedSubmission && !selectedFinalMarker ? (
                             <>
                                 <VotingPanel displaySub={displaySub} activeSubLatest={activeSubLatest} votingStats={votingStats} yesVotes={yesVotes} noVotes={noVotes} hypeVotes={hypeVotes} hasHyped={hasHypedActive} players={players} playerId={playerId} teamMode={teamMode} scaleVoting={isScaleCategory(votingMode, categoryVoteModes, displaySub.category)} onVote={handleVote} onHype={handleHype} onScaleVote={handleScaleVote} />
-                                {offlineBlockers.length > 0 && <p className="mt-3 text-center text-xs font-semibold text-orange-300">{t('voting.playerOffline', { player: offlineBlockers.map((p) => p.name).join(', ') })}</p>}
+                                {offlineBlockers.length > 0 && <p className="mt-3 text-center text-xs font-semibold text-red-400">{t('voting.playerOffline', { player: offlineBlockers.map((p) => p.name).join(', ') })}</p>}
                             </>
                         ) : selectedSubmission ? (
                             <div className="max-w-xl mx-auto">
-                                <h3 className="text-xl sm:text-2xl font-black text-white mb-1 text-center truncate">{labelForCategory(selectedSubmission.category)}</h3>
-                                <p className="text-sm text-indigo-300 mb-4 text-center uppercase tracking-widest font-semibold">{t('voting.submissionBy', { player: playerLabel(players.find((p) => p.id === selectedSubmission.player_id)?.name ?? '') })}</p>
+                                <h3 className="text-xl sm:text-2xl font-black tracking-[-0.02em] text-sign-white mb-1 text-center truncate">{labelForCategory(selectedSubmission.category)}</h3>
+                                <p className="text-sm text-slate-300 mb-4 text-center font-semibold">{t('voting.submissionBy', { player: playerLabel(players.find((p) => p.id === selectedSubmission.player_id)?.name ?? '') })}</p>
                                 <div className="mb-4 text-center">
-                                    <div className="text-sm text-slate-400 mb-2">{t('voting.votingResults')}</div>
+                                    <div className="text-sm text-slate-300 mb-2">{t('voting.votingResults')}</div>
                                     <div className="flex gap-4 justify-center">
                                         {isScaleCategory(votingMode, categoryVoteModes, selectedSubmission.category) ? (
                                             <>
-                                                <div className="text-indigo-300 font-bold">{t('voting.avgLabel', { value: tallyScale(selectedSubmission.votes).avg.toFixed(1) })}</div>
-                                                <div className="text-indigo-400 font-bold">{t('voting.scaleSumLabel', { sum: tallyScale(selectedSubmission.votes).sum })}</div>
+                                                <div className="text-sign-white font-bold">{t('voting.avgLabel', { value: tallyScale(selectedSubmission.votes).avg.toFixed(1) })}</div>
+                                                <div className="text-sign-white font-bold">{t('voting.scaleSumLabel', { sum: tallyScale(selectedSubmission.votes).sum })}</div>
                                             </>
                                         ) : (
                                             <>
                                                 <div className="text-green-400 font-bold">{t('voting.yesLabel', { count: tallyVotes(selectedSubmission.votes).yes })}</div>
                                                 <div className="text-red-400 font-bold">{t('voting.noLabel', { count: tallyVotes(selectedSubmission.votes).no })}</div>
-                                                {tallyVotes(selectedSubmission.votes).hype > 0 && <div className="text-amber-400 font-bold">{t('voting.bonusLabel', { count: tallyVotes(selectedSubmission.votes).hype })}</div>}
+                                                {tallyVotes(selectedSubmission.votes).hype > 0 && <div className="text-sign-white font-bold">{t('voting.bonusLabel', { count: tallyVotes(selectedSubmission.votes).hype })}</div>}
                                             </>
                                         )}
                                     </div>
@@ -1731,21 +1728,21 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                         setSelectedSubmission(null);
                                         setIsStreetViewVisible(false);
                                     }}
-                                    className="glass press w-full py-4 rounded-xl font-black uppercase text-lg text-slate-300 hover:text-white transition-all"
+                                    className="press w-full py-4 rounded-lg font-black uppercase text-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors"
                                 >
                                     {t('voting.backToBoard')}
                                 </button>
                             </div>
                         ) : selectedFinalMarker ? (
                             <div className="max-w-xl mx-auto">
-                                <h3 className="text-xl sm:text-2xl font-black text-white mb-1 text-center truncate">{selectedFinalMarker.categoryNames.map(labelForCategory).join(' • ')}</h3>
-                                <p className="text-sm text-indigo-300 mb-4 text-center uppercase tracking-widest font-semibold">{t('voting.targetLocation')}</p>
+                                <h3 className="text-xl sm:text-2xl font-black tracking-[-0.02em] text-sign-white mb-1 text-center truncate">{selectedFinalMarker.categoryNames.map(labelForCategory).join(' • ')}</h3>
+                                <p className="text-sm text-slate-300 mb-4 text-center font-semibold">{t('voting.targetLocation')}</p>
                                 <button
                                     onClick={() => {
                                         setSelectedFinalMarker(null);
                                         setIsStreetViewVisible(false);
                                     }}
-                                    className="glass press w-full py-4 rounded-xl font-black uppercase text-lg text-slate-300 hover:text-white transition-all"
+                                    className="press w-full py-4 rounded-lg font-black uppercase text-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors"
                                 >
                                     {t('voting.backToBoard')}
                                 </button>
@@ -1757,10 +1754,10 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 {/* BINGO BOARD CONTAINER */}
                 <div className={`absolute inset-0 flex flex-col items-center justify-center p-8 z-20 transition-all duration-500 ease-in-out ${isStreetViewVisible ? 'opacity-0 -translate-x-12 pointer-events-none' : 'opacity-100 translate-x-0 pointer-events-auto'}`}>
                     <div className="text-center mb-8">
-                        <h2 className="text-3xl font-black text-indigo-200 tracking-widest">{t('voting.boardOf', { player: roundLabel })}</h2>
+                        <h2 className="text-3xl font-black tracking-[-0.02em] text-sign-white">{t('voting.boardOf', { player: roundLabel })}</h2>
                     </div>
 
-                    {submissions.filter((s) => roundPlayerIds.has(s.player_id)).length === 0 && <div className="glass-dark absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 p-6 rounded-2xl text-red-400 font-bold !border-red-500/50 text-center">{t('voting.noSubmissionsForPlayer')}</div>}
+                    {submissions.filter((s) => roundPlayerIds.has(s.player_id)).length === 0 && <div className="glass-dark absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 p-6 rounded-xl text-red-400 font-bold !border-red-500/50 text-center">{t('voting.noSubmissionsForPlayer')}</div>}
 
                     <div
                         ref={categoryRef}
@@ -1780,7 +1777,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                             let noPercent = 0;
                             let scalePercent = 0;
                             let scaleLabel: string | null = null;
-                            let tileClass = 'glass-inset text-slate-500 opacity-70 [hyphens:auto] break-all';
+                            let tileClass = 'bg-slate-900 border-dashed border-sign-white/30 text-slate-300 opacity-70 [hyphens:auto] break-all';
 
                             if (sub) {
                                 if (isReached) {
@@ -1799,32 +1796,32 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                             noPercent = (no / total) * 100;
                                         }
                                     }
-                                    tileClass = 'glass text-white';
+                                    tileClass = 'bg-slate-900 border-sign-white text-sign-white';
                                 } else {
-                                    tileClass = 'bg-indigo-600/30 border-indigo-400 text-indigo-100 ';
+                                    tileClass = 'bg-slate-800 border-dashed border-sign-white text-sign-white';
                                 }
                             }
 
                             return (
-                                <div key={`${currentRoundIndex}-${idx}`} className={`relative rounded-xl overflow-hidden flex items-center justify-center border-2 transition-colors duration-500 ${tileClass}`}>
+                                <div key={`${currentRoundIndex}-${idx}`} className={`relative rounded-lg overflow-hidden flex items-center justify-center border-2 transition-colors duration-500 ${tileClass}`}>
                                     {isScaleCategory(votingMode, categoryVoteModes, category) ? (
-                                        <div className="absolute left-0 top-0 bottom-0 bg-indigo-500/30 transition-all duration-700 ease-out" style={{ width: `${scalePercent}%` }}></div>
+                                        <div className="absolute left-0 top-0 bottom-0 bg-sign-white/25 transition-all duration-700 ease-out" style={{ width: `${scalePercent}%` }}></div>
                                     ) : (
                                         <>
-                                            <div className="absolute left-0 top-0 bottom-0 bg-green-500/30 transition-all duration-700 ease-out" style={{ width: `${yesPercent}%` }}></div>
-                                            <div className="absolute right-0 top-0 bottom-0 bg-red-500/30 transition-all duration-700 ease-out" style={{ width: `${noPercent}%` }}></div>
+                                            <div className="absolute left-0 top-0 bottom-0 bg-sign-green transition-all duration-700 ease-out" style={{ width: `${yesPercent}%` }}></div>
+                                            <div className="absolute right-0 top-0 bottom-0 bg-red-600/60 transition-all duration-700 ease-out" style={{ width: `${noPercent}%` }}></div>
                                         </>
                                     )}
 
                                     <span className="relative z-10 text-center font-bold text-sm sm:text-base px-2 drop-shadow-md">
                                         {category}
-                                        {scaleLabel && <span className="ml-1.5 text-indigo-300 font-black">{scaleLabel}</span>}
+                                        {scaleLabel && <span className="ml-1.5 text-sign-white font-black">{scaleLabel}</span>}
                                     </span>
                                     {hint && (
                                         <div className="absolute top-1 right-1 z-20 group cursor-help">
                                             <FaInfoCircle className="text-white/60 hover:text-white text-[10px]" />
                                             <div className="glass-dark absolute bottom-full right-0 mb-2 hidden group-hover:block w-max max-w-[200px] text-white text-[10px] p-2 rounded-lg z-[100] whitespace-normal text-center cursor-default">
-                                                <span className="font-bold text-indigo-300">{t('sv.tip')}</span> {hint}
+                                                <span className="font-bold text-sign-white underline">{t('sv.tip')}</span> {hint}
                                             </div>
                                         </div>
                                     )}

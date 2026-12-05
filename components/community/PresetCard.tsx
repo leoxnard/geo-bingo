@@ -35,18 +35,8 @@ interface PresetCardProps {
     style?: React.CSSProperties; // lets the grid stagger the entrance animation
 }
 
-// Shown when the author didn't pick an icon.
+// Written back when a preset without an icon is regenerated; never rendered as a placeholder.
 const ICON_FALLBACK = '🗺️';
-
-// Pick a title size so it fills the banner without overflowing: shorter names go
-// bigger. Paired with break-words + line-clamp so even long names stay contained.
-function titleSizeClass(name: string): string {
-    const len = name.trim().length;
-    if (len <= 8) return 'text-4xl sm:text-5xl';
-    if (len <= 14) return 'text-3xl sm:text-4xl';
-    if (len <= 22) return 'text-2xl sm:text-3xl';
-    return 'text-xl sm:text-2xl';
-}
 
 export default function PresetCard({ preset, myVote, isOwner, onVote, onDelete, onChanged, highlighted = false, style }: PresetCardProps) {
     const { t, locale } = useT();
@@ -124,39 +114,38 @@ export default function PresetCard({ preset, myVote, isOwner, onVote, onDelete, 
     };
 
     return (
-        <div id={`preset-${preset.id}`} style={style} className={`glass card-lift animate-fade-in-up rounded-2xl overflow-hidden flex flex-col ${highlighted ? 'ring-2 ring-indigo-400/70' : ''}`}>
-            {/* Emoji banner: icon as a big faded backdrop, title sized to fill */}
-            <div className="relative aspect-[2/1] overflow-hidden bg-slate-900/60 flex items-center justify-center">
-                <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center text-[7rem] leading-none opacity-25 select-none">
-                    {preset.icon || ICON_FALLBACK}
-                </span>
-                <h3 className={`relative z-10 px-4 text-center font-extrabold leading-tight text-white break-words line-clamp-3 [text-shadow:0_2px_8px_rgba(0,0,0,0.5)] ${titleSizeClass(displayName)}`}>{displayName}</h3>
+        <div id={`preset-${preset.id}`} style={style} className={`glass animate-fade-in-up rounded-xl flex flex-col p-5 ${highlighted ? 'ring-4 ring-sign-white ring-offset-4 ring-offset-slate-950' : ''}`}>
+            {/* Title row: the author's emoji next to the name */}
+            <div className="flex items-start gap-3">
+                {preset.icon && (
+                    <span aria-hidden className="shrink-0 text-3xl leading-none select-none">
+                        {preset.icon}
+                    </span>
+                )}
+                <h3 className="min-w-0 flex-1 text-xl leading-tight font-black tracking-[-0.02em] text-sign-white break-words line-clamp-3">{displayName}</h3>
+                {isOwner && (
+                    <div className="flex items-center gap-1 shrink-0 -mt-1 -mr-1">
+                        <button type="button" onClick={regenerate} disabled={busy} aria-label={t('community.regenerate')} title={t('community.regenerate')} className="rounded-md p-1.5 text-sign-white hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
+                            <FaMagic size={13} className={busy ? 'animate-pulse' : ''} />
+                        </button>
+                        <button type="button" onClick={() => router.push(`/community/create?edit=${preset.id}`)} aria-label={t('community.edit')} className="rounded-md p-1.5 text-sign-white hover:bg-sign-white hover:text-sign-blue">
+                            <FaPen size={13} />
+                        </button>
+                        <button type="button" onClick={onDelete} aria-label={t('community.delete')} className="rounded-md p-1.5 text-sign-white hover:bg-red-600 hover:text-white">
+                            <FaRegTrashAlt />
+                        </button>
+                    </div>
+                )}
             </div>
 
-            {/* Body */}
-            <div className="p-4 flex flex-col gap-3 flex-1">
-                <div className="flex items-start justify-between gap-2">
-                    <p className="min-w-0 text-xs text-slate-400 truncate">
-                        {t('community.by')} {preset.author_name || t('community.anonymous')}
-                    </p>
-                    {isOwner && (
-                        <div className="flex items-center gap-1 shrink-0 -mt-1">
-                            <button type="button" onClick={regenerate} disabled={busy} aria-label={t('community.regenerate')} title={t('community.regenerate')} className="text-slate-500 hover:text-amber-400 p-1 disabled:opacity-50">
-                                <FaMagic size={13} className={busy ? 'animate-pulse' : ''} />
-                            </button>
-                            <button type="button" onClick={() => router.push(`/community/create?edit=${preset.id}`)} aria-label={t('community.edit')} className="text-slate-500 hover:text-indigo-400 p-1">
-                                <FaPen size={13} />
-                            </button>
-                            <button type="button" onClick={onDelete} aria-label={t('community.delete')} className="text-slate-500 hover:text-red-400 p-1">
-                                <FaRegTrashAlt />
-                            </button>
-                        </div>
-                    )}
-                </div>
+            <div className="mt-3 flex flex-1 flex-col gap-3">
+                <p className="min-w-0 text-sm font-medium text-slate-300 truncate">
+                    {t('community.by')} {preset.author_name || t('community.anonymous')}
+                </p>
 
-                {displayDescription && <p className="text-sm text-slate-300 line-clamp-2">{displayDescription}</p>}
+                {displayDescription && <p className="text-sm text-sign-white/90 line-clamp-2">{displayDescription}</p>}
 
-                <div className="flex flex-wrap items-center gap-1 text-xs text-slate-400 mt-auto">
+                <div className="flex flex-wrap items-center gap-1 text-xs font-medium text-slate-300 mt-auto">
                     <span>{t('community.categoriesCount', { count: preset.category_count })}</span>
                     {boundaryCount > 0 && (
                         <>
@@ -173,17 +162,17 @@ export default function PresetCard({ preset, myVote, isOwner, onVote, onDelete, 
                     <span className="px-1.5">•</span> <span>{preset.difficulty}</span>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-white/10">
-                    <button type="button" onClick={sharePreset} aria-label={t('community.share')} title={t('community.share')} className="flex items-center px-2.5 py-2 rounded-lg text-sm text-slate-300 hover:text-white transition-colors">
+                <div className="flex items-center gap-1 pt-3 border-t-2 border-sign-white/30">
+                    <button type="button" onClick={sharePreset} aria-label={t('community.share')} title={t('community.share')} className="flex items-center px-2.5 py-2 rounded-md text-sm text-sign-white hover:bg-sign-white/15 transition-colors">
                         <FaLink size={12} />
                     </button>
-                    <button type="button" onClick={() => onVote(1)} aria-label={t('community.upvote')} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm text-slate-300 hover:text-white transition-colors`}>
-                        <FaThumbsUp size={12} color={myVote === 1 ? '#43A047' : ''} /> {preset.upvotes}
+                    <button type="button" onClick={() => onVote(1)} aria-label={t('community.upvote')} aria-pressed={myVote === 1} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm font-bold transition-colors ${myVote === 1 ? 'bg-sign-green text-sign-white' : 'text-sign-white hover:bg-sign-white/15'}`}>
+                        <FaThumbsUp size={12} /> {preset.upvotes}
                     </button>
-                    <button type="button" onClick={() => onVote(-1)} aria-label={t('community.downvote')} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm text-slate-300 hover:text-white transition-colors`}>
-                        <FaThumbsDown size={12} color={myVote === -1 ? '#E53935' : ''} /> {preset.downvotes}
+                    <button type="button" onClick={() => onVote(-1)} aria-label={t('community.downvote')} aria-pressed={myVote === -1} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm font-bold transition-colors ${myVote === -1 ? 'bg-red-600 text-white' : 'text-sign-white hover:bg-sign-white/15'}`}>
+                        <FaThumbsDown size={12} /> {preset.downvotes}
                     </button>
-                    <button type="button" onClick={importPreset} className="btn-sheen press ml-auto rounded-lg bg-indigo-500 py-1.5 px-4 text-sm font-bold uppercase text-white">
+                    <button type="button" onClick={importPreset} className="press ml-auto rounded-lg border-2 border-sign-white py-1.5 px-4 text-sm font-black uppercase text-sign-white hover:bg-sign-white hover:text-sign-blue">
                         {t('community.import')}
                     </button>
                 </div>

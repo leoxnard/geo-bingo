@@ -16,11 +16,26 @@
     --color-grass: #5d9140;
     --color-horizon-rail: #6f8f8a;
     --font-sans: var(--font-overpass), Arial, sans-serif;
+
+    /* Neutrals retuned to road greys: every slate-* class in the app now reads as
+       asphalt, concrete and road paint instead of a cold blue-grey. Light steps stay
+       light enough for secondary text on asphalt and on the deep blue plates. */
+    --color-slate-50: #f7f7f5;
+    --color-slate-100: #eeede9;
+    --color-slate-200: #e0dfda;
+    --color-slate-300: #cfd0cc;
+    --color-slate-400: #b4b7b8;
+    --color-slate-500: #9a9ea2;
+    --color-slate-600: #73777c;
+    --color-slate-700: #4d5055;
+    --color-slate-800: #3a3c40;
+    --color-slate-900: #2c2e31;
+    --color-slate-950: #222326;
 }
 
 :root {
     color-scheme: dark;
-    --background: #0f172a;
+    --background: #2c2e31;
     --foreground: #ffffff;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -154,125 +169,31 @@ html:has(.sign-world) {
 }
 
 /* ---------------------------------------------------------------------------
-   Flat panel kit — solid translucent fills and a 1px border. No gradients,
-   no blur, no glow: the class names are kept from the old glass look so the
-   components did not need renaming.
+   Panel kit. The class names come from the old glass look; the materials are
+   now the road-sign world's enamel plates (see DESIGN.md).
 --------------------------------------------------------------------------- */
 .glass {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    /* Legacy class name, sign-world material: a blue enamel plate with a
+       reflective white line, the panel of every app screen. */
+    background: #1b569f;
+    border: 0;
+    box-shadow:
+        inset 0 0 0 2px rgba(242, 241, 236, 0.9),
+        0 14px 28px -16px rgba(0, 0, 0, 0.6);
 }
-
-/* Dark variant for HUD panels floating over live imagery (Street View, maps):
-   an opaque-enough dark fill to stay readable against bright skies. */
 .glass-dark {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    /* Menus, popovers and overlays: the deeper plate blue. */
+    background: #133f78;
+    border: 0;
+    box-shadow:
+        inset 0 0 0 2px rgba(242, 241, 236, 0.85),
+        0 16px 32px -12px rgba(0, 0, 0, 0.6);
 }
-
 .glass-inset {
-    background: rgba(2, 6, 23, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Blurred color blobs are switched off in the flat design. */
-.glass-blob {
-    display: none;
-}
-
-@keyframes blob-drift-a {
-    0%,
-    100% {
-        transform: translate(0, 0) scale(1);
-    }
-    50% {
-        transform: translate(6vw, -4vh) scale(1.15);
-    }
-}
-
-@keyframes blob-drift-b {
-    0%,
-    100% {
-        transform: translate(0, 0) scale(1.1);
-    }
-    50% {
-        transform: translate(-5vw, 5vh) scale(0.9);
-    }
-}
-
-@keyframes blob-drift-c {
-    0%,
-    100% {
-        transform: translate(0, 0) scale(0.95);
-    }
-    50% {
-        transform: translate(4vw, 6vh) scale(1.12);
-    }
-}
-
-.animate-blob-a {
-    animation: blob-drift-a 22s ease-in-out infinite;
-}
-.animate-blob-b {
-    animation: blob-drift-b 26s ease-in-out infinite;
-}
-.animate-blob-c {
-    animation: blob-drift-c 19s ease-in-out infinite;
-}
-
-/* Faint map graticule fading out from the hero — ties the glass to the
-   geo theme without reading as a corporate grid. */
-.geo-graticule {
-    background-image:
-        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 90% 70% at 50% 38%, black 25%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 38%, black 25%, transparent 75%);
-}
-
-/* Floating glass bingo chips (decorative). */
-@keyframes chip-float {
-    0%,
-    100% {
-        transform: translateY(0) rotate(var(--chip-tilt, 0deg));
-    }
-    50% {
-        transform: translateY(-14px) rotate(var(--chip-tilt, 0deg));
-    }
-}
-
-.animate-chip-float {
-    animation: chip-float 7s ease-in-out infinite;
-}
-
-/* Drifting background emojis — tiny, faint, far behind the glass. Each drifter
-   rises the full viewport height on a long linear loop; negative delays spread
-   them across the path so the screen is populated from the first frame. */
-@keyframes emoji-drift {
-    0% {
-        transform: translateY(104vh) rotate(-8deg);
-        opacity: 0;
-    }
-    10% {
-        opacity: var(--drift-o, 0.13);
-    }
-    90% {
-        opacity: var(--drift-o, 0.13);
-    }
-    100% {
-        transform: translateY(-10vh) rotate(10deg);
-        opacity: 0;
-    }
-}
-
-.animate-emoji-drift {
-    position: absolute;
-    top: 0;
-    opacity: 0;
-    animation: emoji-drift var(--drift-dur, 48s) linear infinite;
-    animation-delay: var(--drift-delay, 0s);
-    will-change: transform, opacity;
+    /* Wells for inputs and grouped controls, sunk into a plate. */
+    background: #123a6d;
+    border: 0;
+    box-shadow: inset 0 0 0 1.5px rgba(242, 241, 236, 0.45);
 }
 
 /* Former hover light sweep; kept as a no-op hook so markup needs no change. */
@@ -280,10 +201,10 @@ html:has(.sign-world) {
     position: relative;
 }
 
-/* Springy press feedback for anything clickable on the landing page. */
+/* Press feedback for anything clickable: a quick ease-out scale, no overshoot. */
 .press {
     transition:
-        transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.2s ease,
         filter 0.2s ease;
 }
@@ -294,15 +215,6 @@ html:has(.sign-world) {
    sheen and brightness only. */
 
 @media (prefers-reduced-motion: reduce) {
-    .animate-blob-a,
-    .animate-blob-b,
-    .animate-blob-c,
-    .animate-chip-float {
-        animation: none;
-    }
-    .animate-emoji-drift {
-        display: none;
-    }
     .btn-sheen::after {
         display: none;
     }
@@ -340,23 +252,23 @@ input::-webkit-inner-spin-button {
 }
 
 ::-webkit-scrollbar-track {
-    background: #1d293d;
+    background: #2c2e31;
     margin-block: 5px;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #020617;
+    background: #73777c;
     border-radius: 12px;
-    border: 3px solid #1d293d;
+    border: 3px solid #2c2e31;
     background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #818cf8;
+    background: #f2f1ec;
 }
 
 * {
-    scrollbar-color: #020617 #1d293d;
+    scrollbar-color: #73777c #2c2e31;
     scrollbar-width: thin;
 }
 

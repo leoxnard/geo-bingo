@@ -65,7 +65,8 @@ interface LobbySidebarProps {
     onPresetClick?: () => void;
 }
 
-const darkTeamColors = ['bg-emerald-950/40 border-emerald-900/50 text-emerald-200', 'bg-amber-950/40 border-amber-900/50 text-amber-200', 'bg-cyan-950/40 border-cyan-900/50 text-cyan-200', 'bg-slate-950/40 border-slate-900/50 text-slate-200', 'bg-rose-950/40 border-rose-900/50 text-rose-200', 'bg-indigo-950/40 border-indigo-900/50 text-indigo-200'];
+// Team boxes are white plates (sign-white with a black line); the team name tells them apart.
+const darkTeamColors = Array(6).fill('bg-sign-white border-[#111] text-[#111]');
 const teamNames = ['Team Alpha', 'Team Bravo', 'Team Charlie', 'Team Delta', 'Team Echo', 'Team Foxtrot'];
 
 export default function LobbySidebar(props: LobbySidebarProps) {
@@ -212,9 +213,9 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                 <div className={`min-w-[8px] h-2 rounded-full animate-pulse ${props.onlinePlayers.includes(p.id) ? 'bg-green-500' : 'bg-orange-500'}`} />
                 <div className="flex-1 min-w-0 flex items-center gap-2">
                     {p.id === props.playerId && isEditingSelfName ? (
-                        <input title={t('sidebar.rename')} ref={selfNameInputRef} value={selfNameInput} onChange={(e) => setSelfNameInput(e.target.value)} onBlur={saveSelfName} onKeyDown={(e) => e.key === 'Enter' && saveSelfName()} className="flex-1 bg-transparent border-b border-indigo-400 outline-none text-white" autoFocus />
+                        <input title={t('sidebar.rename')} ref={selfNameInputRef} value={selfNameInput} onChange={(e) => setSelfNameInput(e.target.value)} onBlur={saveSelfName} onKeyDown={(e) => e.key === 'Enter' && saveSelfName()} className="flex-1 bg-transparent border-b border-sign-yellow outline-none text-sign-white" autoFocus />
                     ) : (
-                        <span className={`flex-1 truncate ${p.id === props.playerId ? 'text-green-400' : 'text-white'}`}>
+                        <span className={`flex-1 truncate ${p.id === props.playerId ? 'text-sign-yellow font-bold' : 'text-sign-white'}`}>
                             {p.name} {p.id === props.gameHostId ? `(${t('common.host')})` : ''}
                         </span>
                     )}
@@ -226,7 +227,7 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                                 setSelfNameInput(p.name);
                                 setIsEditingSelfName(true);
                             }}
-                            className="text-slate-400 hover:text-white"
+                            className="text-sign-white/85 hover:text-sign-white"
                         >
                             <FaRegEdit className="text-xs" />
                         </button>
@@ -236,13 +237,13 @@ export default function LobbySidebar(props: LobbySidebarProps) {
 
             {props.isHost && p.id !== props.playerId && (
                 <div className="flex gap-2 w-full mt-1 border-t border-white/10 pt-2">
-                    <button type="button" onClick={() => props.makeHost(p.id)} className="press text-[10px] flex-[2] bg-indigo-500/20 text-indigo-300 hover:bg-indigo-600 hover:text-white py-1 rounded transition-colors">
+                    <button type="button" onClick={() => props.makeHost(p.id)} className="press text-[10px] font-bold flex-[2] border border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue py-1 rounded transition-colors">
                         {t('sidebar.makeHost')}
                     </button>
-                    <button type="button" onClick={() => props.kickPlayer(p.id)} className="press text-[10px] flex-1 bg-orange-500/20 text-orange-300 hover:bg-orange-600 hover:text-white py-1 rounded transition-colors">
+                    <button type="button" onClick={() => props.kickPlayer(p.id)} className="press text-[10px] font-bold flex-1 border border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue py-1 rounded transition-colors">
                         {t('sidebar.kick')}
                     </button>
-                    <button type="button" onClick={() => props.banPlayer(p.id)} className="press text-[10px] flex-1 bg-red-500/20 text-red-300 hover:bg-red-600 hover:text-white py-1 rounded transition-colors">
+                    <button type="button" onClick={() => props.banPlayer(p.id)} className="press text-[10px] font-bold flex-1 bg-red-600 text-white hover:bg-red-500 py-1 rounded transition-colors">
                         {t('sidebar.ban')}
                     </button>
                 </div>
@@ -264,40 +265,40 @@ export default function LobbySidebar(props: LobbySidebarProps) {
             {/* Your category language — the one setting a guest controls, so it
                 sits up top with an accent until chosen. */}
             {props.translateCategories && !props.isHost && (
-                <div className={`p-5 rounded-2xl h-fit transition-all ${iHaveSetLanguage ? 'glass' : 'glass border border-indigo-400/50 '}`}>
-                    <h2 className="flex items-center gap-2 text-lg font-bold text-slate-100 mb-1">{iHaveSetLanguage ? t('sidebar.myCategoryLanguage') : t('sidebar.chooseLanguagePrompt')}</h2>
-                    <p className="text-xs text-slate-400 mb-4">{t('sidebar.chooseLanguageHint')}</p>
+                <div className={`p-5 rounded-xl h-fit transition-all ${iHaveSetLanguage ? 'glass' : 'glass outline outline-4 outline-sign-yellow'}`}>
+                    <h2 className="flex items-center gap-2 text-lg font-black tracking-[-0.02em] text-sign-white mb-1">{iHaveSetLanguage ? t('sidebar.myCategoryLanguage') : t('sidebar.chooseLanguagePrompt')}</h2>
+                    <p className="text-xs text-sign-white/85 mb-4">{t('sidebar.chooseLanguageHint')}</p>
                     <Selection position="clean" stacked title={t('sidebar.myCategoryLanguage')} value={iHaveSetLanguage ? props.displayLocale : '__none__'} onChange={(v) => v !== '__none__' && props.onDisplayLocaleChange(v as Locale)} options={[...(iHaveSetLanguage ? [] : [{ label: t('sidebar.selectLanguagePlaceholder'), value: '__none__' }]), ...LOCALE_CODES.map((code) => ({ label: LOCALES[code].label, value: code }))]} />
                 </div>
             )}
 
             {/* Invite Box */}
-            <div className="glass p-4 sm:p-6 rounded-2xl h-fit">
+            <div className="glass p-4 sm:p-6 rounded-xl h-fit">
                 <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-xl font-semibold text-slate-300">{t('sidebar.inviteFriends')}</h2>
+                    <h2 className="text-xl font-black tracking-[-0.02em] text-sign-white">{t('sidebar.inviteFriends')}</h2>
                     <div className="flex items-center gap-2">
                         {FEATURES.gameInvites && <InviteFriendsButton gameId={props.gameId} />}
-                        <button type="button" onClick={() => setBlurLobbyInfo(!blurLobbyInfo)} className="p-2 glass press rounded-md p-2 text-slate-400 hover:text-slate-200" title={blurLobbyInfo ? t('sidebar.showInfo') : t('sidebar.blurInfo')}>
+                        <button type="button" onClick={() => setBlurLobbyInfo(!blurLobbyInfo)} className="glass press rounded-md p-2 text-sign-white/85 hover:text-sign-white" title={blurLobbyInfo ? t('sidebar.showInfo') : t('sidebar.blurInfo')}>
                             {blurLobbyInfo ? <FaEyeSlash /> : <FaEye />}
                         </button>
                     </div>
                 </div>
                 <div className="space-y-3">
                     <div className="glass-inset flex items-center gap-2 p-2 rounded-lg overflow-hidden">
-                        <span className="text-sm font-bold text-slate-400 w-12 tracking-widest shrink-0">{t('sidebar.idLabel')}</span>
-                        <span className="flex-1 min-w-0 font-mono text-slate-300 text-lg truncate select-none px-2" style={blurLobbyInfo ? { color: 'transparent', textShadow: '0 0 12px rgba(203, 213, 225, 0.9), 0 0 6px rgba(203, 213, 225, 0.7)' } : undefined}>
+                        <span className="text-sm font-bold text-sign-white/85 w-12 shrink-0">{t('sidebar.idLabel')}</span>
+                        <span className="flex-1 min-w-0 font-mono text-sign-white text-lg truncate select-none px-2" style={blurLobbyInfo ? { color: 'transparent', textShadow: '0 0 12px rgba(203, 213, 225, 0.9), 0 0 6px rgba(203, 213, 225, 0.7)' } : undefined}>
                             {props.gameId}
                         </span>
-                        <button type="button" onClick={handleCopyGameId} className={`shrink-0 p-2 glass press rounded-md p-2 hover:text-slate-200 transition-all ${copiedId ? 'bg-green-600/40 text-green-400' : 'text-slate-400'}`} title={t('sidebar.copyGameId')}>
+                        <button type="button" onClick={handleCopyGameId} className={`shrink-0 glass press rounded-md p-2 transition-all ${copiedId ? 'bg-sign-green text-sign-white' : 'text-sign-white/85 hover:text-sign-white'}`} title={t('sidebar.copyGameId')}>
                             {copiedId ? <FaCopy /> : <FaRegCopy />}
                         </button>
                     </div>
                     <div className="glass-inset flex items-center gap-2 p-2 rounded-lg overflow-hidden">
-                        <span className="text-sm font-bold text-slate-400 w-12 tracking-widest shrink-0">{t('sidebar.linkLabel')}</span>
-                        <span className="flex-1 min-w-0 font-mono text-slate-300 truncate select-none px-2" style={blurLobbyInfo ? { color: 'transparent', textShadow: '0 0 12px rgba(203, 213, 225, 0.9), 0 0 6px rgba(203, 213, 225, 0.7)' } : undefined}>
+                        <span className="text-sm font-bold text-sign-white/85 w-12 shrink-0">{t('sidebar.linkLabel')}</span>
+                        <span className="flex-1 min-w-0 font-mono text-sign-white truncate select-none px-2" style={blurLobbyInfo ? { color: 'transparent', textShadow: '0 0 12px rgba(203, 213, 225, 0.9), 0 0 6px rgba(203, 213, 225, 0.7)' } : undefined}>
                             {isMounted ? window.location.href.replace('http://', '').replace('https://', '') : '...'}
                         </span>
-                        <button type="button" onClick={handleCopyGameLink} className={`shrink-0 p-2 glass press rounded-md p-2 hover:text-slate-200 transition-all ${copiedLink ? 'bg-green-600/40 text-green-400' : 'text-slate-400'}`} title={t('sidebar.copyGameLink')}>
+                        <button type="button" onClick={handleCopyGameLink} className={`shrink-0 glass press rounded-md p-2 transition-all ${copiedLink ? 'bg-sign-green text-sign-white' : 'text-sign-white/85 hover:text-sign-white'}`} title={t('sidebar.copyGameLink')}>
                             {copiedLink ? <FaCopy /> : <FaRegCopy />}
                         </button>
                     </div>
@@ -305,17 +306,17 @@ export default function LobbySidebar(props: LobbySidebarProps) {
             </div>
 
             {/* Player / Teams List */}
-            <div className="glass p-4 sm:p-6 rounded-2xl h-fit">
+            <div className="glass p-4 sm:p-6 rounded-xl h-fit">
                 <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-xl font-semibold text-slate-300">{t('sidebar.players', { count: props.players.length })}</h2>
+                    <h2 className="text-xl font-black tracking-[-0.02em] text-sign-white">{t('sidebar.players', { count: props.players.length })}</h2>
 
                     {/* Team Controls (Only Host or enabled for everyone depending on preference, here visible if teams mode) */}
                     {props.teamMode === 'teams' && (
                         <div className="flex gap-2">
-                            <button onClick={handleRandomizeTeams} className="glass press p-2 text-slate-300 hover:text-white rounded-lg transition" title={t('sidebar.randomizeTeams')}>
+                            <button onClick={handleRandomizeTeams} className="glass press p-2 text-sign-white/85 hover:text-sign-white rounded-lg transition" title={t('sidebar.randomizeTeams')}>
                                 <FaRandom />
                             </button>
-                            <button onClick={() => setTeamCount(Math.min(displayTeamCount + 1, darkTeamColors.length))} disabled={displayTeamCount >= darkTeamColors.length} className={`p-2 rounded-lg transition ${displayTeamCount >= darkTeamColors.length ? 'glass-inset text-slate-600 cursor-not-allowed' : 'btn-sheen press bg-indigo-500 text-white '}`} title={t('sidebar.addTeam')}>
+                            <button onClick={() => setTeamCount(Math.min(displayTeamCount + 1, darkTeamColors.length))} disabled={displayTeamCount >= darkTeamColors.length} className={`p-2 rounded-lg transition ${displayTeamCount >= darkTeamColors.length ? 'glass-inset text-sign-white/50 cursor-not-allowed' : 'press bg-sign-white text-sign-blue hover:brightness-95'}`} title={t('sidebar.addTeam')}>
                                 <FaPlus />
                             </button>
                         </div>
@@ -335,12 +336,12 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                             return (
                                 <div key={teamIndex} onDrop={(e) => handleDrop(e, teamIndex)} onDragOver={handleDragOver} className={`p-3 rounded-xl border-2 transition-all ${colorClass} min-h-[100px] relative`}>
                                     <div className="flex justify-between items-center mb-3">
-                                        <h3 className="text-xs font-bold uppercase opacity-80 tracking-wider">
+                                        <h3 className="text-sm font-black tracking-[-0.01em]">
                                             {teamNames[teamIndex % teamNames.length]} ({teamPlayers.length})
                                         </h3>
 
                                         {displayTeamCount > 1 && (
-                                            <button onClick={() => handleRemoveTeam(teamIndex)} className="text-current opacity-50 hover:opacity-100 hover:text-red-400 transition-all p-1" title={t('sidebar.removeTeam')}>
+                                            <button onClick={() => handleRemoveTeam(teamIndex)} className="text-current opacity-50 hover:opacity-100 hover:text-red-600 transition-all p-1" title={t('sidebar.removeTeam')}>
                                                 <FaTimes />
                                             </button>
                                         )}
@@ -359,34 +360,34 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                         const startDisabled = noCategories || props.isGenerating || waitingForLanguages;
                         return (
                             <>
-                                <button type="button" onClick={props.handleStartGame} disabled={startDisabled} className={`w-full py-4 rounded-xl font-bold mt-8 tracking-wider ${startDisabled ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-emerald-500 text-white  focus:outline-none focus:ring-2 focus:ring-emerald-400'}`}>
+                                <button type="button" onClick={props.handleStartGame} disabled={startDisabled} className={`w-full py-4 rounded-lg text-lg font-black uppercase tracking-wide mt-8 ${startDisabled ? 'glass-inset text-sign-white/60 cursor-not-allowed' : 'press bg-sign-yellow text-[#111] hover:brightness-105'}`}>
                                     {props.isGenerating ? t('common.generating') : t('sidebar.startGame')}
                                 </button>
                                 {waitingForLanguages && !props.isGenerating && (
-                                    <p className="mt-2 text-xs text-amber-400/90 text-center">
+                                    <p className="mt-2 text-xs text-sign-yellow text-center">
                                         {t('sidebar.waitingForLanguages')}
-                                        <span className="block text-amber-300/80">{pendingLanguagePlayers.map((p) => p.name).join(', ')}</span>
+                                        <span className="block text-sign-white/85">{pendingLanguagePlayers.map((p) => p.name).join(', ')}</span>
                                     </p>
                                 )}
                             </>
                         );
                     })()
                 ) : (
-                    <div className="glass-inset w-full text-slate-400 text-center py-4 rounded-xl font-bold mt-8">{props.isGenerating ? t('common.generating') : t('common.waitingForHost')}</div>
+                    <div className="glass-inset w-full text-sign-white/85 text-center py-4 rounded-lg font-bold mt-8">{props.isGenerating ? t('common.generating') : t('common.waitingForHost')}</div>
                 )}
 
-                <button type="button" onClick={props.handleLeaveLobby} className="glass press w-full py-3 rounded-xl font-bold mt-3 text-slate-300 hover:text-white transition-colors">
+                <button type="button" onClick={props.handleLeaveLobby} className="press w-full py-3 rounded-lg border-2 border-sign-white font-bold mt-3 text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors">
                     {t('sidebar.leaveLobby')}
                 </button>
             </div>
 
             {/* More Game Settings */}
-            <div className="glass p-6 rounded-2xl h-fit">
-                <h2 className="text-xl font-semibold mb-6 text-slate-100 border-b border-white/10 pb-3">{t('sidebar.moreGameSettings')}</h2>
+            <div className="glass p-6 rounded-xl h-fit">
+                <h2 className="text-xl font-black tracking-[-0.02em] mb-6 text-sign-white border-b-2 border-sign-white/40 pb-3">{t('sidebar.moreGameSettings')}</h2>
 
                 <div className="flex flex-col gap-5">
                     {props.isHost && (
-                        <button type="button" onClick={props.onPresetClick} className="btn-sheen press w-full py-2.5 rounded-lg font-medium bg-indigo-500 text-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <button type="button" onClick={props.onPresetClick} className="press w-full py-2.5 rounded-lg font-bold border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors">
                             {t('community.browseTitle')}
                         </button>
                     )}
@@ -397,7 +398,7 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                     {FEATURES.aiVerifyEndGame && <ToggleSwitch label={t('sidebar.aiVerifyEndGame')} tooltip={t('sidebar.aiVerifyEndGameTooltip')} checked={props.aiEndGame} disabled={!props.isHost} onChange={(checked) => props.updateGameModeInfo({ ai_end_game: checked })} />}
                     <ToggleSwitch label={t('sidebar.anonymousVoting')} tooltip={t('sidebar.anonymousVotingTooltip')} checked={props.anonymousVoting} disabled={!props.isHost} onChange={(checked) => props.updateGameModeInfo({ anonymous_voting: checked })} />
                     {FEATURES.twitchAuth && FEATURES.playerProfiles && <ToggleSwitch label={t('sidebar.requireTwitch')} tooltip={t('sidebar.requireTwitchTooltip')} checked={props.requireTwitch} disabled={!props.isHost} onChange={(checked) => props.updateGameModeInfo({ require_twitch: checked })} />}
-                    {!props.isHost && <p className="text-xs text-slate-500 pt-4 border-t border-white/10 text-center">{t('sidebar.onlyHostCanChange')}</p>}
+                    {!props.isHost && <p className="text-xs text-sign-white/85 pt-4 border-t border-white/10 text-center">{t('sidebar.onlyHostCanChange')}</p>}
                 </div>
             </div>
         </div>

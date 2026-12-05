@@ -225,18 +225,16 @@ Read `DESIGN.md` before writing any UI. The short version:
 
 - **Road-sign world** (German motorway signage) is the identity for new and reworked screens:
   blue direction plates (`.sign-plate`, `bg-sign-blue`), Overpass type, sky/road/grass scene,
-  `SignArrow` as the icon. Sign yellow is reserved for the one primary action per screen. Landing
-  and /how-to-play are migrated; the other pages still use the legacy glass look until reworked.
-- Legacy glass (not yet migrated pages): **no `backdrop-filter`**, the frost is faked with layered
-  gradients (`.glass`, `.glass-dark`, `.glass-inset`). Don't add glass or indigo→fuchsia gradients
-  to migrated surfaces.
+  `SignArrow` as the icon. Sign yellow is reserved for the one primary action per screen. All
+  screens are migrated. `.glass` / `.glass-dark` / `.glass-inset` are historical names for the blue
+  enamel plate materials; never add gradients, blur or indigo→fuchsia accents.
 - Reuse `components/utils/Elements.tsx` (`ToggleSwitch`, `ToggleButton`, `MultiToggleButton`,
   `RangeSlider`, `Selection`, `InfoHint`, `MaskIcon`, …) instead of new controls. Never a native
   `<select>` — use `Selection`. Tooltips/menus over glass must portal to `document.body`.
 - No hover-lift/translate; feedback is `.press`, `hover:brightness-125`, `.btn-sheen`.
 - Every new animation must also be disabled in the `prefers-reduced-motion` blocks in
   `globals.css`.
-- Legacy page backgrounds render `GlassAmbience` once; sign-world pages paint their own scene.
+- App screens sit on plain asphalt (no ambience layer); landing and /how-to-play paint their own sky/road scene.
 - Button click sounds are wired globally by `SoundProvider` via a document listener — opt out with
   `data-sound="none"`, swap with `data-sound="<name>"`.
 

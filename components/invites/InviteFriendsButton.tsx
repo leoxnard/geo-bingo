@@ -88,20 +88,20 @@ export default function InviteFriendsButton({ gameId }: { gameId: string }) {
 
     return (
         <div ref={ref} className="relative">
-            <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="dialog" aria-expanded={open} title={t('invites.inviteFriendTitle')} className="glass press rounded-md p-2 text-slate-400 hover:text-slate-200">
+            <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="dialog" aria-expanded={open} title={t('invites.inviteFriendTitle')} className="glass press rounded-md p-2 text-sign-white/85 hover:text-sign-white">
                 <FaUserFriends />
             </button>
 
             <div role="dialog" aria-label={t('invites.pickFriend')} hidden={!open} className="glass-dark absolute right-0 z-20 mt-2 w-64 rounded-xl p-3 text-left">
-                <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wide text-slate-400">{t('invites.pickFriend')}</p>
+                <p className="mb-2 px-1 text-sm font-black tracking-[-0.02em] text-sign-white">{t('invites.pickFriend')}</p>
                 {!user ? (
-                    <Link href="/account" className="block glass-inset rounded-lg px-3 py-2 text-center text-xs font-medium text-indigo-300 transition-colors hover:text-indigo-200">
+                    <Link href="/account" className="block glass-inset rounded-lg px-3 py-2 text-center text-xs font-bold text-sign-white underline underline-offset-2 transition-colors hover:text-sign-yellow">
                         {t('invites.signInToInvite')}
                     </Link>
                 ) : friends === null ? (
-                    <div className="h-10 animate-pulse rounded-lg bg-slate-700/50" />
+                    <div className="h-10 animate-pulse rounded-lg bg-sign-blue-deep" />
                 ) : friends.length === 0 ? (
-                    <p className="px-1 py-2 text-xs text-slate-400">{t('invites.noFriends')}</p>
+                    <p className="px-1 py-2 text-xs text-sign-white/85">{t('invites.noFriends')}</p>
                 ) : (
                     <ul className="flex max-h-64 flex-col gap-1.5 overflow-y-auto">
                         {friends.map((f) => {
@@ -109,9 +109,9 @@ export default function InviteFriendsButton({ gameId }: { gameId: string }) {
                             const done = invited.has(f.id);
                             return (
                                 <li key={f.id} className="flex items-center gap-2 glass-inset rounded-lg p-1.5">
-                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-xs font-bold uppercase text-indigo-300">{f.name.charAt(0)}</div>
-                                    <span className="min-w-0 flex-1 truncate text-sm text-white">{f.name}</span>
-                                    <button type="button" onClick={() => invite(f)} disabled={here || done || busyId === f.id} className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold uppercase transition-colors ${here ? 'bg-white/10 text-slate-400' : done ? 'bg-emerald-600/20 text-emerald-400' : 'press bg-indigo-500 text-white  disabled:opacity-50'}`}>
+                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sign-white text-xs font-black uppercase text-sign-blue">{f.name.charAt(0)}</div>
+                                    <span className="min-w-0 flex-1 truncate text-sm text-sign-white">{f.name}</span>
+                                    <button type="button" onClick={() => invite(f)} disabled={here || done || busyId === f.id} className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold uppercase transition-colors ${here ? 'bg-white/10 text-sign-white/85' : done ? 'bg-sign-green text-sign-white' : 'press bg-sign-white text-sign-blue hover:brightness-95 disabled:opacity-50'}`}>
                                         {here ? t('invites.inLobby') : done ? t('invites.invited') : busyId === f.id ? '…' : t('invites.invite')}
                                     </button>
                                 </li>

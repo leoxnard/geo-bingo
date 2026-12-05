@@ -168,16 +168,16 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
 
     return (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-            <div className="glass-dark rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+            <div className="glass-dark rounded-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
                 {/* Header */}
-                <div className="flex items-center justify-between p-4 border-b border-white/10 shrink-0">
+                <div className="flex items-center justify-between p-4 border-b-2 border-sign-white/40 shrink-0">
                     <div className="flex items-center gap-3">
-                        <button type="button" onClick={onClose} className="text-slate-400 hover:text-white p-1" aria-label={t('landing.backHome')}>
+                        <button type="button" onClick={onClose} className="text-sign-white/85 hover:text-sign-white p-1" aria-label={t('landing.backHome')}>
                             <FaArrowLeft />
                         </button>
-                        <h2 className="text-xl font-bold text-indigo-200">{t('explore.title')}</h2>
+                        <h2 className="text-xl font-black tracking-[-0.02em] text-sign-white">{t('explore.title')}</h2>
                     </div>
-                    <button type="button" onClick={onClose} className="text-slate-400 hover:text-white p-1">
+                    <button type="button" onClick={onClose} className="text-sign-white/85 hover:text-sign-white p-1">
                         <FaTimes />
                     </button>
                 </div>
@@ -186,11 +186,11 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
                 <div className="flex-1 overflow-y-auto p-4">
                     {/* Controls */}
                     <div className="flex flex-col gap-3 mb-4">
-                        <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('explore.searchPlaceholder')} className="w-full p-3 rounded-lg glass-inset text-white outline-none placeholder:text-slate-500 focus:ring-1 focus:ring-indigo-500" />
+                        <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('explore.searchPlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white outline-none placeholder:text-sign-white/60 focus:ring-2 focus:ring-sign-yellow" />
 
                         <div className="flex flex-wrap gap-2">
                             {SORTS.map((s) => (
-                                <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${sort === s.key ? 'bg-indigo-500 text-white ' : 'glass press text-slate-300 hover:text-white'}`}>
+                                <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${sort === s.key ? 'bg-sign-white text-sign-blue' : 'press border-2 border-sign-white/70 text-sign-white hover:bg-sign-white/15'}`}>
                                     {t(s.labelKey as Parameters<typeof t>[0])}
                                 </button>
                             ))}
@@ -204,11 +204,11 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
 
                     {/* Word list */}
                     {words === null ? (
-                        <p className="py-16 text-center text-slate-400">{t('common.loading')}</p>
+                        <p className="py-16 text-center text-sign-white/85">{t('common.loading')}</p>
                     ) : loadFailed ? (
-                        <p className="py-16 text-center text-slate-400">{t('explore.loadError')}</p>
+                        <p className="py-16 text-center text-sign-white/85">{t('explore.loadError')}</p>
                     ) : rows.length === 0 ? (
-                        <p className="py-16 text-center text-slate-400">{t('explore.empty')}</p>
+                        <p className="py-16 text-center text-sign-white/85">{t('explore.empty')}</p>
                     ) : (
                         <div className="flex flex-col gap-2">
                             {rows.map(({ w, name }) => {
@@ -218,10 +218,10 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
                                 const done = isHost ? onBoard : onBoard || isSuggested;
                                 const doneLabel = isHost || onBoard ? t('explore.added') : t('explore.suggested');
                                 return (
-                                    <div key={w.id} className="glass rounded-xl flex items-center justify-between gap-3 px-3 py-2">
+                                    <div key={w.id} className="glass rounded-lg flex items-center justify-between gap-3 px-3 py-2">
                                         <div className="min-w-0 flex-1">
-                                            <p className="text-white font-medium truncate">{name}</p>
-                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-400 mt-0.5">
+                                            <p className="text-sign-white font-bold truncate">{name}</p>
+                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-sign-white/85 mt-0.5">
                                                 <span className="flex items-center gap-1" title={t('explore.statImports', { count: w.import_count })}>
                                                     <FaDownload size={10} /> {w.import_count}
                                                 </span>
@@ -239,11 +239,11 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
                                             </div>
                                         </div>
                                         {done ? (
-                                            <span className="shrink-0 glass-inset text-slate-500 font-bold py-1.5 px-4 rounded-lg text-sm uppercase flex items-center gap-1.5">
+                                            <span className="shrink-0 glass-inset text-sign-white/85 font-bold py-1.5 px-4 rounded-lg text-sm uppercase flex items-center gap-1.5">
                                                 <FaCheck size={11} /> {doneLabel}
                                             </span>
                                         ) : (
-                                            <button type="button" onClick={() => (isHost ? handleAdd(w, name) : handleSuggest(w, name))} disabled={busyId === w.id} className="btn-sheen press shrink-0 bg-indigo-500 text-white font-bold py-1.5 px-4 rounded-lg text-sm uppercase disabled:opacity-50">
+                                            <button type="button" onClick={() => (isHost ? handleAdd(w, name) : handleSuggest(w, name))} disabled={busyId === w.id} className="press shrink-0 bg-sign-white text-sign-blue font-black py-1.5 px-4 rounded-lg text-sm uppercase hover:brightness-95 disabled:opacity-50">
                                                 {busyId === w.id ? t('common.loading') : isHost ? t('explore.add') : t('explore.suggest')}
                                             </button>
                                         )}

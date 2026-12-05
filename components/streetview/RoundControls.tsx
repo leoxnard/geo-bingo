@@ -43,7 +43,7 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
         return (
             <div className={`flex justify-between w-full mx-auto text-white ${isNarrow ? 'flex-col gap-3 mb-3' : 'items-center mb-4'}`}>
                 <div className="flex items-stretch gap-3 sm:gap-6 w-full sm:w-auto">
-                    <div className="glass flex items-center justify-center text-xl sm:text-3xl font-black px-3 sm:px-6 rounded-lg sm:rounded-xl tracking-wider py-1.5 sm:py-2">{timer}</div>
+                    <div className="glass flex items-center justify-center text-xl sm:text-3xl font-black px-3 sm:px-6 rounded-lg tracking-[-0.02em] py-1.5 sm:py-2">{timer}</div>
 
                     <div className="ml-auto flex items-stretch justify-end gap-2 sm:gap-4">
                         {aiEndGame && !isBingoFirstWithAi && (
@@ -52,8 +52,8 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                                 onClick={handleAiVerifyAndEnd}
                                 disabled={!allCategoriesFilled || isVerifying}
                                 title={!allCategoriesFilled ? t('sv.fillToEnable') : t('sv.verifyAllEnd')}
-                                className={`flex items-center justify-center whitespace-nowrap px-3 sm:px-6 rounded-lg font-bold transition-all uppercase text-[10px] sm:text-sm
-                                    ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-indigo-500 text-white '}`}
+                                className={`flex items-center justify-center whitespace-nowrap px-3 sm:px-6 rounded-lg font-bold transition-colors uppercase text-[10px] sm:text-sm
+                                    ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-300 cursor-not-allowed' : 'press bg-sign-yellow text-[#111] hover:brightness-110'}`}
                             >
                                 {isVerifying ? t('sv.verifying') : t('sv.aiVerifyEnd')}
                             </button>
@@ -62,9 +62,9 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                             type="button"
                             onClick={handleVoteEndRound}
                             disabled={hasVotedToEnd}
-                            className={`flex flex-col items-center justify-center whitespace-nowrap px-3 sm:px-6 rounded-lg font-bold transition-all uppercase text-[10px] sm:text-sm leading-tight text-center border-2
-                                        ${aiVerificationSuccess ? 'border-green-500' : 'border-transparent'}
-                                ${hasVotedToEnd ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-rose-500 text-white '}`}
+                            className={`flex flex-col items-center justify-center whitespace-nowrap px-3 sm:px-6 rounded-lg font-bold transition-colors uppercase text-[10px] sm:text-sm leading-tight text-center border-2
+                                        ${aiVerificationSuccess ? 'border-sign-white' : 'border-transparent'}
+                                ${hasVotedToEnd ? 'glass-inset text-slate-300 cursor-not-allowed' : 'press bg-red-600 text-white hover:bg-red-500'}`}
                         >
                             <span>{hasVotedToEnd ? t('sv.wait') : t('sv.endVote')}</span>
                             <span className="text-[9px] sm:text-xs normal-case opacity-80">{t('sv.voted', { count: readyPlayers.length, total: votesNeeded })}</span>
@@ -76,8 +76,8 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
     }
 
     return (
-        <div className="flex items-stretch gap-2 sm:gap-4 pb-3 border-b border-white/10">
-            <div className="glass-inset flex items-center justify-center text-base sm:text-2xl font-black px-3 sm:px-4 rounded-lg tracking-wider py-1.5 sm:py-2">{timer}</div>
+        <div className="flex items-stretch gap-2 sm:gap-4 pb-3 border-b-2 border-sign-white/30">
+            <div className="glass-inset flex items-center justify-center text-base sm:text-2xl font-black px-3 sm:px-4 rounded-lg tracking-[-0.02em] py-1.5 sm:py-2">{timer}</div>
 
             <div className="ml-auto flex items-stretch justify-end gap-2">
                 {aiEndGame && !isBingoFirstWithAi && (
@@ -86,8 +86,8 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                         onClick={handleAiVerifyAndEnd}
                         disabled={!allCategoriesFilled || isVerifying}
                         title={!allCategoriesFilled ? t('sv.fillToEnable') : t('sv.verifyAllEnd')}
-                        className={`flex flex-col items-center justify-center whitespace-nowrap px-2 sm:px-3 rounded-lg font-bold transition-all uppercase text-[10px] sm:text-xs leading-tight text-center
-                                ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-indigo-500 text-white '}`}
+                        className={`flex flex-col items-center justify-center whitespace-nowrap px-2 sm:px-3 rounded-lg font-bold transition-colors uppercase text-[10px] sm:text-xs leading-tight text-center
+                                ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-300 cursor-not-allowed' : 'press bg-sign-yellow text-[#111] hover:brightness-110'}`}
                     >
                         <span>{isVerifying ? t('sv.verifying') : t('sv.aiVerifyEnd')}</span>
                     </button>
@@ -96,9 +96,9 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                     type="button"
                     onClick={handleVoteEndRound}
                     disabled={hasVotedToEnd}
-                    className={`flex flex-col items-center justify-center whitespace-nowrap px-2 sm:px-3 rounded-lg font-bold transition-all uppercase text-[10px] sm:text-xs leading-tight text-center border-2
-                        ${aiVerificationSuccess ? 'border-green-500' : 'border-transparent'}
-                        ${hasVotedToEnd ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-rose-500 text-white '}`}
+                    className={`flex flex-col items-center justify-center whitespace-nowrap px-2 sm:px-3 rounded-lg font-bold transition-colors uppercase text-[10px] sm:text-xs leading-tight text-center border-2
+                        ${aiVerificationSuccess ? 'border-sign-white' : 'border-transparent'}
+                        ${hasVotedToEnd ? 'glass-inset text-slate-300 cursor-not-allowed' : 'press bg-red-600 text-white hover:bg-red-500'}`}
                 >
                     <span>{hasVotedToEnd ? t('sv.wait') : t('sv.endVote')}</span>
                     <span className="text-[9px] sm:text-[10px] normal-case opacity-80">{t('sv.voted', { count: readyPlayers.length, total: votesNeeded })}</span>

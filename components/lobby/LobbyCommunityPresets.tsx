@@ -86,16 +86,16 @@ export default function LobbyCommunityPresets({ isOpen, onClose, onImport }: Lob
 
     return (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-            <div className="glass-dark rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+            <div className="glass-dark rounded-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
                 {/* Header */}
-                <div className="flex items-center justify-between p-4 border-b border-white/10 shrink-0">
+                <div className="flex items-center justify-between p-4 border-b-2 border-sign-white/40 shrink-0">
                     <div className="flex items-center gap-3">
-                        <button type="button" onClick={onClose} className="text-slate-400 hover:text-white p-1" aria-label={t('landing.backHome')}>
+                        <button type="button" onClick={onClose} className="text-sign-white/85 hover:text-sign-white p-1" aria-label={t('landing.backHome')}>
                             <FaArrowLeft />
                         </button>
-                        <h2 className="text-xl font-bold text-indigo-200">{t('community.browseTitle')}</h2>
+                        <h2 className="text-xl font-black tracking-[-0.02em] text-sign-white">{t('community.browseTitle')}</h2>
                     </div>
-                    <button type="button" onClick={onClose} className="text-slate-400 hover:text-white p-1">
+                    <button type="button" onClick={onClose} className="text-sign-white/85 hover:text-sign-white p-1">
                         <FaTimes />
                     </button>
                 </div>
@@ -105,7 +105,7 @@ export default function LobbyCommunityPresets({ isOpen, onClose, onImport }: Lob
                     {/* Sort tabs */}
                     <div className="flex gap-2 mb-4">
                         {SORTS.map((s) => (
-                            <button key={s.key} type="button" onClick={() => handleSortChange(s.key)} className={`px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${sort === s.key ? 'bg-indigo-500 text-white ' : 'glass press text-slate-300 hover:text-white'}`}>
+                            <button key={s.key} type="button" onClick={() => handleSortChange(s.key)} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${sort === s.key ? 'bg-sign-white text-sign-blue' : 'press border-2 border-sign-white/70 text-sign-white hover:bg-sign-white/15'}`}>
                                 {t(s.labelKey as Parameters<typeof t>[0])}
                             </button>
                         ))}
@@ -113,7 +113,7 @@ export default function LobbyCommunityPresets({ isOpen, onClose, onImport }: Lob
 
                     {presets.length === 0 ? (
                         <div className="py-16 text-center">
-                            <p className="text-slate-400">{t('community.empty')}</p>
+                            <p className="text-sign-white/85">{t('community.empty')}</p>
                         </div>
                     ) : (
                         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -139,24 +139,24 @@ function LobbyPresetCard({ preset, isImporting, onImport }: { preset: CommunityP
     const boundaryCount = countDrawnBoundaries(preset.boundaries);
 
     return (
-        <div className="glass card-lift rounded-2xl overflow-hidden flex flex-col">
+        <div className="glass rounded-xl overflow-hidden flex flex-col">
             {/* Emoji banner */}
-            <div className="relative aspect-[2/1] overflow-hidden bg-slate-900/60 flex items-center justify-center">
+            <div className="relative aspect-[2/1] overflow-hidden bg-sign-blue-deep flex items-center justify-center">
                 <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center text-[7rem] leading-none opacity-25 select-none">
                     {preset.icon || '🗺️'}
                 </span>
-                <h3 className={`relative z-10 px-4 text-center font-extrabold leading-tight text-white break-words line-clamp-3 [text-shadow:0_2px_8px_rgba(0,0,0,0.5)] ${preset.name.length <= 8 ? 'text-4xl sm:text-5xl' : preset.name.length <= 14 ? 'text-3xl sm:text-4xl' : preset.name.length <= 22 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`}>{displayName}</h3>
+                <h3 className={`relative z-10 px-4 text-center font-black tracking-[-0.02em] leading-tight text-sign-white break-words line-clamp-3 ${preset.name.length <= 8 ? 'text-4xl sm:text-5xl' : preset.name.length <= 14 ? 'text-3xl sm:text-4xl' : preset.name.length <= 22 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`}>{displayName}</h3>
             </div>
 
             {/* Body */}
             <div className="p-4 flex flex-col gap-3 flex-1">
-                <p className="min-w-0 text-xs text-slate-400 truncate">
+                <p className="min-w-0 text-xs text-sign-white/85 truncate">
                     {t('community.by')} {preset.author_name || t('community.anonymous')}
                 </p>
 
-                {displayDescription && <p className="text-sm text-slate-300 line-clamp-2">{displayDescription}</p>}
+                {displayDescription && <p className="text-sm text-sign-white/90 line-clamp-2">{displayDescription}</p>}
 
-                <div className="flex flex-wrap items-center gap-1 text-xs text-slate-400 mt-auto">
+                <div className="flex flex-wrap items-center gap-1 text-xs text-sign-white/85 mt-auto">
                     <span>{t('community.categoriesCount', { count: preset.category_count })}</span>
                     {boundaryCount > 0 && (
                         <>
@@ -173,7 +173,7 @@ function LobbyPresetCard({ preset, isImporting, onImport }: { preset: CommunityP
                     <span className="px-1.5">•</span> <span>{preset.difficulty}</span>
                 </div>
 
-                <button type="button" onClick={() => onImport(preset)} disabled={isImporting} className="btn-sheen press ml-auto bg-indigo-500 text-white font-bold py-1.5 px-4 rounded-lg text-sm uppercase disabled:opacity-50">
+                <button type="button" onClick={() => onImport(preset)} disabled={isImporting} className="press ml-auto bg-sign-white text-sign-blue font-black py-1.5 px-4 rounded-lg text-sm uppercase hover:brightness-95 disabled:opacity-50">
                     {isImporting ? t('common.loading') : t('community.import')}
                 </button>
             </div>

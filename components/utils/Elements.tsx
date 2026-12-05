@@ -85,7 +85,7 @@ interface CoverageToggleButtonProps {
 export const CoverageToggleButton = ({ active, onClick, className = '' }: CoverageToggleButtonProps) => {
     const { t } = useT();
     return (
-        <button type="button" onClick={onClick} title={active ? t('map.hideCoverage') : t('map.showCoverage')} className={`glass-dark flex w-12 h-12 items-center justify-center rounded-md font-bold transition-transform hover:scale-105 active:scale-95 hover:brightness-125 ${active ? 'text-indigo-400' : 'text-white'} ${className}`}>
+        <button type="button" onClick={onClick} title={active ? t('map.hideCoverage') : t('map.showCoverage')} className={`glass-dark flex w-12 h-12 items-center justify-center rounded-md font-bold transition-transform hover:scale-105 active:scale-95 hover:brightness-125 ${active ? 'text-sign-white' : 'text-white'} ${className}`}>
             <FaRoute size={18} />
         </button>
     );
@@ -148,8 +148,8 @@ export const ToggleSwitch = ({ checked, onChange, disabled, label, tooltip }: { 
             </span>
             <div className={`relative shrink-0 ${disabled ? 'opacity-50' : 'cursor-pointer'}`}>
                 <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => !disabled && onChange(e.target.checked)} className="sr-only peer" />
-                {/* Der Hintergrund des Schalters */}
-                <div className="w-11 h-6 bg-slate-700 rounded-full peer peer-focus:ring-2 peer-focus:ring-indigo-400 peer-checked:bg-indigo-600 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
+                {/* Switch track: off = asphalt, on = reflective white with a blue knob. */}
+                <div className="w-11 h-6 bg-slate-700 rounded-full ring-1 ring-sign-white/40 peer peer-focus-visible:ring-2 peer-focus-visible:ring-sign-yellow peer-checked:bg-sign-white transition-colors after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-sign-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full peer-checked:after:bg-sign-blue"></div>
             </div>
         </label>
     );
@@ -193,16 +193,16 @@ export const ToggleButton = ({ classname, active, labelLeft, labelRight, iconLef
                     absolute top-1 bottom-1 left-1 w-[calc(50%-4px)]
                     rounded-lg transition-transform duration-300 ease-in-out
                     ${active === 'right' ? 'translate-x-full' : 'translate-x-0'}
-                    ${isHost ? 'bg-indigo-500 ' : 'bg-white/10 '}
+                    ${isHost ? 'bg-sign-white' : 'bg-white/15'}
                 `}
             />
 
             {/* Labels */}
-            <div className={`relative z-10 flex-1 flex flex-col items-center justify-center gap-1 py-2 text-sm font-semibold transition-colors duration-200 ${active === 'left' ? 'text-white' : 'text-slate-400'}`}>
+            <div className={`relative z-10 flex-1 flex flex-col items-center justify-center gap-1 py-2 text-sm font-semibold transition-colors duration-200 ${active === 'left' ? (isHost ? 'font-extrabold text-sign-blue' : 'text-white') : 'text-slate-300'}`}>
                 {iconLeft && <MaskIcon name={iconLeft} className="h-6 w-24" />}
                 {labelLeft}
             </div>
-            <div className={`relative z-10 flex-1 flex flex-col items-center justify-center gap-1 py-2 text-sm font-semibold transition-colors duration-200 ${active === 'right' ? 'text-white' : 'text-slate-400'}`}>
+            <div className={`relative z-10 flex-1 flex flex-col items-center justify-center gap-1 py-2 text-sm font-semibold transition-colors duration-200 ${active === 'right' ? (isHost ? 'font-extrabold text-sign-blue' : 'text-white') : 'text-slate-300'}`}>
                 {iconRight && <MaskIcon name={iconRight} className="h-6 w-24" />}
                 {labelRight}
             </div>
@@ -277,7 +277,7 @@ export const MultiToggleButton = <T extends string | number>({ classname = '', o
                         className={`
                             absolute rounded-lg pointer-events-none z-0
                             transition-all duration-300 ease-in-out
-                            ${isHost ? 'bg-indigo-500 ' : 'bg-white/10 '}
+                            ${isHost ? 'bg-sign-white' : 'bg-white/15'}
                         `}
                         style={{
                             width: `${widthPct}%`,
@@ -308,7 +308,7 @@ export const MultiToggleButton = <T extends string | number>({ classname = '', o
                                 className={`
                                     relative z-10 py-2 px-1 text-sm font-semibold transition-colors duration-200 focus:outline-none cursor-pointer
                                     whitespace-nowrap overflow-hidden text-ellipsis
-                                    ${isActive ? 'text-white' : isOptionDisabled ? 'text-slate-400/30' : 'text-slate-400 hover:text-slate-300'}
+                                    ${isActive ? (isHost ? 'font-extrabold text-sign-blue' : 'text-white') : isOptionDisabled ? 'text-slate-400/40' : 'text-slate-300 hover:text-white'}
                                 `}
                                 style={!isGrid ? { flex: ratios[index] } : undefined}
                                 title={option.label}
@@ -342,13 +342,13 @@ export const RangeSlider = ({ classname, title, min, max, minLabel = String(min)
     >
         <div className="flex justify-between items-center mb-3">
             <label className="font-bold text-xl text-slate-300">{title}</label>
-            {/* Der formatierte Wert aus deiner Logik */}
-            <span className="font-black text-indigo-400 tabular-nums">{displayValue || value}</span>
+            {/* The formatted value. */}
+            <span className="font-black text-sign-white tabular-nums">{displayValue || value}</span>
         </div>
 
-        <div className="p-4 bg-slate-900/50 border border-white/15 rounded-xl flex flex-col gap-2">
-            <input type="range" title={title} min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(parseInt(e.target.value))} onMouseUp={onCommit} onTouchEnd={onCommit} className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-indigo-500 hover:accent-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all" />
-            <div className="flex justify-between text-[10px] tracking-widest text-slate-500 font-bold px-1">
+        <div className="glass-inset p-4 rounded-lg flex flex-col gap-2">
+            <input type="range" title={title} min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(parseInt(e.target.value))} onMouseUp={onCommit} onTouchEnd={onCommit} className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-sign-white disabled:opacity-50 disabled:cursor-not-allowed transition-all" />
+            <div className="flex justify-between text-xs tracking-wide text-slate-300 font-bold px-1">
                 <span>{minLabel}</span>
                 <span>{maxLabel}</span>
             </div>
@@ -418,7 +418,7 @@ export const Selection = ({ classname, title, options, value, onChange, disabled
                 <label className={`text-sm text-slate-300 ${stacked ? '' : 'flex-shrink-0'}`}>{title}</label>
 
                 <div className={`relative w-full ${stacked ? '' : 'max-w-[200px] sm:max-w-[250px]'}`} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
-                    <button ref={triggerRef} type="button" title={title} disabled={disabled} aria-haspopup="listbox" aria-expanded={open} onClick={toggleMenu} className="h-[42px] px-3 w-full rounded-lg bg-slate-900/50 border border-white/15 text-sm text-white cursor-pointer transition-colors focus:outline-none focus:border-indigo-500 hover:border-white/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between gap-2 text-left">
+                    <button ref={triggerRef} type="button" title={title} disabled={disabled} aria-haspopup="listbox" aria-expanded={open} onClick={toggleMenu} className="h-[42px] px-3 w-full rounded-lg glass-inset text-sm text-white cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sign-yellow hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between gap-2 text-left">
                         <span className="truncate">{selected?.label ?? value}</span>
                         <FaCaretDown size={14} className={`shrink-0 text-slate-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
                     </button>
@@ -435,7 +435,7 @@ export const Selection = ({ classname, title, options, value, onChange, disabled
                                                 onChange(opt.value);
                                                 setOpen(false);
                                             }}
-                                            className={`w-full text-left px-3 py-2 text-sm transition-colors hover:bg-slate-800 ${opt.value === value ? 'text-indigo-400 font-semibold' : 'text-slate-200'}`}
+                                            className={`w-full text-left px-3 py-2 text-sm transition-colors hover:bg-white/10 ${opt.value === value ? 'text-sign-white font-extrabold' : 'text-slate-200'}`}
                                         >
                                             {opt.label}
                                         </button>

@@ -55,7 +55,7 @@ export default function DailyFindFeed({ date, answer = null, isLoaded = false }:
         }
     };
 
-    if (finds === null) return <p className="text-slate-400 text-sm">{t('common.loading')}</p>;
+    if (finds === null) return <p className="text-sign-white/85 text-sm">{t('common.loading')}</p>;
 
     const hasFinds = finds.length > 0;
 
@@ -64,17 +64,17 @@ export default function DailyFindFeed({ date, answer = null, isLoaded = false }:
             {(hasFinds || answer) && <DailyFindsMap finds={finds} answer={answer} isLoaded={isLoaded} />}
             {hasFinds ? (
                 <>
-                    <p className="mb-3 text-xs text-slate-400">{t('daily.reportHint')}</p>
+                    <p className="mb-3 text-sm text-sign-white/85">{t('daily.reportHint')}</p>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         {finds.map((f) => (
                             <div key={f.id} className="overflow-hidden rounded-xl glass">
                                 <img src={getStreetViewImageUrl(f, 300)} alt={f.name} className="aspect-square w-full object-cover" loading="lazy" />
                                 <div className="flex items-center justify-between gap-2 p-2">
                                     <div className="min-w-0">
-                                        <p className="truncate text-xs font-medium text-white">{f.name}</p>
-                                        <p className="font-mono text-[11px] text-indigo-300">{formatDuration(f.duration_ms)}</p>
+                                        <p className="truncate text-xs font-bold text-sign-white">{f.name}</p>
+                                        <p className="font-mono text-[11px] text-sign-white">{formatDuration(f.duration_ms)}</p>
                                     </div>
-                                    <button type="button" onClick={() => onDownvote(f)} title={t('daily.downvote')} className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold transition-colors ${f.my_downvote ? 'bg-red-600 text-white' : 'bg-slate-700 text-slate-300 hover:bg-slate-600'}`}>
+                                    <button type="button" onClick={() => onDownvote(f)} title={t('daily.downvote')} className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold transition-colors ${f.my_downvote ? 'bg-red-600 text-white' : 'glass-inset text-sign-white hover:brightness-125'}`}>
                                         <FaThumbsDown size={11} /> {f.downvotes}
                                     </button>
                                 </div>
@@ -83,7 +83,7 @@ export default function DailyFindFeed({ date, answer = null, isLoaded = false }:
                     </div>
                 </>
             ) : (
-                <p className="text-slate-400 text-sm">{t('daily.noFinds')}</p>
+                <p className="text-sign-white/85 text-sm">{t('daily.noFinds')}</p>
             )}
         </div>
     );
@@ -178,20 +178,20 @@ function DailyFindsMap({ finds, answer, isLoaded }: { finds: DailyFind[]; answer
                         </>
                     )}
                 </GoogleMap>
-                <span className="absolute bottom-2 left-2 z-10 glass-dark rounded-md px-2 py-1 text-[11px] font-medium text-slate-300 shadow">{t('daily.findsHeatmap')}</span>
+                <span className="absolute bottom-2 left-2 z-10 glass-dark rounded-md px-2 py-1 text-[11px] font-bold text-sign-white shadow">{t('daily.findsHeatmap')}</span>
             </div>
 
             {tooltipPos && hovered && (
                 <div className="pointer-events-none fixed z-50 w-36 rounded-lg glass-dark p-1 shadow-xl" style={{ left: tooltipPos.x - 70, top: tooltipPos.y - 190 }}>
                     <img src={getStreetViewImageUrl(hovered, 200)} alt={hovered.name} className="mb-1 aspect-square w-full rounded object-cover" />
                     <p className="truncate px-1 text-xs font-bold text-white">{hovered.name}</p>
-                    <p className="px-1 font-mono text-[11px] text-indigo-300">{formatDuration(hovered.duration_ms)}</p>
+                    <p className="px-1 font-mono text-[11px] text-sign-white">{formatDuration(hovered.duration_ms)}</p>
                 </div>
             )}
             {tooltipPos && answerHover && answer && (
                 <div className="pointer-events-none fixed z-50 w-36 rounded-lg glass-dark p-1 shadow-xl" style={{ left: tooltipPos.x - 70, top: tooltipPos.y - 170 }}>
                     <img src={getStreetViewImageUrl(answer, 200)} alt="" className="mb-1 aspect-square w-full rounded object-cover" />
-                    <p className="px-1 text-xs font-bold text-amber-400">{t('daily.answerLocation')}</p>
+                    <p className="px-1 text-xs font-bold text-sign-white">{t('daily.answerLocation')}</p>
                 </div>
             )}
         </div>

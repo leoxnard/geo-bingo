@@ -34,12 +34,14 @@ export default function PlayerManagementPanel({ open, onClose, players, onlinePl
 
     if (!open) return null;
 
+    // Centered over a dimmed backdrop: the toggle sits in different places per
+    // layout (map panel, portrait header), so the panel no longer anchors to a corner.
     return (
-        <div className="fixed inset-0 z-[70]" onClick={onClose}>
-            <div role="dialog" aria-label={t('players.panelTitle')} onClick={(e) => e.stopPropagation()} className="glass-dark absolute left-3 top-16 w-72 rounded-2xl p-4">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/45 p-4" onClick={onClose}>
+            <div role="dialog" aria-label={t('players.panelTitle')} onClick={(e) => e.stopPropagation()} className="glass-dark w-full max-w-sm rounded-xl p-5">
                 <div className="mb-3 flex items-center justify-between">
-                    <h3 className="text-sm font-black uppercase tracking-widest text-indigo-300">{t('players.panelTitle')}</h3>
-                    <button type="button" onClick={onClose} aria-label={t('common.close')} className="press text-slate-400 hover:text-white">
+                    <h3 className="text-base font-black tracking-[-0.02em] text-sign-white">{t('players.panelTitle')}</h3>
+                    <button type="button" onClick={onClose} aria-label={t('common.close')} className="press text-sign-white/85 hover:text-sign-white">
                         <FaTimes />
                     </button>
                 </div>
@@ -48,20 +50,20 @@ export default function PlayerManagementPanel({ open, onClose, players, onlinePl
                         <li key={p.id} className="glass-inset flex flex-col gap-2 rounded-lg p-3">
                             <div className="flex items-center gap-3">
                                 <div className={`h-2 min-w-[8px] animate-pulse rounded-full ${onlinePlayers.includes(p.id) ? 'bg-green-500' : 'bg-orange-500'}`} />
-                                <span className={`flex-1 truncate ${p.id === playerId ? 'text-green-400' : 'text-white'}`}>
+                                <span className={`flex-1 truncate ${p.id === playerId ? 'text-sign-yellow font-bold' : 'text-sign-white'}`}>
                                     {p.name} {p.id === gameHostId ? `(${t('common.host')})` : ''}
                                 </span>
                             </div>
 
                             {p.id !== playerId && (
                                 <div className="mt-1 flex w-full gap-2 border-t border-white/10 pt-2">
-                                    <button type="button" onClick={() => makeHost?.(p.id)} className="press flex-[2] rounded bg-indigo-500/20 py-1 text-[10px] text-indigo-300 transition-colors hover:bg-indigo-600 hover:text-white">
+                                    <button type="button" onClick={() => makeHost?.(p.id)} className="press flex-[2] rounded border border-sign-white py-1 text-[10px] font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
                                         {t('sidebar.makeHost')}
                                     </button>
-                                    <button type="button" onClick={() => kickPlayer?.(p.id)} className="press flex-1 rounded bg-orange-500/20 py-1 text-[10px] text-orange-300 transition-colors hover:bg-orange-600 hover:text-white">
+                                    <button type="button" onClick={() => kickPlayer?.(p.id)} className="press flex-1 rounded border border-sign-white py-1 text-[10px] font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
                                         {t('sidebar.kick')}
                                     </button>
-                                    <button type="button" onClick={() => banPlayer?.(p.id)} className="press flex-1 rounded bg-red-500/20 py-1 text-[10px] text-red-300 transition-colors hover:bg-red-600 hover:text-white">
+                                    <button type="button" onClick={() => banPlayer?.(p.id)} className="press flex-1 rounded bg-red-600 py-1 text-[10px] font-bold text-white transition-colors hover:bg-red-500">
                                         {t('sidebar.ban')}
                                     </button>
                                 </div>

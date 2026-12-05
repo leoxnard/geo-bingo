@@ -88,7 +88,7 @@ components:
 
 The app is signposted like a German Autobahn. Every way into the game is a destination on a sign: the game itself is straight ahead, the other areas are exits. Blue direction plates with a white reflective line hang from a galvanised gantry against an overcast sky; below the horizon a perspective motorway runs through grass and carries the explanatory plates and the footer. The type is Overpass, heavy and tight, read at speed.
 
-This road-sign world is the app identity and the default for every new or reworked surface. It replaced the dark glassmorphism identity. Pages that have not moved yet still follow the Legacy section at the end; do not mix the two on one surface.
+This road-sign world is the app identity and the default for every new or reworked surface. It replaced the dark glassmorphism identity on every screen.
 
 **Key Characteristics:**
 - Flat enamel plates with an inset white line, rounded like real sign corners.
@@ -189,14 +189,12 @@ A 3px white-outlined box (6px corners, 900 weight) carrying a step number, as on
 - **Don't** put gradients, blur or gloss on a plate.
 - **Don't** use a native `<select>`; reuse `Selection` from `components/utils/Elements.tsx`.
 
-## Legacy (pages not yet migrated: lobby, Street View, voting, podium, daily, community, account, admin)
+## App screens (Operate surfaces)
 
-These pages still use the previous dark glassmorphism. Keep them consistent with it until each is reworked into the road-sign world; then delete the matching rules here.
+Lobby, Street View, voting, podium, daily, community, account and admin run on the same world, tuned for dense work rather than the scene.
 
-- **Canvas:** dark only, slate-900 (#0f172a) body, slate-950 for the deepest shadow. `:root` `--background` still points here.
-- **No `backdrop-filter`.** The frost is faked with layered gradients and a 1px top inset highlight: `.glass` (panels), `.glass-dark` (HUD over Street View and maps), `.glass-inset` (tracks, troughs, wells). Render `GlassAmbience` once per page behind content.
-- **Accents:** indigo-400/500 for focus, active and checked states; host-controlled actives use an indigo-violet fill, read-only states `bg-white/10`. Amber for at most one standout action; rose-red for destructive. These are local accents of the legacy pages, not the brand.
-- **Text:** white / slate-300 labels / slate-400 secondary / slate-500 metadata. Borders translucent white (/10 dividers, /15 panels, /25 coloured buttons).
-- **Shape:** rounded-3xl panels, rounded-xl/2xl cards and controls, rounded-full chips. Panels p-4 phone / p-8 desktop.
-- **Feedback:** `.press`, `hover:brightness-125`, `.btn-sheen`, `.card-lift`; no hover translate.
-- **Kit:** reuse `components/utils/Elements.tsx` (`ToggleSwitch`, `ToggleButton`, `MultiToggleButton`, `RangeSlider`, `Selection`, `InfoHint`, `MaskIcon`, ...). Menus and tooltips over glass portal to `document.body`. Icons: `react-icons/fa` or stroke SVGs; custom glyphs via `MaskIcon`.
+- **Ground:** plain asphalt `#2c2e31` (`--background`), no ambience layer. No sky or perspective road behind working screens.
+- **Panels:** the class names are historical. `.glass` is a blue enamel plate (`#1b569f`, 2px reflective white inset line), `.glass-dark` the deeper plate (`#133f78`) for menus, overlays and the Street View HUD, `.glass-inset` the sunk well (`#123a6d`) for inputs and grouped controls. No gradient, blur or gloss.
+- **Neutrals:** every `slate-*` step is retuned to road greys in `@theme`, so slate-300 is the secondary-text tone on plates and asphalt; never darker than slate-400 for text.
+- **States:** selected or active = inverted plate (`bg-sign-white text-sign-blue`); switches turn white with a blue knob; found / yes = `sign-green`; no / destructive = red-600; open bingo cells = asphalt with a dashed white border.
+- **Kit:** reuse `components/utils/Elements.tsx` (`ToggleSwitch`, `ToggleButton`, `MultiToggleButton`, `RangeSlider`, `Selection`, `InfoHint`, `MaskIcon`, ...). Menus and tooltips portal to `document.body`. Feedback stays `.press` (ease-out, no overshoot) and `hover:brightness-*`; no hover translate.
