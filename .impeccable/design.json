@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "title": "Design System: GeoBingBong",
+  "extensions": {
+    "colorMeta": {
+      "sign-blue": { "role": "primary", "displayName": "Autobahn Blue", "canonical": "#1d5fae", "tonalRamp": ["#0b2240", "#103461", "#154a8a", "#1d5fae", "#3f7bc4", "#6f9cd4", "#a6c2e5", "#dbe6f4"] },
+      "sign-blue-deep": { "role": "primary", "displayName": "Deep Blue", "canonical": "#154a8a", "tonalRamp": ["#081c35", "#0d2b52", "#113b6e", "#154a8a", "#33649f", "#5f86b8", "#9ab3d4", "#d6e1ee"] },
+      "sign-yellow": { "role": "secondary", "displayName": "Sign Yellow", "canonical": "#f5b800", "tonalRamp": ["#3d2d00", "#664c00", "#a37a00", "#f5b800", "#f8c83a", "#fad66e", "#fce5a3", "#fef4d8"] },
+      "sign-green": { "role": "secondary", "displayName": "Motorway Green", "canonical": "#0f5c3a", "tonalRamp": ["#05200f", "#0b4a2f", "#0f5c3a", "#2a7652", "#4f9172", "#7fb099", "#b3d0c2", "#e2eee8"] },
+      "sign-green-deep": { "role": "secondary", "displayName": "Motorway Green Deep", "canonical": "#0b4a2f" },
+      "sign-white": { "role": "neutral", "displayName": "Reflective White", "canonical": "#f2f1ec", "tonalRamp": ["#2a2a28", "#4d4c48", "#77766f", "#a3a29a", "#c6c5be", "#dddcd6", "#f2f1ec", "#fbfaf7"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#111111" },
+      "sky-top": { "role": "neutral", "displayName": "Overcast Sky", "canonical": "#a9b8c7" },
+      "sky-horizon": { "role": "neutral", "displayName": "Horizon Haze", "canonical": "#e3e7ea" },
+      "road": { "role": "neutral", "displayName": "Road Grey", "canonical": "#5c5f64" },
+      "grass": { "role": "neutral", "displayName": "Verge Grass", "canonical": "#5d9140" },
+      "gantry": { "role": "neutral", "displayName": "Galvanised Steel", "canonical": "#8d9399" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The destination on the main plate: wordmark and page titles. 2.6rem phone to 5.25rem desktop." },
+      "headline": { "displayName": "Headline", "purpose": "Section plates such as the service board." },
+      "title": { "displayName": "Title", "purpose": "Exit names and step titles." },
+      "body": { "displayName": "Body", "purpose": "Plate prose, 55-60ch, 90% white on blue." },
+      "label": { "displayName": "Label", "purpose": "Uppercase form labels and primary button text only." }
+    },
+    "shadows": [
+      { "name": "plate-hang", "value": "0 18px 30px -18px rgba(0,0,0,0.7)", "purpose": "Hangs every sign plate in front of the sky or road." },
+      { "name": "plate-line", "value": "inset 0 0 0 4px var(--plate), inset 0 0 0 7px var(--plate-line)", "purpose": "The reflective border inset from the plate edge." },
+      { "name": "screenshot-hang", "value": "0 18px 30px -16px rgba(0,0,0,0.6)", "purpose": "Framed screenshots on the road." }
+    ],
+    "motion": [
+      { "name": "press", "value": "scale(0.96) on :active, springy", "purpose": "Feedback for clickable controls; disabled under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one sign-yellow action per screen, with a straight-ahead arrow.",
+      "html": "<button class=\"ds-btn-primary\">Create game <svg viewBox=\"0 0 40 40\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M20 2 L36 20 H26 V38 H14 V20 H4 Z\" fill=\"currentColor\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 28px; border: none; border-radius: 8px; background: var(--color-sign-yellow, #f5b800); color: #111; font-family: Overpass, Arial, sans-serif; font-size: 1.25rem; font-weight: 900; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: transform 0.15s, filter 0.15s; } .ds-btn-primary:hover { filter: brightness(1.05); } .ds-btn-primary:active { transform: scale(0.96); } .ds-btn-primary:focus-visible { outline: 3px solid #f5b800; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White-outline action on a blue plate; inverts on hover.",
+      "html": "<div style=\"background:#1d5fae;padding:16px\"><button class=\"ds-btn-secondary\">Join</button></div>",
+      "css": ".ds-btn-secondary { height: 48px; padding: 0 24px; border: 2px solid #f2f1ec; border-radius: 8px; background: transparent; color: #f2f1ec; font-family: Overpass, Arial, sans-serif; font-weight: 800; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; } .ds-btn-secondary:hover { background: #f2f1ec; color: #1d5fae; } .ds-btn-secondary:active { transform: scale(0.96); } .ds-btn-secondary:focus-visible { outline: 3px solid #f5b800; outline-offset: 3px; }"
+    },
+    {
+      "name": "Input on Plate",
+      "kind": "input",
+      "refersTo": "input-on-plate",
+      "description": "Recessed deep-blue field on a blue plate; border turns yellow on focus.",
+      "html": "<div style=\"background:#1d5fae;padding:16px\"><input class=\"ds-input\" placeholder=\"Your name\"></div>",
+      "css": ".ds-input { height: 56px; width: 100%; padding: 0 16px; border: 2px solid rgba(242,241,236,0.7); border-radius: 8px; background: #154a8a; color: #f2f1ec; font-family: Overpass, Arial, sans-serif; font-size: 1.125rem; font-weight: 600; caret-color: #f5b800; } .ds-input::placeholder { color: rgba(242,241,236,0.7); } .ds-input:focus { outline: none; border-color: #f5b800; }"
+    },
+    {
+      "name": "Direction Plate",
+      "kind": "card",
+      "refersTo": "plate-direction",
+      "description": "Blue sign plate with an inset white reflective line; carries navigation and forms.",
+      "html": "<div class=\"ds-plate\"><h2>GeoBingBong</h2><p>Bingo, but the board is the whole world.</p></div>",
+      "css": ".ds-plate { background: #1d5fae; color: #f2f1ec; border-radius: 14px; padding: 36px 40px; font-family: Overpass, Arial, sans-serif; box-shadow: inset 0 0 0 4px #1d5fae, inset 0 0 0 7px #f2f1ec, 0 18px 30px -18px rgba(0,0,0,0.7); } .ds-plate h2 { margin: 0; font-size: 3rem; font-weight: 900; line-height: 0.9; letter-spacing: -0.02em; } .ds-plate p { margin: 12px 0 0; font-size: 1.25rem; font-weight: 600; }"
+    },
+    {
+      "name": "Information Plate",
+      "kind": "card",
+      "refersTo": "plate-info",
+      "description": "White plate with a black line; carries prose on the road.",
+      "html": "<div style=\"background:#5c5f64;padding:24px\"><p class=\"ds-plate-info\">GeoBingBong is a free multiplayer scavenger hunt in Street View.</p></div>",
+      "css": ".ds-plate-info { margin: 0; max-width: 36rem; background: #f2f1ec; color: #111; border-radius: 14px; padding: 24px 28px; font-family: Overpass, Arial, sans-serif; font-weight: 500; line-height: 1.625; box-shadow: inset 0 0 0 4px #f2f1ec, inset 0 0 0 7px #111, 0 18px 30px -18px rgba(0,0,0,0.7); }"
+    },
+    {
+      "name": "Exit Link",
+      "kind": "nav",
+      "description": "Secondary destination: diagonal sign arrow, exit name and a one-line note.",
+      "html": "<div style=\"background:#1d5fae;padding:20px\"><a class=\"ds-exit\" href=\"#\"><svg viewBox=\"0 0 40 40\" width=\"36\" height=\"36\" style=\"transform:rotate(45deg)\" aria-hidden=\"true\"><path d=\"M20 2 L36 20 H26 V38 H14 V20 H4 Z\" fill=\"currentColor\"/></svg><span><span class=\"ds-exit-title\">Daily Challenge</span><span class=\"ds-exit-sub\">One category, one race</span></span></a></div>",
+      "css": ".ds-exit { display: flex; align-items: center; gap: 16px; color: #f2f1ec; text-decoration: none; font-family: Overpass, Arial, sans-serif; border-radius: 6px; } .ds-exit svg { transition: translate 0.15s; } .ds-exit:hover svg { translate: 2px -2px; } .ds-exit-title { display: block; font-size: 1.5rem; font-weight: 800; line-height: 1.25; text-underline-offset: 4px; } .ds-exit:hover .ds-exit-title { text-decoration: underline; } .ds-exit-sub { display: block; margin-top: 2px; font-weight: 500; color: rgba(242,241,236,0.85); } .ds-exit:focus-visible { outline: 3px solid #f5b800; outline-offset: 3px; }"
+    },
+    {
+      "name": "Exit-Number Box",
+      "kind": "chip",
+      "description": "Step number in a white-outlined box, as on a real exit sign.",
+      "html": "<div style=\"background:#1d5fae;padding:16px\"><span class=\"ds-exit-num\">2</span></div>",
+      "css": ".ds-exit-num { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 44px; padding: 0 8px; border: 3px solid #f2f1ec; border-radius: 6px; color: #f2f1ec; font-family: Overpass, Arial, sans-serif; font-size: 1.25rem; font-weight: 900; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Motorway Gantry",
+    "overview": "The app is signposted like a German Autobahn. Every way into the game is a destination on a sign: the game itself is straight ahead, the other areas are exits. Blue direction plates with a white reflective line hang from a galvanised gantry against an overcast sky; below the horizon a perspective motorway runs through grass and carries the explanatory plates and the footer. The type is Overpass, heavy and tight, read at speed.\n\nThis road-sign world is the app identity and the default for every new or reworked surface. It replaced the dark glassmorphism identity. Pages that have not moved yet still follow the Legacy section at the end; do not mix the two on one surface.",
+    "keyCharacteristics": [
+      "Flat enamel plates with an inset white line, rounded like real sign corners.",
+      "One sign-yellow action per screen; everything else is white on blue.",
+      "The SignArrow is the icon: straight ahead for the main action, diagonal for exits.",
+      "A literal scene: sky above the horizon, road and grass below."
+    ],
+    "rules": [
+      { "name": "The One Yellow Rule", "body": "Sign yellow fills exactly one control per screen: the action that starts a game. Secondary actions are white-outline or underlined text.", "section": "colors" },
+      { "name": "The Plate Colour Rule", "body": "Blue plates direct and explain inside the sky; white plates with a black line carry prose on the road. Never set long prose on yellow.", "section": "colors" },
+      { "name": "The Sign Weight Rule", "body": "Plate text is 500 or heavier. Thin weights do not exist on a sign.", "section": "typography" },
+      { "name": "The Flat Enamel Rule", "body": "No gradients, gloss or blur on a plate. The only gradients in this world are the sky and the grass.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build new and reworked surfaces on `.sign-plate` inside a `.sign-world` root, with the sky/road scene behind them.",
+      "Do keep exactly one sign-yellow action per screen.",
+      "Do use the SignArrow for direction and actions, rotated rather than redrawn.",
+      "Do add every new animation to the `prefers-reduced-motion` blocks in `globals.css`.",
+      "Do keep all copy in the i18n files; sign text must survive German and Chinese lengths."
+    ],
+    "donts": [
+      "Don't use the indigo-violet-fuchsia gradient, glass panels or `GlassAmbience` on a migrated surface.",
+      "Don't add generic icon sets or pictograms to plates.",
+      "Don't put gradients, blur or gloss on a plate.",
+      "Don't use a native `<select>`; reuse `Selection` from `components/utils/Elements.tsx`."
+    ]
+  }
+}

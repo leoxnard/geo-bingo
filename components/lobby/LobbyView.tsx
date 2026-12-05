@@ -250,7 +250,7 @@ export default function LobbyView(props: LobbyViewProps) {
             <GlassAmbience drifters={false} />
             <OptionsButton />
             <div className="relative flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-8 sm:mb-12 hidden sm:flex">
-                <h1 className="pb-[0.12em] text-6xl font-extrabold tracking-tighter text-indigo-200">Geo BingBong</h1>
+                <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-6xl font-extrabold tracking-tighter text-transparent">GeoBingBong</h1>
             </div>
 
             <div className="relative flex flex-col lg:flex-row gap-4 sm:gap-6 w-full max-w-5xl">

@@ -9,7 +9,7 @@ Sets up HTML structure and CSS imports for entire app.
 */
 
 import type { Metadata, Viewport } from 'next';
-import { Geist_Mono } from 'next/font/google';
+import { Geist_Mono, Overpass } from 'next/font/google';
 import './globals.css';
 
 import { GameInvitesProvider } from '@/components/invites/GameInvitesProvider';
@@ -31,6 +31,14 @@ const geistMono = Geist_Mono({
     preload: false,
 });
 
+// Overpass is an open interpretation of Highway Gothic, the US road-sign face.
+// It is the app's one type voice: the visual world is road signage (see DESIGN.md).
+const overpass = Overpass({
+    variable: '--font-overpass',
+    subsets: ['latin'],
+    display: 'swap',
+});
+
 const SITE_URL = 'https://geobingbong.leoshub.de';
 
 // Open Graph wants language_TERRITORY, the UI locale is a bare language code.
@@ -48,11 +56,11 @@ export async function generateMetadata(): Promise<Metadata> {
         metadataBase: new URL(SITE_URL),
         title: {
             default: title,
-            // Sub-pages set a bare title; it renders as "<page> | Geo BingBong".
-            template: '%s | Geo BingBong',
+            // Sub-pages set a bare title; it renders as "<page> | GeoBingBong".
+            template: '%s | GeoBingBong',
         },
         description,
-        applicationName: 'Geo BingBong',
+        applicationName: 'GeoBingBong',
         authors: [{ name: 'Leonard Sima' }],
         icons: {
             icon: '/logo.png',
@@ -64,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
         },
         openGraph: {
             type: 'website',
-            siteName: 'Geo BingBong',
+            siteName: 'GeoBingBong',
             title,
             description,
             url: '/',
@@ -88,13 +96,13 @@ function siteJsonLd(locale: Locale): string {
                 '@type': 'WebSite',
                 '@id': `${SITE_URL}/#website`,
                 url: SITE_URL,
-                name: 'Geo BingBong',
+                name: 'GeoBingBong',
                 inLanguage: locale,
             },
             {
                 '@type': ['VideoGame', 'WebApplication'],
                 '@id': `${SITE_URL}/#game`,
-                name: 'Geo BingBong',
+                name: 'GeoBingBong',
                 url: SITE_URL,
                 description: translate(locale, 'meta.siteDescription'),
                 image: `${SITE_URL}/logo.png`,
@@ -126,7 +134,7 @@ export default async function RootLayout({
     const locale = await getServerLocale();
 
     return (
-        <html lang={locale} className={`${geistMono.variable} h-full antialiased`}>
+        <html lang={locale} className={`${geistMono.variable} ${overpass.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd(locale) }} />
                 <I18nProvider initialLocale={locale}>

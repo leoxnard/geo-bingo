@@ -18,7 +18,7 @@ import { join } from 'node:path';
 
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Geo BingBong: Multiplayer Street View Bingo';
+export const alt = 'GeoBingBong: Multiplayer Street View Bingo';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -51,7 +51,7 @@ export default async function OpenGraphImage() {
                         color: 'transparent',
                     }}
                 >
-                    Geo BingBong
+                    GeoBingBong
                 </div>
                 <div style={{ fontSize: 48, color: '#cbd5e1' }}>Multiplayer Street View Bingo</div>
             </div>

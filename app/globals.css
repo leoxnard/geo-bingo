@@ -1,5 +1,23 @@
 @import 'tailwindcss';
 
+@theme {
+    /* Road-sign world. Green plates carry navigation, yellow is reserved for the
+       one primary action on a screen, blue plates carry explanation. */
+    --color-sign-green: #0f5c3a;
+    --color-sign-green-deep: #0b4a2f;
+    --color-sign-white: #f2f1ec;
+    --color-sign-yellow: #f5b800;
+    --color-sign-blue: #1d5fae;
+    --color-sign-blue-deep: #154a8a;
+    --color-sky-top: #a9b8c7;
+    --color-sky-horizon: #e3e7ea;
+    --color-road: #5c5f64;
+    --color-gantry: #8d9399;
+    --color-grass: #5d9140;
+    --color-horizon-rail: #6f8f8a;
+    --font-sans: var(--font-overpass), Arial, sans-serif;
+}
+
 :root {
     color-scheme: dark;
     --background: #0f172a;
@@ -20,7 +38,38 @@ html {
 body {
     background: var(--background);
     color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-overpass), Arial, sans-serif;
+}
+
+/* Road-sign plate (set --plate to the plate colour, --plate-line to the border line): a flat enamel sign with a reflective white border inset
+   from the edge, the way real direction signs are built. */
+.sign-plate {
+    border-radius: 14px;
+    box-shadow:
+        inset 0 0 0 4px var(--plate, var(--color-sign-green)),
+        inset 0 0 0 7px var(--plate-line, var(--color-sign-white)),
+        0 18px 30px -18px rgba(0, 0, 0, 0.7);
+}
+.sign-plate:focus-visible,
+.sign-world :focus-visible {
+    outline: 3px solid var(--color-sign-yellow);
+    outline-offset: 3px;
+}
+.sign-world ::selection {
+    background: var(--color-sign-yellow);
+    color: #111;
+}
+.sign-world {
+    caret-color: var(--color-sign-yellow);
+}
+/* Sign-world pages paint edge to edge: the reserved scrollbar gutter would show
+   the legacy slate body background as a strip down the right edge. */
+html:has(.sign-world) {
+    scrollbar-gutter: auto;
+}
+/* Dashed centre line of the road under the gantry. */
+.road-line {
+    background: repeating-linear-gradient(to bottom, var(--color-sign-white) 0 44px, transparent 44px 92px);
 }
 
 /* Dynamic Grid columns for Bingo Boards */

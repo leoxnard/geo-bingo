@@ -6,7 +6,7 @@ import GlassAmbience from '@/components/utils/GlassAmbience';
 // The page content is English-only, so the metadata is too.
 export const metadata: Metadata = {
     title: 'Privacy Policy',
-    description: 'Which data Geo BingBong processes, why, and who it is shared with: Supabase, Google Maps, Gemini, Cloudflare and cookie-free analytics.',
+    description: 'Which data GeoBingBong processes, why, and who it is shared with: Supabase, Google Maps, Gemini, Cloudflare and cookie-free analytics.',
     alternates: { canonical: '/privacy' },
 };
 
@@ -35,7 +35,7 @@ export default function PrivacyPolicy() {
 
                 <section>
                     <h2 className="text-2xl font-semibold text-slate-100 mb-2">2. Data We Collect & Why</h2>
-                    <p className="mb-2">We only collect data that is strictly necessary for the technical functionality and multiplayer experience of Geo BingBong:</p>
+                    <p className="mb-2">We only collect data that is strictly necessary for the technical functionality and multiplayer experience of GeoBingBong:</p>
                     <ul className="list-disc pl-6 space-y-2">
                         <li>
                             <strong>Chosen Names:</strong> Your chosen player name is stored in your browser's LocalStorage and sent to our database to identify you in a game lobby.

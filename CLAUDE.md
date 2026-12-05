@@ -223,16 +223,20 @@ Enforced by Prettier + ESLint (`--max-warnings 0`), so just run the tools — bu
 
 Read `DESIGN.md` before writing any UI. The short version:
 
-- Dark-only flat design. **No gradients, no blur, no glow shadows** in elements — panels
-  (`.glass`, `.glass-dark`, `.glass-inset` in `app/globals.css`) are one translucent fill + border.
+- **Road-sign world** (German motorway signage) is the identity for new and reworked screens:
+  blue direction plates (`.sign-plate`, `bg-sign-blue`), Overpass type, sky/road/grass scene,
+  `SignArrow` as the icon. Sign yellow is reserved for the one primary action per screen. Landing
+  and /how-to-play are migrated; the other pages still use the legacy glass look until reworked.
+- Legacy glass (not yet migrated pages): **no `backdrop-filter`**, the frost is faked with layered
+  gradients (`.glass`, `.glass-dark`, `.glass-inset`). Don't add glass or indigo→fuchsia gradients
+  to migrated surfaces.
 - Reuse `components/utils/Elements.tsx` (`ToggleSwitch`, `ToggleButton`, `MultiToggleButton`,
   `RangeSlider`, `Selection`, `InfoHint`, `MaskIcon`, …) instead of new controls. Never a native
   `<select>` — use `Selection`. Tooltips/menus over glass must portal to `document.body`.
-- Accents are solid indigo/violet; amber only for one standout action per screen.
-- No hover-lift/translate; feedback is `.press` and `hover:brightness-125`.
+- No hover-lift/translate; feedback is `.press`, `hover:brightness-125`, `.btn-sheen`.
 - Every new animation must also be disabled in the `prefers-reduced-motion` blocks in
   `globals.css`.
-- Page backgrounds render `GlassAmbience` once.
+- Legacy page backgrounds render `GlassAmbience` once; sign-world pages paint their own scene.
 - Button click sounds are wired globally by `SoundProvider` via a document listener — opt out with
   `data-sound="none"`, swap with `data-sound="<name>"`.
 

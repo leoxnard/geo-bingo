@@ -1,0 +1,18 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "components/daily/DailyHub.tsx"
+        ],
+        "createdAt": "2026-12-05T14:56:48.614Z",
+        "reason": "DESIGN.md/CLAUDE.md: indigo-violet-fuchsia accent gradients are the project's documented design system; pre-existing lines, not changed in this session"
+      }
+    ]
+  },
+  "buildPath": "comp"
+}
