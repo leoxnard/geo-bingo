@@ -69,7 +69,6 @@ export default async function HowToPlayPage() {
                     <FiArrowLeft aria-hidden /> {t('landing.backHome')}
                 </Link>
                 <div className="flex items-center gap-2">
-                    <Image src="/mappin.and.ellipse.png" alt="" width={28} height={28} className="h-auto w-auto" />
                     <span className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-lg font-bold tracking-tighter text-transparent">Geo BingBong</span>
                 </div>
             </header>

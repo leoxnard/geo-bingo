@@ -17,8 +17,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { useAccountName } from '@/components/community/useAccountName';
-import { GeoBingoLogo } from '@/components/utils/Elements';
-import { useViewport } from '@/components/utils/useViewport';
 import { track } from '@/lib/analytics';
 import { FEATURES } from '@/lib/featureFlags';
 import { useT } from '@/lib/i18n/I18nProvider';
@@ -42,7 +40,6 @@ export default function HomeInteractive() {
         }
         return '';
     });
-    const { isNarrow } = useViewport();
 
     // When signed in, the account username is authoritative: it fills the field,
     // the field can't be edited here (rename lives in account settings), and a
@@ -106,7 +103,6 @@ export default function HomeInteractive() {
             </div>
 
             <div className="animate-fade-in-up mb-6 flex flex-col items-center justify-center gap-4 sm:mb-8 sm:flex-row sm:gap-6">
-                <GeoBingoLogo size={isNarrow ? 50 : 80} className="animate-pulse" />
                 <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-center text-4xl font-extrabold tracking-tighter text-transparent sm:text-left sm:text-6xl">Geo BingBong</h1>
             </div>
 

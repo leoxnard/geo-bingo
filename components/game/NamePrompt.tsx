@@ -14,7 +14,6 @@ onSubmit, which gates the rest of the game-room initialization.
 
 import { useState } from 'react';
 
-import { GeoBingoLogo } from '@/components/utils/Elements';
 import GlassAmbience from '@/components/utils/GlassAmbience';
 import { useT } from '@/lib/i18n/I18nProvider';
 
@@ -39,7 +38,6 @@ export default function NamePrompt({ onSubmit }: { onSubmit: (name: string) => v
         <section className="relative min-h-dvh flex flex-col items-center justify-center overflow-hidden bg-slate-950 px-4 py-8">
             <GlassAmbience />
             <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-6 sm:mb-8">
-                <GeoBingoLogo size={50} className="animate-pulse" />
                 <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-3xl sm:text-5xl font-extrabold tracking-tighter text-transparent text-center sm:text-left">Geo BingBong</h1>
             </div>
 

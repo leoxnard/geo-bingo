@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     keywords: ['Geo-Bingo', 'Geobingo', 'Geography Game', 'Street View Game', 'Online Multiplayer Game', 'Bingo', 'Leonard Sima'],
     authors: [{ name: 'Leonard Sima' }],
     icons: {
-        icon: '/mappin.and.ellipse.png',
-        apple: '/mappin.and.ellipse.png',
+        icon: '/logo.png',
+        apple: '/logo.png',
     },
     robots: {
         index: true,
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
         locale: 'en_US',
         images: [
             {
-                url: '/mappin.and.ellipse.png',
-                width: 279,
-                height: 371,
+                url: '/logo.png',
+                width: 512,
+                height: 512,
                 alt: 'Geo BingBong',
             },
         ],
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
         card: 'summary',
         title: SITE_TITLE,
         description: SITE_DESCRIPTION,
-        images: ['/mappin.and.ellipse.png'],
+        images: ['/logo.png'],
     },
 };
 

@@ -22,7 +22,6 @@ import { useT } from '@/lib/i18n/I18nProvider';
 import PlayerManagementPanel from './game/PlayerManagementPanel';
 import { supabase } from '../lib/supabase';
 import { resolveHint } from './streetview/streetViewHelpers';
-import { GeoBingoLogo } from './utils/Elements';
 import GlassAmbience from './utils/GlassAmbience';
 import { mapOptions, GOOGLE_MAPS_LIBRARIES } from './utils/mapUtils';
 import { VotingViewProps, Submission, PathPoint } from './utils/types';
@@ -1553,7 +1552,6 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
 
                 <div className="absolute top-6 left-6 right-6 z-10 flex justify-between items-start pointer-events-none">
                     <div className="flex items-center gap-4">
-                        <GeoBingoLogo size={50} className="drop-shadow-xl" />
                         <div>
                             <h1 className="text-3xl font-black uppercase text-indigo-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{t('voting.journeyReplay')}</h1>
                             <p className="text-white font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] mt-1">

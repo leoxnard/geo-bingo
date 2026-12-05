@@ -15,7 +15,6 @@ import { useEffect, useState, useRef } from 'react';
 import { useJsApiLoader } from '@react-google-maps/api';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
-import Image from 'next/image';
 import toast from 'react-hot-toast';
 
 import { CategoryLanguage, Locale, normalizeLocale } from '@/lib/i18n/locales';
@@ -251,7 +250,6 @@ export default function LobbyView(props: LobbyViewProps) {
             <GlassAmbience drifters={false} />
             <OptionsButton />
             <div className="relative flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-8 sm:mb-12 hidden sm:flex">
-                <Image src="/mappin.and.ellipse.png" alt="Logo" width={60} height={60} className="w-auto h-auto" />
                 <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-6xl font-extrabold tracking-tighter text-transparent">Geo BingBong</h1>
             </div>
 

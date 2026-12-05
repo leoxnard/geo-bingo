@@ -23,7 +23,6 @@ import { useSounds } from '@/lib/sound/SoundProvider';
 
 import { getHostToken } from '../lib/hostToken';
 import { supabase } from '../lib/supabase';
-import { GeoBingoLogo } from './utils/Elements';
 import GlassAmbience from './utils/GlassAmbience';
 import { GameFind, ScoreEntity, PlayerStats, PodiumViewProps } from './utils/types';
 import { isScaleCategory, mixedScaleScore, tallyVotes, tallyScale, type CategoryVoteModes, type VotingMode } from './utils/votes';
@@ -391,7 +390,6 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                 <div className="w-full max-w-6xl mx-auto flex flex-col items-center text-white relative z-10">
                     <div className="w-full flex md:mb-4">
                         <div className="flex items-center gap-4">
-                            <GeoBingoLogo size={50} className="hidden sm:block" />
                             <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-4xl font-black uppercase tracking-widest text-transparent">{t('podium.results')}</h1>
                         </div>
                     </div>
@@ -465,7 +463,6 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                 {/* HEADER / TOP BAR */}
                 <div className="w-full flex md:mb-4">
                     <div className="flex items-center gap-4">
-                        <GeoBingoLogo size={50} className="hidden sm:block" />
                         <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-4xl font-black uppercase tracking-widest text-transparent">{t('podium.results')}</h1>
                     </div>
                 </div>

@@ -12,7 +12,6 @@ Provides consistent styling and interaction patterns across the app.
 
 import { useEffect, useRef, useState } from 'react';
 
-import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import toast from 'react-hot-toast';
 import { FaCaretDown, FaRegQuestionCircle, FaRoute } from 'react-icons/fa';
@@ -90,10 +89,6 @@ export const CoverageToggleButton = ({ active, onClick, className = '' }: Covera
             <FaRoute size={18} />
         </button>
     );
-};
-
-export const GeoBingoLogo = ({ size = 60, className = '' }: { size?: number; className?: string }) => {
-    return <Image src="/mappin.and.ellipse.png" alt="Geo BingBong Logo" loading="eager" width={size} height={size} className={`w-auto h-auto drop-shadow-[0_0_15px_rgba(96,165,250,0.5)] transform-gpu transition-transform ${className}`} />;
 };
 
 // Question-mark badge with a tooltip: hover (desktop) / tap (mobile) to open,
