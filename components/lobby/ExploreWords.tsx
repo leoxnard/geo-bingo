@@ -186,11 +186,11 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
                 <div className="flex-1 overflow-y-auto p-4">
                     {/* Controls */}
                     <div className="flex flex-col gap-3 mb-4">
-                        <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('explore.searchPlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white outline-none placeholder:text-sign-white/60 focus:ring-2 focus:ring-sign-yellow" />
+                        <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('explore.searchPlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white outline-none placeholder:text-sign-white/60 focus:ring-2 focus:ring-accent" />
 
                         <div className="flex flex-wrap gap-2">
                             {SORTS.map((s) => (
-                                <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${sort === s.key ? 'bg-sign-white text-sign-blue' : 'press border-2 border-sign-white/70 text-sign-white hover:bg-sign-white/15'}`}>
+                                <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${sort === s.key ? 'bg-sign-white text-plate' : 'press border-2 border-sign-white/70 text-sign-white hover:bg-sign-white/15'}`}>
                                     {t(s.labelKey as Parameters<typeof t>[0])}
                                 </button>
                             ))}
@@ -243,7 +243,7 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
                                                 <FaCheck size={11} /> {doneLabel}
                                             </span>
                                         ) : (
-                                            <button type="button" onClick={() => (isHost ? handleAdd(w, name) : handleSuggest(w, name))} disabled={busyId === w.id} className="press shrink-0 bg-sign-white text-sign-blue font-black py-1.5 px-4 rounded-lg text-sm uppercase hover:brightness-95 disabled:opacity-50">
+                                            <button type="button" onClick={() => (isHost ? handleAdd(w, name) : handleSuggest(w, name))} disabled={busyId === w.id} className="press shrink-0 bg-sign-white text-plate font-black py-1.5 px-4 rounded-lg text-sm uppercase hover:brightness-95 disabled:opacity-50">
                                                 {busyId === w.id ? t('common.loading') : isHost ? t('explore.add') : t('explore.suggest')}
                                             </button>
                                         )}

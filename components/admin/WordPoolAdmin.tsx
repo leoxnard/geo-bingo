@@ -319,7 +319,7 @@ function PoolEditor() {
             {/* Status tabs */}
             <div className="flex flex-wrap gap-2">
                 {tabs.map((tb) => (
-                    <button key={tb} type="button" onClick={() => setTab(tb)} className={`rounded-lg px-3 py-1.5 text-sm font-bold uppercase transition-colors ${tab === tb ? 'bg-sign-white text-sign-blue' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>
+                    <button key={tb} type="button" onClick={() => setTab(tb)} className={`rounded-lg px-3 py-1.5 text-sm font-bold uppercase transition-colors ${tab === tb ? 'bg-sign-white text-plate' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>
                         {tabLabel[tb]} ({countFor(tb)})
                     </button>
                 ))}
@@ -327,14 +327,14 @@ function PoolEditor() {
 
             {/* Search + language filter */}
             <div className="flex flex-wrap items-center gap-3">
-                <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('words.admin.searchPlaceholder')} className="min-w-[200px] flex-1 rounded-xl border border-slate-600 bg-slate-900 p-2.5 text-sign-white outline-none focus:border-sign-yellow" />
+                <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('words.admin.searchPlaceholder')} className="min-w-[200px] flex-1 rounded-xl border border-slate-600 bg-slate-900 p-2.5 text-sign-white outline-none focus:border-accent" />
                 <Selection title={t('words.admin.language')} options={[{ value: 'any', label: t('words.admin.anyLanguage') }, ...LANGUAGE_OPTIONS]} value={langFilter} onChange={setLangFilter} position="clean" />
             </div>
 
             {/* Sort */}
             <div className="flex flex-wrap gap-2">
                 {sorts.map((s) => (
-                    <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${sort === s.key ? 'bg-sign-white text-sign-blue' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>
+                    <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${sort === s.key ? 'bg-sign-white text-plate' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>
                         {s.label}
                     </button>
                 ))}
@@ -400,7 +400,7 @@ function WordRow({ w, busy, editing, onEditChange, onStartEdit, onSaveEdit, onCa
                 <div className="min-w-0 flex-1">
                     {editing ? (
                         <div className="flex flex-wrap items-center gap-2">
-                            <input value={editing.word} onChange={(e) => onEditChange({ ...editing, word: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && onSaveEdit()} className="min-w-[160px] flex-1 rounded-lg border border-slate-600 bg-slate-900 p-2 text-sign-white outline-none focus:border-sign-yellow" />
+                            <input value={editing.word} onChange={(e) => onEditChange({ ...editing, word: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && onSaveEdit()} className="min-w-[160px] flex-1 rounded-lg border border-slate-600 bg-slate-900 p-2 text-sign-white outline-none focus:border-accent" />
                             <Selection title={t('words.admin.language')} options={LANGUAGE_OPTIONS} value={editing.language} onChange={(val) => onEditChange({ ...editing, language: val as CategoryLanguage })} position="clean" />
                             <button type="button" onClick={onSaveEdit} disabled={busy} className="rounded-lg bg-sign-green p-2 text-sign-white hover:brightness-125 disabled:opacity-50" title={t('words.admin.save')}>
                                 <FaCheck size={12} />

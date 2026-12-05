@@ -491,7 +491,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     </div>
                                 )}
                             </div>
-                            <div className="sign-plate !rounded-b-none bg-sign-blue [--plate:var(--color-sign-blue)] w-full h-24 md:h-32 flex justify-center items-start pt-6">
+                            <div className="sign-plate !rounded-b-none bg-plate [--plate:var(--color-plate)] w-full h-24 md:h-32 flex justify-center items-start pt-6">
                                 <span className="text-5xl font-black text-sign-white">2</span>
                             </div>
                         </div>
@@ -510,11 +510,11 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                 </span>
                                             ))}
                                         </div>
-                                        <span className="bg-sign-yellow text-[#111] mb-4 font-black px-5 py-1 rounded-lg">{renderScoreBadge(rank1[0])}</span>
+                                        <span className="bg-accent text-accent-ink mb-4 font-black px-5 py-1 rounded-lg">{renderScoreBadge(rank1[0])}</span>
                                     </div>
                                 )}
                             </div>
-                            <div className="sign-plate !rounded-b-none bg-sign-yellow [--plate:var(--color-sign-yellow)] [--plate-line:#111] w-full h-36 md:h-48 flex justify-center items-start pt-6">
+                            <div className="sign-plate !rounded-b-none bg-accent [--plate:var(--color-accent)] [--plate-line:var(--color-accent-ink)] w-full h-36 md:h-48 flex justify-center items-start pt-6">
                                 <span className="text-6xl font-black text-[#111]">1</span>
                             </div>
                         </div>
@@ -564,7 +564,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                 <span className="text-2xl font-black text-slate-300">#{player.rank}</span>
                                                 <span className="font-bold text-xl text-sign-white">{player.name}</span>
                                             </div>
-                                            <span className="bg-sign-white text-sign-blue px-4 py-1 rounded-md text-lg font-black">{t('podium.points', { score: player.score })}</span>
+                                            <span className="bg-sign-white text-plate px-4 py-1 rounded-md text-lg font-black">{t('podium.points', { score: player.score })}</span>
                                         </div>
 
                                         {/* Stats Grid */}
@@ -599,7 +599,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                     <div className="bg-white/5 p-3 rounded-lg flex flex-col items-center h-full">
                                                         <span className="text-[10px] text-slate-300 uppercase font-bold text-center leading-tight shrink-0">{t('podium.bingos')}</span>
                                                         <div className="flex-1 flex items-center justify-center w-full">
-                                                            <span className="text-xl font-medium text-sign-yellow leading-none">{player.bingos || 0}</span>
+                                                            <span className="text-xl font-medium text-accent leading-none">{player.bingos || 0}</span>
                                                         </div>
                                                     </div>
                                                 )}
@@ -621,7 +621,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                             }}
                                                         >
                                                             {player.gridStatus?.map((status: number, idx: number) => (
-                                                                <div key={idx} className={`w-2 h-2 rounded-sm ${status === 3 ? 'bg-sign-yellow z-10' : status === 1 ? 'bg-green-500' : status === 2 ? 'bg-red-500' : 'bg-slate-700'}`} />
+                                                                <div key={idx} className={`w-2 h-2 rounded-sm ${status === 3 ? 'bg-accent z-10' : status === 1 ? 'bg-green-500' : status === 2 ? 'bg-red-500' : 'bg-slate-700'}`} />
                                                             ))}
                                                         </div>
 
@@ -638,7 +638,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                                     const status = player.gridStatus[idx];
                                                                     let styleClass = 'bg-slate-800 text-slate-300 border-slate-700';
 
-                                                                    if (status === 3) styleClass = 'bg-sign-yellow text-[#111] border-sign-yellow font-bold';
+                                                                    if (status === 3) styleClass = 'bg-accent text-accent-ink border-accent font-bold';
                                                                     else if (status === 1) styleClass = 'bg-sign-green text-sign-white border-sign-white/60';
                                                                     else if (status === 2) styleClass = 'bg-red-900/30 text-red-400 border-red-500/40 opacity-70';
 
@@ -723,7 +723,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     else window.location.href = '/community/create'; // blocked anyway → same tab
                                 });
                             }}
-                            className="press border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors font-bold py-3 px-8 rounded-lg uppercase text-sm"
+                            className="press border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate transition-colors font-bold py-3 px-8 rounded-lg uppercase text-sm"
                         >
                             {t('community.createFromGame')}
                         </button>
@@ -738,7 +738,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     const { data, error } = await supabase.rpc('set_game_status', { p_game_id: gameId, p_host_id: hostToken, p_status: 'lobby' });
                                     if (error || (data && data.success === false)) console.error('Error returning to lobby:', error || data?.error);
                                 }}
-                                className="press bg-sign-yellow text-[#111] hover:brightness-110 font-black py-3 px-8 rounded-lg uppercase text-sm"
+                                className="press bg-accent text-accent-ink hover:brightness-110 font-black py-3 px-8 rounded-lg uppercase text-sm"
                             >
                                 {t('podium.backToLobby')}
                             </button>
@@ -746,7 +746,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
 
                         {/* Non-hosts can't restart the lobby, so give them a way out instead. */}
                         {!isHost && (
-                            <button type="button" onClick={() => router.push('/')} className="press border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors font-bold py-3 px-8 rounded-lg uppercase text-sm">
+                            <button type="button" onClick={() => router.push('/')} className="press border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate transition-colors font-bold py-3 px-8 rounded-lg uppercase text-sm">
                                 {t('sidebar.leaveLobby')}
                             </button>
                         )}

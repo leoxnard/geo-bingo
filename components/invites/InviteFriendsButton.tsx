@@ -95,11 +95,11 @@ export default function InviteFriendsButton({ gameId }: { gameId: string }) {
             <div role="dialog" aria-label={t('invites.pickFriend')} hidden={!open} className="glass-dark absolute right-0 z-20 mt-2 w-64 rounded-xl p-3 text-left">
                 <p className="mb-2 px-1 text-sm font-black tracking-[-0.02em] text-sign-white">{t('invites.pickFriend')}</p>
                 {!user ? (
-                    <Link href="/account" className="block glass-inset rounded-lg px-3 py-2 text-center text-xs font-bold text-sign-white underline underline-offset-2 transition-colors hover:text-sign-yellow">
+                    <Link href="/account" className="block glass-inset rounded-lg px-3 py-2 text-center text-xs font-bold text-sign-white underline underline-offset-2 transition-colors hover:text-accent">
                         {t('invites.signInToInvite')}
                     </Link>
                 ) : friends === null ? (
-                    <div className="h-10 animate-pulse rounded-lg bg-sign-blue-deep" />
+                    <div className="h-10 animate-pulse rounded-lg bg-plate-deep" />
                 ) : friends.length === 0 ? (
                     <p className="px-1 py-2 text-xs text-sign-white/85">{t('invites.noFriends')}</p>
                 ) : (
@@ -109,9 +109,9 @@ export default function InviteFriendsButton({ gameId }: { gameId: string }) {
                             const done = invited.has(f.id);
                             return (
                                 <li key={f.id} className="flex items-center gap-2 glass-inset rounded-lg p-1.5">
-                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sign-white text-xs font-black uppercase text-sign-blue">{f.name.charAt(0)}</div>
+                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sign-white text-xs font-black uppercase text-plate">{f.name.charAt(0)}</div>
                                     <span className="min-w-0 flex-1 truncate text-sm text-sign-white">{f.name}</span>
-                                    <button type="button" onClick={() => invite(f)} disabled={here || done || busyId === f.id} className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold uppercase transition-colors ${here ? 'bg-white/10 text-sign-white/85' : done ? 'bg-sign-green text-sign-white' : 'press bg-sign-white text-sign-blue hover:brightness-95 disabled:opacity-50'}`}>
+                                    <button type="button" onClick={() => invite(f)} disabled={here || done || busyId === f.id} className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold uppercase transition-colors ${here ? 'bg-white/10 text-sign-white/85' : done ? 'bg-sign-green text-sign-white' : 'press bg-sign-white text-plate hover:brightness-95 disabled:opacity-50'}`}>
                                         {here ? t('invites.inLobby') : done ? t('invites.invited') : busyId === f.id ? '…' : t('invites.invite')}
                                     </button>
                                 </li>

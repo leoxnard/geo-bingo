@@ -127,7 +127,7 @@ export default function StreetViewMapPanel(props: StreetViewMapPanelProps) {
             {!inStreetView && <CoverageToggleButton active={showCoverage} onClick={() => setShowCoverage((v) => !v)} className="absolute top-16 right-2 z-5 hidden sm:flex" />}
 
             {props.isHost && (
-                <button type="button" onClick={props.onTogglePlayers} title={t('players.panelTitle')} className={`glass-dark absolute top-2 right-16 z-5 hidden sm:flex h-12 w-12 items-center justify-center rounded-md font-bold press hover:brightness-125 ${props.showPlayers ? 'bg-sign-white !text-sign-blue' : 'text-white'}`}>
+                <button type="button" onClick={props.onTogglePlayers} title={t('players.panelTitle')} className={`glass-dark absolute top-2 right-16 z-5 hidden sm:flex h-12 w-12 items-center justify-center rounded-md font-bold press hover:brightness-125 ${props.showPlayers ? 'bg-sign-white !text-plate' : 'text-white'}`}>
                     <FaUsers size={18} />
                 </button>
             )}

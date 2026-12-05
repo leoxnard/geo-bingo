@@ -77,10 +77,11 @@ export default async function Home() {
                     <rect x="0" y="0" width="1000" height="1000" fill="url(#grass)" />
                     <polygon points={ROAD.surface} fill="var(--color-road)" />
                     <rect x="0" y="0" width="1000" height="4" fill="var(--color-horizon-rail)" />
-                    {ROAD.edges.map((d) => (
-                        <path key={d} d={d} stroke="#f2f1ec" strokeWidth="5" fill="none" vectorEffect="non-scaling-stroke" />
+                    {/* Edge and lane colours come from the country theme (US: yellow left edge). */}
+                    {ROAD.edges.map((d, i) => (
+                        <path key={d} d={d} stroke={i === 0 ? 'var(--color-lane-left)' : 'var(--color-lane-right)'} strokeWidth="5" fill="none" vectorEffect="non-scaling-stroke" />
                     ))}
-                    <path d={ROAD.dashes} stroke="#f2f1ec" strokeWidth="4" fill="none" vectorEffect="non-scaling-stroke" />
+                    <path d={ROAD.dashes} stroke="var(--color-lane-dash)" strokeWidth="4" fill="none" vectorEffect="non-scaling-stroke" />
                 </svg>
                 <p className="sign-plate relative max-w-xl bg-sign-white px-7 py-6 text-base leading-relaxed font-medium text-[#111] [--plate-line:#111] [--plate:var(--color-sign-white)]">{translate(locale, 'home.about')}</p>
 

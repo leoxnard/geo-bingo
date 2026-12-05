@@ -385,7 +385,7 @@ const StreetViewExplorer = forwardRef<StreetViewExplorerHandle, StreetViewExplor
 
                         {/* Search jumps the panorama */}
                         <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[min(92%,360px)] z-10 flex gap-2">
-                            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && runSearch()} placeholder={t('community.searchPlace')} className="flex-1 p-2.5 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)] text-sign-white outline-none shadow-lg" />
+                            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && runSearch()} placeholder={t('community.searchPlace')} className="flex-1 p-2.5 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-accent)] text-sign-white outline-none shadow-lg" />
                             <button type="button" onClick={runSearch} aria-label={t('community.searchPlace')} className="px-3 rounded-lg press glass text-sign-white hover:brightness-125 shadow-lg">
                                 <FaSearch />
                             </button>
@@ -411,7 +411,7 @@ const StreetViewExplorer = forwardRef<StreetViewExplorerHandle, StreetViewExplor
                         )}
 
                         {opened && (onSave || onCaptureSpot) && (
-                            <button type="button" onClick={handleSaveClick} className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 press bg-sign-yellow text-[#111] hover:brightness-105 font-black uppercase py-3 px-6 rounded-lg shadow-xl uppercase">
+                            <button type="button" onClick={handleSaveClick} className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 press bg-accent text-accent-ink hover:brightness-105 font-black uppercase py-3 px-6 rounded-lg shadow-xl uppercase">
                                 <FaCamera /> {t('community.saveSpot')}
                             </button>
                         )}
@@ -429,8 +429,8 @@ const StreetViewExplorer = forwardRef<StreetViewExplorerHandle, StreetViewExplor
                     <div className={`glass-dark rounded-xl p-5 w-full ${allowStartPoint ? 'max-w-2xl' : 'max-w-md'} max-h-[90vh] overflow-y-auto flex flex-col gap-4`}>
                         <h3 className="font-bold text-sign-white">{t('community.nameSpotTitle')}</h3>
                         <img src={getStreetViewImageUrl(pendingSpot, 400)} alt="" className="w-full rounded-xl aspect-square object-cover" />
-                        <input autoFocus type="text" placeholder={t('community.categoryNamePlaceholder')} className="w-full p-3 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)] text-sign-white outline-none" value={categoryName} onChange={(e) => setCategoryName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && confirmSave()} />
-                        <input type="text" placeholder={t('community.categoryHintPlaceholder')} className="w-full p-3 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)] text-sign-white outline-none" value={categoryHint} onChange={(e) => setCategoryHint(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && confirmSave()} />
+                        <input autoFocus type="text" placeholder={t('community.categoryNamePlaceholder')} className="w-full p-3 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-accent)] text-sign-white outline-none" value={categoryName} onChange={(e) => setCategoryName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && confirmSave()} />
+                        <input type="text" placeholder={t('community.categoryHintPlaceholder')} className="w-full p-3 rounded-lg glass-inset focus:shadow-[inset_0_0_0_2px_var(--color-accent)] text-sign-white outline-none" value={categoryHint} onChange={(e) => setCategoryHint(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && confirmSave()} />
 
                         {allowStartPoint && (
                             <div className="flex flex-col gap-2">
@@ -460,11 +460,11 @@ const StreetViewExplorer = forwardRef<StreetViewExplorerHandle, StreetViewExplor
                                     setPendingStart(null);
                                     setCategoryHint('');
                                 }}
-                                className="px-4 py-2 rounded-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue font-bold uppercase text-sm"
+                                className="px-4 py-2 rounded-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate font-bold uppercase text-sm"
                             >
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={confirmSave} disabled={!categoryName.trim()} className="px-4 py-2 rounded-xl press bg-sign-yellow text-[#111] hover:brightness-105 font-bold uppercase text-sm disabled:opacity-50">
+                            <button type="button" onClick={confirmSave} disabled={!categoryName.trim()} className="px-4 py-2 rounded-xl press bg-accent text-accent-ink hover:brightness-105 font-bold uppercase text-sm disabled:opacity-50">
                                 {t('community.saveCategory')}
                             </button>
                         </div>

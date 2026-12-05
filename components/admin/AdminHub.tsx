@@ -96,7 +96,7 @@ export default function AdminHub() {
                         {active.map((tool) => (
                             <li key={tool.href}>
                                 <Link href={tool.href} className="flex items-center gap-4 rounded-xl border border-slate-700 bg-slate-800 p-4 transition-colors hover:bg-slate-700">
-                                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-sign-blue text-lg text-sign-white">{tool.icon}</span>
+                                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-plate text-lg text-sign-white">{tool.icon}</span>
                                     <div className="min-w-0 flex-1">
                                         <p className="font-bold text-sign-white">{t(tool.titleKey)}</p>
                                         <p className="text-sm text-slate-300">{t(tool.descKey)}</p>

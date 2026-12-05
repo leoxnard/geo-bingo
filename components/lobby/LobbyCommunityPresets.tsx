@@ -105,7 +105,7 @@ export default function LobbyCommunityPresets({ isOpen, onClose, onImport }: Lob
                     {/* Sort tabs */}
                     <div className="flex gap-2 mb-4">
                         {SORTS.map((s) => (
-                            <button key={s.key} type="button" onClick={() => handleSortChange(s.key)} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${sort === s.key ? 'bg-sign-white text-sign-blue' : 'press border-2 border-sign-white/70 text-sign-white hover:bg-sign-white/15'}`}>
+                            <button key={s.key} type="button" onClick={() => handleSortChange(s.key)} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${sort === s.key ? 'bg-sign-white text-plate' : 'press border-2 border-sign-white/70 text-sign-white hover:bg-sign-white/15'}`}>
                                 {t(s.labelKey as Parameters<typeof t>[0])}
                             </button>
                         ))}
@@ -141,7 +141,7 @@ function LobbyPresetCard({ preset, isImporting, onImport }: { preset: CommunityP
     return (
         <div className="glass rounded-xl overflow-hidden flex flex-col">
             {/* Emoji banner */}
-            <div className="relative aspect-[2/1] overflow-hidden bg-sign-blue-deep flex items-center justify-center">
+            <div className="relative aspect-[2/1] overflow-hidden bg-plate-deep flex items-center justify-center">
                 <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center text-[7rem] leading-none opacity-25 select-none">
                     {preset.icon || '🗺️'}
                 </span>
@@ -173,7 +173,7 @@ function LobbyPresetCard({ preset, isImporting, onImport }: { preset: CommunityP
                     <span className="px-1.5">•</span> <span>{preset.difficulty}</span>
                 </div>
 
-                <button type="button" onClick={() => onImport(preset)} disabled={isImporting} className="press ml-auto bg-sign-white text-sign-blue font-black py-1.5 px-4 rounded-lg text-sm uppercase hover:brightness-95 disabled:opacity-50">
+                <button type="button" onClick={() => onImport(preset)} disabled={isImporting} className="press ml-auto bg-sign-white text-plate font-black py-1.5 px-4 rounded-lg text-sm uppercase hover:brightness-95 disabled:opacity-50">
                     {isImporting ? t('common.loading') : t('community.import')}
                 </button>
             </div>

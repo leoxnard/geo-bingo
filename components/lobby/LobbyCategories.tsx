@@ -134,9 +134,9 @@ const CategoryItem = ({ initialValue, index, gameMode, draggedIndex, gridSize, v
                 onDragStart={(e) => onDragStart(e, index)}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => onDrop(e, index)}
-                className={`relative flex flex-col rounded-lg text-center min-h-[80px] overflow-hidden transition-all focus-within:ring-1 focus-within:ring-sign-yellow
+                className={`relative flex flex-col rounded-lg text-center min-h-[80px] overflow-hidden transition-all focus-within:ring-1 focus-within:ring-accent
                     ${currentValue ? 'glass cursor-grab active:cursor-grabbing hover:brightness-125' : 'bg-black/25 border-2 border-dashed border-sign-white/50 text-sign-white/70'}
-                    ${draggedIndex === index ? 'opacity-50 scale-95 ring-1 ring-sign-yellow' : ''}
+                    ${draggedIndex === index ? 'opacity-50 scale-95 ring-1 ring-accent' : ''}
                 `}
             >
                 {/* Top part */}
@@ -175,7 +175,7 @@ const CategoryItem = ({ initialValue, index, gameMode, draggedIndex, gridSize, v
     // horizontal row. Reordering is bingo-only, so list rows are not draggable.
     return (
         <div
-            className={`group relative flex items-center gap-1 rounded-xl overflow-hidden h-[46px] pr-1.5 transition-all focus-within:ring-1 focus-within:ring-sign-yellow
+            className={`group relative flex items-center gap-1 rounded-xl overflow-hidden h-[46px] pr-1.5 transition-all focus-within:ring-1 focus-within:ring-accent
                 ${currentValue ? 'glass hover:brightness-125' : 'bg-black/25 border-2 border-dashed border-sign-white/50'}
             `}
         >
@@ -960,7 +960,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
             {effectiveSource === 'ai' && (
                 <div className="py-3 border-t border-white/10">
                     <label className="flex justify-between font-black tracking-[-0.02em] mb-2 text-xl text-sign-white">{t('cat.customPrompt')}</label>
-                    <textarea value={customPrompt} onChange={(e) => setCustomPrompt(e.target.value)} placeholder={isHost ? t('cat.customPromptPlaceholderHost') : t('cat.customPromptPlaceholderWaiting')} className="w-full px-3 py-2 glass-inset rounded-lg text-sign-white placeholder-sign-white/60 focus:outline-none focus:ring-2 focus:ring-sign-yellow resize-none" rows={2} disabled={!isHost || isGenerating} />
+                    <textarea value={customPrompt} onChange={(e) => setCustomPrompt(e.target.value)} placeholder={isHost ? t('cat.customPromptPlaceholderHost') : t('cat.customPromptPlaceholderWaiting')} className="w-full px-3 py-2 glass-inset rounded-lg text-sign-white placeholder-sign-white/60 focus:outline-none focus:ring-2 focus:ring-accent resize-none" rows={2} disabled={!isHost || isGenerating} />
                     {/* Only offered when the map actually has context to give: a starting
                         point, or boundaries that came from a named preset. */}
                     {locationContextAvailable && (
@@ -996,7 +996,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
 
             {isGeneratedSource && isHost && (
                 <div className="flex items-center justify-center pt-3">
-                    <button onClick={handleGenerate} disabled={!isHost || isGenerating} className={`px-4 py-2 rounded-lg font-medium transition-all ${isGenerating ? 'glass-inset text-sign-white/70 cursor-not-allowed' : 'press bg-sign-white text-sign-blue font-black hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-sign-yellow'}`}>
+                    <button onClick={handleGenerate} disabled={!isHost || isGenerating} className={`px-4 py-2 rounded-lg font-medium transition-all ${isGenerating ? 'glass-inset text-sign-white/70 cursor-not-allowed' : 'press bg-sign-white text-plate font-black hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-accent'}`}>
                         {isGenerating ? t('common.generating') : categoriesGenerated ? t('cat.regenerate') : t('cat.generate')}
                     </button>
                 </div>
@@ -1007,7 +1007,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                     <h3 className={`text-xl font-black tracking-[-0.02em] mb-4 text-sign-white flex justify-between items-center transition-all ${effectiveSource === 'manual' && showSourceSwitcher ? 'pt-4 border-t border-white/10' : ''}`}>
                         <span>{t('cat.title')}</span>
                         <div className="flex items-center">
-                            <span className={`text-sm font-normal ${filledCategoryCount === 0 || (gameMode === 'bingo' && filledCategoryCount < gridSize * gridSize) ? 'text-sign-yellow font-bold' : 'text-sign-white/85'} glass-inset px-3 py-1 rounded-md`}>{gameMode === 'bingo' ? `${Math.min(filledCategoryCount, gridSize * gridSize)} / ${gridSize * gridSize}` : t('cat.wordsCount', { count: filledCategoryCount })}</span>
+                            <span className={`text-sm font-normal ${filledCategoryCount === 0 || (gameMode === 'bingo' && filledCategoryCount < gridSize * gridSize) ? 'text-accent font-bold' : 'text-sign-white/85'} glass-inset px-3 py-1 rounded-md`}>{gameMode === 'bingo' ? `${Math.min(filledCategoryCount, gridSize * gridSize)} / ${gridSize * gridSize}` : t('cat.wordsCount', { count: filledCategoryCount })}</span>
                             {isHost && (
                                 <button type="button" onClick={clearCategories} className="glass press text-xs font-bold text-sign-white/85 hover:text-sign-white px-3 py-1 rounded-md ml-2 transition-colors">
                                     {t('cat.clear')}
@@ -1068,7 +1068,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                 {/* Database picker + primary Fill Up — full width on its own row on mobile. */}
                                 <div className="flex flex-1 gap-2 items-end justify-end min-w-0">
                                     <Selection title={t('cat.database')} options={ENABLED_DATABASES.map((d) => ({ label: t(d.labelKey as Parameters<typeof t>[0]), value: d.key }))} value={wordSource} onChange={setWordSource} position="clean" />
-                                    <button type="button" onClick={fillUpRandom} className="press bg-sign-white text-sign-blue font-black hover:brightness-95 px-4 rounded-lg font-bold whitespace-nowrap h-[42px] shrink-0">
+                                    <button type="button" onClick={fillUpRandom} className="press bg-sign-white text-plate font-black hover:brightness-95 px-4 rounded-lg font-bold whitespace-nowrap h-[42px] shrink-0">
                                         {t('cat.fillUp')}
                                     </button>
                                 </div>
@@ -1116,9 +1116,9 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                     if (e.key === 'Enter') handleSuggestCategory();
                                 }}
                                 placeholder={t('cat.suggestPlaceholder')}
-                                className="flex-1 p-3 rounded-lg glass-inset text-sign-white outline-none focus:ring-1 focus:ring-sign-yellow"
+                                className="flex-1 p-3 rounded-lg glass-inset text-sign-white outline-none focus:ring-1 focus:ring-accent"
                             />
-                            <button type="button" onClick={handleSuggestCategory} className="press bg-sign-white text-sign-blue font-black hover:brightness-95 px-6 rounded-lg font-bold">
+                            <button type="button" onClick={handleSuggestCategory} className="press bg-sign-white text-plate font-black hover:brightness-95 px-6 rounded-lg font-bold">
                                 {t('cat.suggest')}
                             </button>
                             {FEATURES.exploreWords && (
@@ -1176,7 +1176,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                             <p className="text-sm text-sign-white/85 mt-1">{t('cat.pasteDesc')}</p>
                         </div>
 
-                        <textarea value={pasteText} onChange={(e) => setPasteText(e.target.value)} rows={8} placeholder={t('cat.pastePlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white outline-none placeholder:text-sign-white/60 focus:ring-1 focus:ring-sign-yellow resize-none" autoFocus />
+                        <textarea value={pasteText} onChange={(e) => setPasteText(e.target.value)} rows={8} placeholder={t('cat.pastePlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white outline-none placeholder:text-sign-white/60 focus:ring-1 focus:ring-accent resize-none" autoFocus />
 
                         <div className="flex items-center gap-3 text-xs uppercase tracking-wide text-sign-white/70">
                             <span className="h-px flex-1 bg-white/10" />
@@ -1192,7 +1192,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                             <button type="button" onClick={() => setShowImport(false)} className="glass press text-sign-white/85 hover:text-sign-white px-4 rounded-lg font-bold h-[42px]">
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={handlePasteImport} disabled={!pasteText.trim()} className="press bg-sign-white text-sign-blue font-black hover:brightness-95 px-4 rounded-lg font-bold h-[42px] disabled:opacity-50">
+                            <button type="button" onClick={handlePasteImport} disabled={!pasteText.trim()} className="press bg-sign-white text-plate font-black hover:brightness-95 px-4 rounded-lg font-bold h-[42px] disabled:opacity-50">
                                 {t('cat.pasteContinue')}
                             </button>
                         </div>
@@ -1216,7 +1216,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                             <button type="button" onClick={() => setImportPending(null)} className="glass press text-sign-white/85 hover:text-sign-white px-4 rounded-lg font-bold h-[42px]">
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={applyImport} className="press bg-sign-white text-sign-blue font-black hover:brightness-95 px-4 rounded-lg font-bold h-[42px]">
+                            <button type="button" onClick={applyImport} className="press bg-sign-white text-plate font-black hover:brightness-95 px-4 rounded-lg font-bold h-[42px]">
                                 {t('cat.importConfirm', { count: importCount })}
                             </button>
                         </div>

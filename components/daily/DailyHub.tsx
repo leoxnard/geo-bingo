@@ -91,7 +91,7 @@ export default function DailyHub({ initialRecent = null }: Props) {
         <main className="sign-world relative min-h-dvh overflow-hidden bg-slate-950 px-4 py-8 text-sign-white">
             <OptionsButton />
             <div className="relative mx-auto flex w-full max-w-2xl flex-col gap-5">
-                <Link href="/" className="sign-plate press inline-flex w-fit items-center gap-2 bg-sign-blue px-4 py-2.5 text-base font-bold [--plate:var(--color-sign-blue)] hover:brightness-110">
+                <Link href="/" className="sign-plate press inline-flex w-fit items-center gap-2 bg-plate px-4 py-2.5 text-base font-bold [--plate:var(--color-plate)] hover:brightness-110">
                     <SignArrow rotate={-90} className="h-5 w-5" /> {t('daily.backHome')}
                 </Link>
 
@@ -139,7 +139,7 @@ function Spotlight({ day, isToday, selected, streak }: { day: DailyRecentChallen
     const dateTag = isToday ? t('daily.today') : `${weekdayShort(selected, locale)}, ${monthDay(selected, locale)}`;
 
     return (
-        <section className="sign-plate bg-sign-blue px-6 py-7 [--plate:var(--color-sign-blue)] sm:px-9 sm:py-9">
+        <section className="sign-plate bg-plate px-6 py-7 [--plate:var(--color-plate)] sm:px-9 sm:py-9">
             <div className="flex flex-col gap-5">
                 <div className="flex flex-wrap items-center gap-2">
                     {/* Route-number box, like the exit number on an exit sign. */}
@@ -147,7 +147,7 @@ function Spotlight({ day, isToday, selected, streak }: { day: DailyRecentChallen
                         {t('daily.title')} · {dateTag}
                     </span>
                     {streak >= 2 && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-sign-white px-2.5 py-1 text-sm font-black text-sign-blue">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-sign-white px-2.5 py-1 text-sm font-black text-plate">
                             <MdLocalFireDepartment size={16} aria-hidden /> {t('daily.streak', { count: streak })}
                         </span>
                     )}
@@ -191,7 +191,7 @@ function CtaButton({ day, isToday }: { day: DailyRecentChallenge; isToday: boole
     const label = status === 'won' || status === 'done' ? t('daily.viewResult') : status === 'forfeit' ? t('daily.replay') : t('daily.play');
 
     // Yellow is the one primary action: playing. Looking at a finished day is secondary.
-    const style = isPlayable || status === 'forfeit' ? 'bg-sign-yellow text-[#111] hover:brightness-105' : 'border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue';
+    const style = isPlayable || status === 'forfeit' ? 'bg-accent text-accent-ink hover:brightness-105' : 'border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate';
 
     return (
         <Link href={href} className={`press inline-flex w-full items-center justify-center gap-3 rounded-lg px-5 py-3.5 text-base font-black tracking-wide uppercase sm:w-fit sm:px-7 sm:text-lg ${style}`}>
@@ -205,7 +205,7 @@ function YourBadge({ day }: { day: DailyRecentChallenge }) {
     const status = statusOf(day);
     if (status === 'won') {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-sign-white px-2.5 py-1 text-sm font-bold text-sign-blue">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-sign-white px-2.5 py-1 text-sm font-bold text-plate">
                 <MdEmojiEvents size={15} aria-hidden /> {t('daily.you')} {formatDuration(day.my_time!)}
             </span>
         );
@@ -239,7 +239,7 @@ function DayTile({ r, todayStr, selected, onSelect }: { r: DailyRecentChallenge;
 
     // Selected = inverted white plate (today by default); today stays marked by a
     // white outline once another day is selected.
-    const look = isSel ? 'bg-sign-white text-sign-blue' : `glass text-sign-white hover:brightness-110 ${isToday ? 'ring-2 ring-sign-white' : ''}`;
+    const look = isSel ? 'bg-sign-white text-plate' : `glass text-sign-white hover:brightness-110 ${isToday ? 'ring-2 ring-sign-white' : ''}`;
 
     return (
         <button type="button" onClick={() => onSelect(r.challenge_date)} aria-pressed={isSel} className={`press flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg px-1 py-2.5 ${look}`}>

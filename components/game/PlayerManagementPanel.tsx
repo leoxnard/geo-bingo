@@ -50,17 +50,17 @@ export default function PlayerManagementPanel({ open, onClose, players, onlinePl
                         <li key={p.id} className="glass-inset flex flex-col gap-2 rounded-lg p-3">
                             <div className="flex items-center gap-3">
                                 <div className={`h-2 min-w-[8px] animate-pulse rounded-full ${onlinePlayers.includes(p.id) ? 'bg-green-500' : 'bg-orange-500'}`} />
-                                <span className={`flex-1 truncate ${p.id === playerId ? 'text-sign-yellow font-bold' : 'text-sign-white'}`}>
+                                <span className={`flex-1 truncate ${p.id === playerId ? 'text-accent font-bold' : 'text-sign-white'}`}>
                                     {p.name} {p.id === gameHostId ? `(${t('common.host')})` : ''}
                                 </span>
                             </div>
 
                             {p.id !== playerId && (
                                 <div className="mt-1 flex w-full gap-2 border-t border-white/10 pt-2">
-                                    <button type="button" onClick={() => makeHost?.(p.id)} className="press flex-[2] rounded border border-sign-white py-1 text-[10px] font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
+                                    <button type="button" onClick={() => makeHost?.(p.id)} className="press flex-[2] rounded border border-sign-white py-1 text-[10px] font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-plate">
                                         {t('sidebar.makeHost')}
                                     </button>
-                                    <button type="button" onClick={() => kickPlayer?.(p.id)} className="press flex-1 rounded border border-sign-white py-1 text-[10px] font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
+                                    <button type="button" onClick={() => kickPlayer?.(p.id)} className="press flex-1 rounded border border-sign-white py-1 text-[10px] font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-plate">
                                         {t('sidebar.kick')}
                                     </button>
                                     <button type="button" onClick={() => banPlayer?.(p.id)} className="press flex-1 rounded bg-red-600 py-1 text-[10px] font-bold text-white transition-colors hover:bg-red-500">

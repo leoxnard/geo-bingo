@@ -147,14 +147,14 @@ export function VotingPanel({ displaySub, activeSubLatest, votingStats, yesVotes
                             step={1}
                             value={sliderValue}
                             onChange={(e) => setSliderValue(Number(e.target.value))}
-                            className="w-full h-3 rounded-full appearance-none cursor-pointer bg-slate-700 accent-white [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-sign-yellow [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-sign-yellow [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white"
+                            className="w-full h-3 rounded-full appearance-none cursor-pointer bg-slate-700 accent-white [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-accent [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-accent [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white"
                             style={{ background: `linear-gradient(to right, #f2f1ec 0%, #f2f1ec ${(sliderValue / SCALE_MAX) * 100}%, #4d5055 ${(sliderValue / SCALE_MAX) * 100}%, #4d5055 100%)` }}
                         />
                         <div className="flex justify-between text-xs font-bold text-slate-300 px-1">
                             <span>{SCALE_MIN}</span>
                             <span>{SCALE_MAX}</span>
                         </div>
-                        <button type="button" onClick={() => activeSubLatest && onScaleVote(activeSubLatest, sliderValue)} className="press w-full py-4 rounded-lg font-black uppercase text-lg bg-sign-yellow text-[#111] hover:brightness-110">
+                        <button type="button" onClick={() => activeSubLatest && onScaleVote(activeSubLatest, sliderValue)} className="press w-full py-4 rounded-lg font-black uppercase text-lg bg-accent text-accent-ink hover:brightness-110">
                             {existingScale !== null ? t('votingPanel.updateRating') : t('votingPanel.submitRating')}
                         </button>
                     </div>
@@ -175,7 +175,7 @@ export function VotingPanel({ displaySub, activeSubLatest, votingStats, yesVotes
                             </div>
                         </div>
                         <div className="flex items-center justify-center gap-3">
-                            <button type="button" onClick={() => activeSubLatest && onHype(activeSubLatest)} className={`px-5 py-2 rounded-lg font-bold uppercase text-sm border-2 transition-colors ${hasHyped ? 'press bg-sign-white border-sign-white text-sign-blue' : 'press border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue'}`}>
+                            <button type="button" onClick={() => activeSubLatest && onHype(activeSubLatest)} className={`px-5 py-2 rounded-lg font-bold uppercase text-sm border-2 transition-colors ${hasHyped ? 'press bg-sign-white border-sign-white text-plate' : 'press border-sign-white text-sign-white hover:bg-sign-white hover:text-plate'}`}>
                                 {t('votingPanel.bonus')}
                             </button>
                         </div>

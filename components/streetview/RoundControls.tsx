@@ -53,7 +53,7 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                                 disabled={!allCategoriesFilled || isVerifying}
                                 title={!allCategoriesFilled ? t('sv.fillToEnable') : t('sv.verifyAllEnd')}
                                 className={`flex items-center justify-center whitespace-nowrap px-3 sm:px-6 rounded-lg font-bold transition-colors uppercase text-[10px] sm:text-sm
-                                    ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-300 cursor-not-allowed' : 'press bg-sign-yellow text-[#111] hover:brightness-110'}`}
+                                    ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-300 cursor-not-allowed' : 'press bg-accent text-accent-ink hover:brightness-110'}`}
                             >
                                 {isVerifying ? t('sv.verifying') : t('sv.aiVerifyEnd')}
                             </button>
@@ -87,7 +87,7 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                         disabled={!allCategoriesFilled || isVerifying}
                         title={!allCategoriesFilled ? t('sv.fillToEnable') : t('sv.verifyAllEnd')}
                         className={`flex flex-col items-center justify-center whitespace-nowrap px-2 sm:px-3 rounded-lg font-bold transition-colors uppercase text-[10px] sm:text-xs leading-tight text-center
-                                ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-300 cursor-not-allowed' : 'press bg-sign-yellow text-[#111] hover:brightness-110'}`}
+                                ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-300 cursor-not-allowed' : 'press bg-accent text-accent-ink hover:brightness-110'}`}
                     >
                         <span>{isVerifying ? t('sv.verifying') : t('sv.aiVerifyEnd')}</span>
                     </button>

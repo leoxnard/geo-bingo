@@ -99,7 +99,7 @@ export default function AccountButton({ className = '', onRenamed }: { className
 
     return (
         <>
-            <button type="button" onClick={() => setOpen(true)} className={`inline-flex items-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue ${className}`}>
+            <button type="button" onClick={() => setOpen(true)} className={`inline-flex items-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-plate ${className}`}>
                 <FaUserCircle /> {user ? displayNameFor(user) : t('community.signIn')}
             </button>
 
@@ -114,12 +114,12 @@ export default function AccountButton({ className = '', onRenamed }: { className
                                             <h2 className="text-xl font-extrabold tracking-[-0.02em] text-sign-white">{t('community.renameName')}</h2>
                                             <p className="mt-1 text-xs text-slate-300">{t('community.renameNameHelp')}</p>
                                         </div>
-                                        <input autoFocus type="text" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveRename()} className="w-full rounded-lg glass-inset p-3 text-sign-white outline-none focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)]" />
+                                        <input autoFocus type="text" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveRename()} className="w-full rounded-lg glass-inset p-3 text-sign-white outline-none focus:shadow-[inset_0_0_0_2px_var(--color-accent)]" />
                                         <div className="flex justify-end gap-2">
-                                            <button type="button" onClick={() => setRenaming(false)} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue">
+                                            <button type="button" onClick={() => setRenaming(false)} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate">
                                                 {t('common.cancel')}
                                             </button>
-                                            <button type="button" onClick={saveRename} disabled={!name.trim() || busy} className="press rounded-lg bg-sign-yellow text-[#111] hover:brightness-105 px-4 py-2 text-sm font-bold uppercase disabled:opacity-50">
+                                            <button type="button" onClick={saveRename} disabled={!name.trim() || busy} className="press rounded-lg bg-accent text-accent-ink hover:brightness-105 px-4 py-2 text-sm font-bold uppercase disabled:opacity-50">
                                                 {busy ? t('common.loading') : t('community.rename')}
                                             </button>
                                         </div>
@@ -131,7 +131,7 @@ export default function AccountButton({ className = '', onRenamed }: { className
                                             <p className="mt-1 text-sm text-slate-300">{t('community.deleteAccountWarning')}</p>
                                         </div>
                                         <div className="flex justify-end gap-2">
-                                            <button type="button" onClick={() => setDeleting(false)} disabled={busy} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
+                                            <button type="button" onClick={() => setDeleting(false)} disabled={busy} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate disabled:opacity-50">
                                                 {t('common.cancel')}
                                             </button>
                                             <button type="button" onClick={confirmDelete} disabled={busy} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold uppercase text-sign-white hover:bg-red-500 disabled:opacity-50">
@@ -159,7 +159,7 @@ export default function AccountButton({ className = '', onRenamed }: { className
                                             </button>
                                         ) : null}
                                         <div className="flex justify-end gap-2">
-                                            <button type="button" onClick={close} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue">
+                                            <button type="button" onClick={close} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate">
                                                 {t('community.done')}
                                             </button>
                                             <button type="button" onClick={signOut} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold uppercase text-sign-white hover:bg-red-500">

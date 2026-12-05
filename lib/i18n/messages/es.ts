@@ -45,6 +45,11 @@ export const es: Messages = {
     'options.account': 'Cuenta',
     'options.language': 'Idioma',
     'options.volume': 'Volumen',
+    'options.design': 'Señales',
+    'theme.de': 'Alemania',
+    'theme.us': 'EE. UU.',
+    'theme.uk': 'Reino Unido',
+    'theme.jp': 'Japón',
 
     // ---- lobby settings ----
     'settings.teamMode': 'Modo por equipos',

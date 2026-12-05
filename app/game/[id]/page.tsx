@@ -44,7 +44,7 @@ import { checkAiKeysAvailable } from '../actions';
 // lazily when the game actually transitions, cutting the initial load time.
 const phaseLoading = () => (
     <div className="min-h-dvh flex items-center justify-center bg-slate-950">
-        <div className="h-10 w-10 rounded-full border-4 border-slate-700 border-t-sign-yellow animate-spin" aria-label="Loading" />
+        <div className="h-10 w-10 rounded-full border-4 border-slate-700 border-t-accent animate-spin" aria-label="Loading" />
     </div>
 );
 const StreetView = dynamic(() => import('@/components/streetview/StreetView'), { ssr: false, loading: phaseLoading });
@@ -1249,7 +1249,7 @@ export default function GameRoom({ params }: { params: Promise<{ id: string }> }
         <>
             {nameGate === 'checking' ? (
                 <div className="min-h-dvh flex items-center justify-center bg-slate-950">
-                    <div className="h-10 w-10 rounded-full border-4 border-slate-700 border-t-sign-yellow animate-spin" aria-label="Loading" />
+                    <div className="h-10 w-10 rounded-full border-4 border-slate-700 border-t-accent animate-spin" aria-label="Loading" />
                 </div>
             ) : nameGate === 'prompt' ? (
                 <NamePrompt onSubmit={handleNameSubmit} />

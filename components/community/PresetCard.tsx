@@ -125,10 +125,10 @@ export default function PresetCard({ preset, myVote, isOwner, onVote, onDelete, 
                 <h3 className="min-w-0 flex-1 text-xl leading-tight font-black tracking-[-0.02em] text-sign-white break-words line-clamp-3">{displayName}</h3>
                 {isOwner && (
                     <div className="flex items-center gap-1 shrink-0 -mt-1 -mr-1">
-                        <button type="button" onClick={regenerate} disabled={busy} aria-label={t('community.regenerate')} title={t('community.regenerate')} className="rounded-md p-1.5 text-sign-white hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
+                        <button type="button" onClick={regenerate} disabled={busy} aria-label={t('community.regenerate')} title={t('community.regenerate')} className="rounded-md p-1.5 text-sign-white hover:bg-sign-white hover:text-plate disabled:opacity-50">
                             <FaMagic size={13} className={busy ? 'animate-pulse' : ''} />
                         </button>
-                        <button type="button" onClick={() => router.push(`/community/create?edit=${preset.id}`)} aria-label={t('community.edit')} className="rounded-md p-1.5 text-sign-white hover:bg-sign-white hover:text-sign-blue">
+                        <button type="button" onClick={() => router.push(`/community/create?edit=${preset.id}`)} aria-label={t('community.edit')} className="rounded-md p-1.5 text-sign-white hover:bg-sign-white hover:text-plate">
                             <FaPen size={13} />
                         </button>
                         <button type="button" onClick={onDelete} aria-label={t('community.delete')} className="rounded-md p-1.5 text-sign-white hover:bg-red-600 hover:text-white">
@@ -172,7 +172,7 @@ export default function PresetCard({ preset, myVote, isOwner, onVote, onDelete, 
                     <button type="button" onClick={() => onVote(-1)} aria-label={t('community.downvote')} aria-pressed={myVote === -1} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm font-bold transition-colors ${myVote === -1 ? 'bg-red-600 text-white' : 'text-sign-white hover:bg-sign-white/15'}`}>
                         <FaThumbsDown size={12} /> {preset.downvotes}
                     </button>
-                    <button type="button" onClick={importPreset} className="press ml-auto rounded-lg border-2 border-sign-white py-1.5 px-4 text-sm font-black uppercase text-sign-white hover:bg-sign-white hover:text-sign-blue">
+                    <button type="button" onClick={importPreset} className="press ml-auto rounded-lg border-2 border-sign-white py-1.5 px-4 text-sm font-black uppercase text-sign-white hover:bg-sign-white hover:text-plate">
                         {t('community.import')}
                     </button>
                 </div>

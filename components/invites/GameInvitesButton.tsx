@@ -39,9 +39,9 @@ export default function GameInvitesButton() {
 
     return (
         <div ref={ref} className="relative">
-            <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="dialog" aria-expanded={open} aria-label={t('invites.title')} className="relative rounded-lg p-2 text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
+            <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="dialog" aria-expanded={open} aria-label={t('invites.title')} className="relative rounded-lg p-2 text-sign-white transition-colors hover:bg-sign-white hover:text-plate">
                 <FaEnvelope size={18} />
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-sign-yellow px-1 text-[10px] font-black leading-none text-[#111]">{invites.length > 9 ? '9+' : invites.length}</span>
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-black leading-none text-accent-ink">{invites.length > 9 ? '9+' : invites.length}</span>
             </button>
 
             <div role="dialog" aria-label={t('invites.title')} hidden={!open} className="glass-dark absolute right-0 mt-2 w-72 rounded-xl p-3">
@@ -49,16 +49,16 @@ export default function GameInvitesButton() {
                 <ul className="flex flex-col gap-2">
                     {invites.map((inv) => (
                         <li key={inv.id} className="glass-inset flex items-center gap-2 rounded-lg p-2">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sign-white text-sign-blue">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sign-white text-plate">
                                 <FaGamepad size={13} />
                             </div>
                             <p className="min-w-0 flex-1 text-xs text-sign-white/85">
                                 <span className="font-bold text-sign-white">{inv.inviter_name}</span> {t('invites.invitedYouShort')}
                             </p>
-                            <button type="button" onClick={() => join(inv)} className="press shrink-0 rounded-lg bg-sign-white px-3 py-1.5 text-xs font-black uppercase text-sign-blue hover:brightness-95">
+                            <button type="button" onClick={() => join(inv)} className="press shrink-0 rounded-lg bg-sign-white px-3 py-1.5 text-xs font-black uppercase text-plate hover:brightness-95">
                                 {t('invites.join')}
                             </button>
-                            <button type="button" onClick={() => dismiss(inv.id)} aria-label={t('invites.dismiss')} className="shrink-0 rounded-lg p-1.5 text-sign-white/85 transition-colors hover:bg-sign-white hover:text-sign-blue">
+                            <button type="button" onClick={() => dismiss(inv.id)} aria-label={t('invites.dismiss')} className="shrink-0 rounded-lg p-1.5 text-sign-white/85 transition-colors hover:bg-sign-white hover:text-plate">
                                 <FaTimes size={12} />
                             </button>
                         </li>

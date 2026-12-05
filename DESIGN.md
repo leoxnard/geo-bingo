@@ -2,9 +2,9 @@
 name: GeoBingBong
 description: Bingo played in Street View, signposted like a German motorway.
 colors:
-  sign-blue: "#1d5fae"
-  sign-blue-deep: "#154a8a"
-  sign-yellow: "#f5b800"
+  plate: "#1d5fae"
+  plate-deep: "#154a8a"
+  accent: "#f5b800"
   sign-white: "#f2f1ec"
   sign-green: "#0f5c3a"
   sign-green-deep: "#0b4a2f"
@@ -51,7 +51,7 @@ spacing:
   stack: "20px"
 components:
   button-primary:
-    backgroundColor: "{colors.sign-yellow}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
     padding: "0 28px"
@@ -63,13 +63,13 @@ components:
     padding: "0 24px"
     height: "48px"
   input-on-plate:
-    backgroundColor: "{colors.sign-blue-deep}"
+    backgroundColor: "{colors.plate-deep}"
     textColor: "{colors.sign-white}"
     rounded: "{rounded.md}"
     padding: "0 16px"
     height: "56px"
   plate-direction:
-    backgroundColor: "{colors.sign-blue}"
+    backgroundColor: "{colors.plate}"
     textColor: "{colors.sign-white}"
     rounded: "{rounded.plate}"
     padding: "36px 40px"
@@ -92,7 +92,7 @@ This road-sign world is the app identity and the default for every new or rework
 
 **Key Characteristics:**
 - Flat enamel plates with an inset white line, rounded like real sign corners.
-- One sign-yellow action per screen; everything else is white on blue.
+- One accent action per screen; everything else is white on blue.
 - The SignArrow is the icon: straight ahead for the main action, diagonal for exits.
 - A literal scene: sky above the horizon, road and grass below.
 
@@ -101,10 +101,10 @@ This road-sign world is the app identity and the default for every new or rework
 Signage colours on a daylight scene; saturated plates, muted landscape.
 
 ### Primary
-- **Autobahn Blue** (sign-blue): every direction and information plate on the sign surfaces. **Deep Blue** (sign-blue-deep) is the recessed fill of inputs on a blue plate.
+- **Autobahn Blue** (plate): every direction and information plate on the sign surfaces. **Deep Blue** (plate-deep) is the recessed fill of inputs on a blue plate.
 
 ### Secondary
-- **Sign Yellow** (sign-yellow): the one primary action, focus outlines, text selection and the caret. Text on it is Ink.
+- **Sign Yellow** (accent): the one primary action, focus outlines, text selection and the caret. Text on it is Ink.
 - **Motorway Green** (sign-green, sign-green-deep): a reserved plate colour (the `.sign-plate` default). Not used by a shipped surface today; available for a second plate class if a screen needs one.
 
 ### Neutral
@@ -178,7 +178,7 @@ A 3px white-outlined box (6px corners, 900 weight) carrying a step number, as on
 
 ### Do:
 - **Do** build new and reworked surfaces on `.sign-plate` inside a `.sign-world` root, with the sky/road scene behind them.
-- **Do** keep exactly one sign-yellow action per screen.
+- **Do** keep exactly one accent action per screen.
 - **Do** use the SignArrow for direction and actions, rotated rather than redrawn.
 - **Do** add every new animation to the `prefers-reduced-motion` blocks in `globals.css`.
 - **Do** keep all copy in the i18n files; sign text must survive German and Chinese lengths.
@@ -196,5 +196,16 @@ Lobby, Street View, voting, podium, daily, community, account and admin run on t
 - **Ground:** plain asphalt `#2c2e31` (`--background`), no ambience layer. No sky or perspective road behind working screens.
 - **Panels:** the class names are historical. `.glass` is a blue enamel plate (`#1b569f`, 2px reflective white inset line), `.glass-dark` the deeper plate (`#133f78`) for menus, overlays and the Street View HUD, `.glass-inset` the sunk well (`#123a6d`) for inputs and grouped controls. No gradient, blur or gloss.
 - **Neutrals:** every `slate-*` step is retuned to road greys in `@theme`, so slate-300 is the secondary-text tone on plates and asphalt; never darker than slate-400 for text.
-- **States:** selected or active = inverted plate (`bg-sign-white text-sign-blue`); switches turn white with a blue knob; found / yes = `sign-green`; no / destructive = red-600; open bingo cells = asphalt with a dashed white border.
+- **States:** selected or active = inverted plate (`bg-sign-white text-plate`); switches turn white with a blue knob; found / yes = `sign-green`; no / destructive = red-600; open bingo cells = asphalt with a dashed white border.
 - **Kit:** reuse `components/utils/Elements.tsx` (`ToggleSwitch`, `ToggleButton`, `MultiToggleButton`, `RangeSlider`, `Selection`, `InfoHint`, `MaskIcon`, ...). Menus and tooltips portal to `document.body`. Feedback stays `.press` (ease-out, no overshoot) and `hover:brightness-*`; no hover translate.
+
+## Country themes
+
+The signage changes with the country picked in the options menu (`lib/theme.ts`, cookie `theme`, rendered as `html[data-theme]` by the root layout so the first paint is right). Components only name roles: `plate`, `plate-deep`, `accent`, `accent-ink`, the `.glass*` materials, `--plate-radius`, `--font-sans` and the `lane-*` road colours. Each theme overrides those tokens (plus Tailwind's `--radius-*`) in `app/globals.css`.
+
+- **Germany `de`** (default): Autobahn blue, white inset line, sign yellow action, Overpass.
+- **USA `us`:** Interstate green, rounder corners, warning-sign yellow action, yellow left edge line on the road.
+- **UK `uk`:** deep motorway blue, broad white line and tight corners, Figtree lettering, primary-route green action with yellow lettering.
+- **Japan `jp`:** expressway green, strongly rounded corners, M PLUS Rounded lettering, red action with white lettering.
+
+Never hardcode a theme colour in a component; add a role token instead. A new country = one CSS block, an entry in `THEMES` and a `theme.<code>` string in all five locales.

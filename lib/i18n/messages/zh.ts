@@ -45,6 +45,11 @@ export const zh: Messages = {
     'options.account': '账户',
     'options.language': '语言',
     'options.volume': '音量',
+    'options.design': '路牌风格',
+    'theme.de': '德国',
+    'theme.us': '美国',
+    'theme.uk': '英国',
+    'theme.jp': '日本',
 
     // ---- lobby settings ----
     'settings.teamMode': '团队模式',

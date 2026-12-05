@@ -37,7 +37,7 @@ export default function DailyLeaderboard({ date, refreshKey = 0 }: { date: strin
             {entries.map((e) => {
                 const mine = e.mine;
                 return (
-                    <li key={`${e.rank}-${e.name}-${e.created_at}`} className={`flex items-center gap-3 rounded-md px-3 py-2 ${mine ? 'bg-sign-white text-sign-blue' : 'glass-inset text-sign-white'}`}>
+                    <li key={`${e.rank}-${e.name}-${e.created_at}`} className={`flex items-center gap-3 rounded-md px-3 py-2 ${mine ? 'bg-sign-white text-plate' : 'glass-inset text-sign-white'}`}>
                         <span className="w-7 text-center text-base font-black">{e.rank}</span>
                         <span className="flex-1 truncate font-bold">{e.name}</span>
                         <span className="font-mono text-sm font-bold tabular-nums">{formatDuration(e.duration_ms)}</span>

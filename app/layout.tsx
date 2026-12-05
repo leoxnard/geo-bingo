@@ -9,7 +9,8 @@ Sets up HTML structure and CSS imports for entire app.
 */
 
 import type { Metadata, Viewport } from 'next';
-import { Geist_Mono, Overpass } from 'next/font/google';
+import { Figtree, Geist_Mono, M_PLUS_Rounded_1c, Overpass } from 'next/font/google';
+import { cookies } from 'next/headers';
 import './globals.css';
 
 import { GameInvitesProvider } from '@/components/invites/GameInvitesProvider';
@@ -22,6 +23,7 @@ import { Locale } from '@/lib/i18n/locales';
 import { translate } from '@/lib/i18n/translate';
 import { SettingsProvider } from '@/lib/settings/SettingsProvider';
 import { SoundProvider } from '@/lib/sound/SoundProvider';
+import { DEFAULT_THEME, isTheme, THEME_COOKIE } from '@/lib/theme';
 
 // Mono is only used off the landing page (lobby codes, daily timers), so it is
 // wired via its CSS variable but not preloaded — it loads on demand where needed.
@@ -38,6 +40,11 @@ const overpass = Overpass({
     subsets: ['latin'],
     display: 'swap',
 });
+
+// Lettering of the UK and Japan themes. Not preloaded: only visitors who pick
+// that theme ever request the files (the @font-face rules are inert until used).
+const figtree = Figtree({ variable: '--font-figtree', subsets: ['latin'], display: 'swap', preload: false });
+const mplusRounded = M_PLUS_Rounded_1c({ variable: '--font-mplus-rounded', subsets: ['latin'], weight: ['500', '700', '800', '900'], display: 'swap', preload: false });
 
 const SITE_URL = 'https://geobingbong.leoshub.de';
 
@@ -132,9 +139,11 @@ export default async function RootLayout({
     children: React.ReactNode;
 }>) {
     const locale = await getServerLocale();
+    const savedTheme = (await cookies()).get(THEME_COOKIE)?.value;
+    const theme = isTheme(savedTheme) ? savedTheme : DEFAULT_THEME;
 
     return (
-        <html lang={locale} className={`${geistMono.variable} ${overpass.variable} h-full antialiased`}>
+        <html lang={locale} data-theme={theme} className={`${geistMono.variable} ${overpass.variable} ${figtree.variable} ${mplusRounded.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd(locale) }} />
                 <I18nProvider initialLocale={locale}>

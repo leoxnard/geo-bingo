@@ -14,10 +14,10 @@ export default function PrivacyPolicy() {
     return (
         <main className="sign-world relative min-h-screen overflow-hidden bg-slate-950 px-6 py-8 text-sign-white/90 leading-relaxed sm:px-10 md:px-16">
             <div className="relative mx-auto flex w-full max-w-3xl flex-col gap-8">
-                <Link href="/" className="sign-plate press inline-flex w-fit items-center gap-2 bg-sign-blue px-4 py-2.5 text-base font-bold text-sign-white [--plate:var(--color-sign-blue)] hover:brightness-110">
+                <Link href="/" className="sign-plate press inline-flex w-fit items-center gap-2 bg-plate px-4 py-2.5 text-base font-bold text-sign-white [--plate:var(--color-plate)] hover:brightness-110">
                     <SignArrow rotate={-90} className="h-5 w-5" /> GeoBingBong
                 </Link>
-                <h1 className="sign-plate bg-sign-blue px-7 py-6 text-4xl leading-none font-black tracking-[-0.02em] text-sign-white [--plate:var(--color-sign-blue)] sm:px-10 sm:py-8 sm:text-5xl">Privacy Policy</h1>
+                <h1 className="sign-plate bg-plate px-7 py-6 text-4xl leading-none font-black tracking-[-0.02em] text-sign-white [--plate:var(--color-plate)] sm:px-10 sm:py-8 sm:text-5xl">Privacy Policy</h1>
 
                 <section className="border-t-2 border-sign-white/30 pt-6">
                     <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-sign-white mb-2">1. Data Controller</h2>
@@ -113,10 +113,10 @@ export default function PrivacyPolicy() {
                 </section>
 
                 <div className="flex flex-wrap items-center gap-3 border-t-2 border-sign-white/30 pt-6">
-                    <Link href="/" className="press rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
+                    <Link href="/" className="press rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-plate">
                         Back to Home
                     </Link>
-                    <Link href="/impressum" className="press rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
+                    <Link href="/impressum" className="press rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-plate">
                         Legal Notice
                     </Link>
                 </div>

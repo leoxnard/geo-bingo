@@ -1395,7 +1395,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 <h2 className="relative text-2xl font-black mb-4 text-sign-white tracking-[-0.02em]">{t('voting.noPathsFound')}</h2>
                 <p className="relative text-slate-300 mb-8">{t('voting.noPathsDesc')}</p>
                 {isHost && (
-                    <button type="button" onClick={onFinishGame} className="press relative px-6 py-3 bg-sign-yellow text-[#111] hover:brightness-110 rounded-lg font-black">
+                    <button type="button" onClick={onFinishGame} className="press relative px-6 py-3 bg-accent text-accent-ink hover:brightness-110 rounded-lg font-black">
                         {t('voting.endGame')}
                     </button>
                 )}
@@ -1443,7 +1443,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                         <h2 className="text-2xl font-black text-sign-white mb-3 text-center tracking-[-0.02em]">{t('voting.skipConfirmTitle')}</h2>
                         <p className="text-slate-300 text-center mb-8 leading-relaxed">{t('voting.skipConfirmBody')}</p>
                         <div className="flex gap-3">
-                            <button type="button" onClick={() => setShowSkipConfirm(false)} className="press flex-1 py-3 rounded-lg font-bold uppercase text-sm border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors">
+                            <button type="button" onClick={() => setShowSkipConfirm(false)} className="press flex-1 py-3 rounded-lg font-bold uppercase text-sm border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate transition-colors">
                                 {t('common.cancel')}
                             </button>
                             <button
@@ -1522,7 +1522,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                             })}
                         >
                             <div className="glass-dark flex flex-col rounded-lg overflow-hidden pointer-events-none w-[240px] animate-in fade-in slide-in-from-bottom-2 duration-200">
-                                <div className="bg-sign-white text-sign-blue px-3 py-2 text-center font-black text-[11px] uppercase flex flex-col gap-0.5">
+                                <div className="bg-sign-white text-plate px-3 py-2 text-center font-black text-[11px] uppercase flex flex-col gap-0.5">
                                     {hoveredFinalMarker.categoryNames.map((name, i) => (
                                         <span key={i}>{labelForCategory(name)}</span>
                                     ))}
@@ -1572,11 +1572,11 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
 
                     {isHost && (
                         <div className="flex flex-col items-end gap-2">
-                            <button type="button" onClick={() => setShowPlayers((v) => !v)} title={t('players.panelTitle')} className={`glass-dark press pointer-events-auto flex h-12 w-12 items-center justify-center rounded-md ${showPlayers ? 'bg-sign-white !text-sign-blue' : 'text-white'}`}>
+                            <button type="button" onClick={() => setShowPlayers((v) => !v)} title={t('players.panelTitle')} className={`glass-dark press pointer-events-auto flex h-12 w-12 items-center justify-center rounded-md ${showPlayers ? 'bg-sign-white !text-plate' : 'text-white'}`}>
                                 <FaUsers size={18} />
                             </button>
                             {activeSubLatest && (
-                                <button type="button" onClick={handleAcceptVotes} className="press pointer-events-auto font-bold px-6 py-3 rounded-lg bg-sign-white text-sign-blue hover:brightness-95">
+                                <button type="button" onClick={handleAcceptVotes} className="press pointer-events-auto font-bold px-6 py-3 rounded-lg bg-sign-white text-plate hover:brightness-95">
                                     {t('voting.acceptVotes')}
                                 </button>
                             )}
@@ -1608,7 +1608,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                         <p className="text-slate-300 font-medium mb-6">{t('voting.complete')}</p>
 
                         {isHost ? (
-                            <button type="button" onClick={handleNextPlayer} className="press w-full py-3 rounded-lg font-black uppercase text-sm bg-sign-yellow text-[#111] hover:brightness-110">
+                            <button type="button" onClick={handleNextPlayer} className="press w-full py-3 rounded-lg font-black uppercase text-sm bg-accent text-accent-ink hover:brightness-110">
                                 {currentRoundIndex < rounds.length - 1 ? t('voting.nextPlayer') : t('voting.showPodium')}
                             </button>
                         ) : (
@@ -1625,7 +1625,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                     <div className="absolute left-0 top-0 right-0 h-1.5 z-40 bg-slate-950/60 border-b border-sign-white/30">
                         <div
                             ref={progressBarRef}
-                            className={`absolute top-0 left-0 w-full h-full bg-sign-yellow origin-left`}
+                            className={`absolute top-0 left-0 w-full h-full bg-accent origin-left`}
                             style={{
                                 transform: 'scaleX(0)',
                                 transition: 'transform 0.1s linear',
@@ -1636,7 +1636,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                     <div className="absolute left-0 top-0 bottom-0 w-1.5 z-40 bg-slate-950/60 border-r border-sign-white/30">
                         <div
                             ref={progressBarRef}
-                            className={`absolute top-0 left-0 w-full h-full bg-sign-yellow origin-top`}
+                            className={`absolute top-0 left-0 w-full h-full bg-accent origin-top`}
                             style={{
                                 transform: 'scaleY(0)',
                                 transition: 'transform 0.1s linear',
@@ -1728,7 +1728,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                         setSelectedSubmission(null);
                                         setIsStreetViewVisible(false);
                                     }}
-                                    className="press w-full py-4 rounded-lg font-black uppercase text-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors"
+                                    className="press w-full py-4 rounded-lg font-black uppercase text-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate transition-colors"
                                 >
                                     {t('voting.backToBoard')}
                                 </button>
@@ -1742,7 +1742,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                         setSelectedFinalMarker(null);
                                         setIsStreetViewVisible(false);
                                     }}
-                                    className="press w-full py-4 rounded-lg font-black uppercase text-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors"
+                                    className="press w-full py-4 rounded-lg font-black uppercase text-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate transition-colors"
                                 >
                                     {t('voting.backToBoard')}
                                 </button>

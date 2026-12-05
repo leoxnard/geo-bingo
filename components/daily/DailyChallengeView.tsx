@@ -288,7 +288,7 @@ export default function DailyChallengeView({ date }: { date: string }) {
         return (
             <div className="flex h-dvh flex-col items-center justify-center gap-4 bg-slate-950 px-6 text-center text-slate-300">
                 <p className="text-lg font-medium">{t('daily.noChallenge')}</p>
-                <Link href="/daily" className="press rounded-lg bg-sign-yellow px-5 py-2.5 font-bold uppercase text-[#111] hover:brightness-105">
+                <Link href="/daily" className="press rounded-lg bg-accent px-5 py-2.5 font-bold uppercase text-accent-ink hover:brightness-105">
                     {t('daily.backToHub')}
                 </Link>
             </div>
@@ -299,11 +299,11 @@ export default function DailyChallengeView({ date }: { date: string }) {
         return (
             <main className="sign-world min-h-dvh bg-slate-950 px-4 py-8 text-sign-white">
                 <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-                    <Link href="/daily" className="sign-plate press inline-flex w-fit items-center gap-2 bg-sign-blue px-4 py-2.5 text-base font-bold [--plate:var(--color-sign-blue)] hover:brightness-110">
+                    <Link href="/daily" className="sign-plate press inline-flex w-fit items-center gap-2 bg-plate px-4 py-2.5 text-base font-bold [--plate:var(--color-plate)] hover:brightness-110">
                         <SignArrow rotate={-90} className="h-5 w-5" /> {t('daily.backToHub')}
                     </Link>
 
-                    <div className="sign-plate bg-sign-blue px-6 py-7 text-center [--plate:var(--color-sign-blue)]">
+                    <div className="sign-plate bg-plate px-6 py-7 text-center [--plate:var(--color-plate)]">
                         <p className="text-lg font-bold text-sign-white/85">{resolveDailyCategory(challenge, locale)}</p>
                         {outcome === 'found' ? (
                             <>
@@ -315,7 +315,7 @@ export default function DailyChallengeView({ date }: { date: string }) {
                         )}
                         {!user && <p className="mt-3 text-sm font-medium text-sign-white/90">{t('daily.anonNote')}</p>}
                         {(isAdmin || !user) && (
-                            <button type="button" onClick={playAgain} className="mt-4 press rounded-lg border-2 border-sign-white px-5 py-2.5 text-sm font-bold uppercase text-sign-white hover:bg-sign-white hover:text-sign-blue">
+                            <button type="button" onClick={playAgain} className="mt-4 press rounded-lg border-2 border-sign-white px-5 py-2.5 text-sm font-bold uppercase text-sign-white hover:bg-sign-white hover:text-plate">
                                 admin: {t('daily.replay')}
                             </button>
                         )}
@@ -365,14 +365,14 @@ export default function DailyChallengeView({ date }: { date: string }) {
 
             {!user && (
                 <div className="pointer-events-none absolute inset-x-0 top-[4.5rem] z-20 flex justify-center px-4 sm:top-20">
-                    <span className="pointer-events-auto rounded-md bg-sign-white px-3 py-1 text-xs font-bold text-sign-blue shadow">{t('daily.guestBanner')}</span>
+                    <span className="pointer-events-auto rounded-md bg-sign-white px-3 py-1 text-xs font-bold text-plate shadow">{t('daily.guestBanner')}</span>
                 </div>
             )}
 
             {/* Bottom: I found it (click-through container so the map's Pegman stays reachable) */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2 p-4 sm:p-6">
                 {lastReason && <p className="max-w-md rounded-xl bg-red-900/80 px-3 py-2 text-center text-xs text-red-100 shadow">{t('daily.notAcceptedReason', { reason: lastReason })}</p>}
-                <button type="button" onClick={onFound} disabled={phase === 'verifying'} className="pointer-events-auto flex items-center gap-2 press rounded-lg bg-sign-yellow px-8 py-3.5 text-base font-black uppercase tracking-wide text-[#111] shadow-2xl hover:brightness-105 disabled:opacity-60">
+                <button type="button" onClick={onFound} disabled={phase === 'verifying'} className="pointer-events-auto flex items-center gap-2 press rounded-lg bg-accent px-8 py-3.5 text-base font-black uppercase tracking-wide text-accent-ink shadow-2xl hover:brightness-105 disabled:opacity-60">
                     {phase === 'verifying' ? (
                         <>
                             <FaSpinner className="animate-spin" /> {t('daily.verifying')}
@@ -389,7 +389,7 @@ export default function DailyChallengeView({ date }: { date: string }) {
                     <div className="flex w-full max-w-sm flex-col gap-4 rounded-xl glass p-6 text-center">
                         <p className="font-bold text-sign-white">{t('daily.giveUpConfirm')}</p>
                         <div className="flex justify-center gap-2">
-                            <button type="button" onClick={() => setConfirmingGiveUp(false)} className="rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold uppercase text-sign-white hover:bg-sign-white hover:text-sign-blue">
+                            <button type="button" onClick={() => setConfirmingGiveUp(false)} className="rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold uppercase text-sign-white hover:bg-sign-white hover:text-plate">
                                 {t('daily.keepPlaying')}
                             </button>
                             <button type="button" onClick={onGiveUp} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-red-500">

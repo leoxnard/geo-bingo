@@ -223,8 +223,8 @@ Enforced by Prettier + ESLint (`--max-warnings 0`), so just run the tools — bu
 
 Read `DESIGN.md` before writing any UI. The short version:
 
-- **Road-sign world** (German motorway signage) is the identity for new and reworked screens:
-  blue direction plates (`.sign-plate`, `bg-sign-blue`), Overpass type, sky/road/grass scene,
+- **Road-sign world** (motorway signage, country picked in options: de/us/uk/jp, see DESIGN.md "Country themes") is the identity; use role tokens (`plate`, `accent`, `accent-ink`), never a country colour:
+  blue direction plates (`.sign-plate`, `bg-plate`), Overpass type, sky/road/grass scene,
   `SignArrow` as the icon. Sign yellow is reserved for the one primary action per screen. All
   screens are migrated. `.glass` / `.glass-dark` / `.glass-inset` are historical names for the blue
   enamel plate materials; never add gradients, blur or indigo→fuchsia accents.

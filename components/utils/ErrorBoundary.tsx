@@ -44,7 +44,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="min-h-dvh flex flex-col items-center justify-center bg-slate-900 text-slate-100 p-6 text-center">
                 <h2 className="text-2xl font-black mb-3">This screen hit a snag</h2>
                 <p className="text-slate-300 mb-6 max-w-sm">Something went wrong rendering this part of the game. You can try reloading it.</p>
-                <button type="button" onClick={this.reset} className="px-5 py-2.5 rounded-lg bg-sign-yellow hover:brightness-105 text-[#111] font-extrabold transition-colors">
+                <button type="button" onClick={this.reset} className="px-5 py-2.5 rounded-lg bg-accent hover:brightness-105 text-accent-ink font-extrabold transition-colors">
                     Try again
                 </button>
             </div>

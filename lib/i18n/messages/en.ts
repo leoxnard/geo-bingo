@@ -46,6 +46,11 @@ export const en = {
     'options.account': 'Account',
     'options.language': 'Language',
     'options.volume': 'Volume',
+    'options.design': 'Road signs',
+    'theme.de': 'Germany',
+    'theme.us': 'USA',
+    'theme.uk': 'UK',
+    'theme.jp': 'Japan',
 
     // ---- lobby settings ----
     'settings.teamMode': 'Team Mode',

@@ -36,17 +36,17 @@ export default function NamePrompt({ onSubmit }: { onSubmit: (name: string) => v
 
     return (
         <section className="sign-world relative min-h-dvh flex flex-col items-center justify-center overflow-hidden bg-slate-950 px-4 py-8">
-            <form onSubmit={submit} className="sign-plate relative flex w-full max-w-md flex-col gap-5 bg-sign-blue px-6 py-8 text-sign-white [--plate:var(--color-sign-blue)] sm:px-9 sm:py-10">
+            <form onSubmit={submit} className="sign-plate relative flex w-full max-w-md flex-col gap-5 bg-plate px-6 py-8 text-sign-white [--plate:var(--color-plate)] sm:px-9 sm:py-10">
                 <h1 className="text-center text-4xl font-black tracking-[-0.02em] text-sign-white sm:text-5xl">GeoBingBong</h1>
                 <div>
                     <button type="button" className="mb-2 block text-sm font-bold uppercase tracking-wide text-sign-white/85 transition-colors hover:text-sign-white" onClick={() => setShowBadNames(!showBadNames)}>
                         {showBadNames ? t('home.yourBadassName') : t('home.yourName')}
                     </button>
-                    <input type="text" autoFocus placeholder={t('home.namePlaceholder')} className="w-full rounded-lg bg-sign-blue-deep p-4 text-lg font-medium text-sign-white placeholder:text-sign-white/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sign-yellow" value={name} onChange={(e) => setName(e.target.value)} />
+                    <input type="text" autoFocus placeholder={t('home.namePlaceholder')} className="w-full rounded-lg bg-plate-deep p-4 text-lg font-medium text-sign-white placeholder:text-sign-white/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent" value={name} onChange={(e) => setName(e.target.value)} />
                     <p className="mt-2 text-sm text-sign-white/85">{t('game.namePromptHint')}</p>
                 </div>
 
-                <button type="submit" className="press flex w-full items-center justify-center gap-3 rounded-lg bg-sign-yellow px-6 py-4 text-lg font-black uppercase tracking-wide text-[#111] hover:brightness-105">
+                <button type="submit" className="press flex w-full items-center justify-center gap-3 rounded-lg bg-accent px-6 py-4 text-lg font-black uppercase tracking-wide text-accent-ink hover:brightness-105">
                     {t('home.joinGame')} <SignArrow className="h-6 w-6" />
                 </button>
             </form>

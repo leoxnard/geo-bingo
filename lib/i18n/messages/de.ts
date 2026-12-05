@@ -45,6 +45,11 @@ export const de: Messages = {
     'options.account': 'Konto',
     'options.language': 'Sprache',
     'options.volume': 'Lautstärke',
+    'options.design': 'Schilder',
+    'theme.de': 'Deutschland',
+    'theme.us': 'USA',
+    'theme.uk': 'UK',
+    'theme.jp': 'Japan',
 
     // ---- lobby settings ----
     'settings.teamMode': 'Team-Modus',

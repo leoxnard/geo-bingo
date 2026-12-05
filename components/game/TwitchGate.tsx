@@ -40,7 +40,7 @@ export default function TwitchGate() {
                     <p className="mt-1 text-sm text-sign-white/85">{t('twitch.gateDesc')}</p>
                 </div>
                 {!loading && <TwitchButton label={user ? t('twitch.connect') : t('twitch.continueWith')} onClick={connect} />}
-                <Link href="/" className="press inline-flex w-fit items-center gap-2 rounded-lg border-2 border-sign-white px-3.5 py-1.5 text-sm font-bold text-sign-white hover:bg-sign-white hover:text-sign-blue">
+                <Link href="/" className="press inline-flex w-fit items-center gap-2 rounded-lg border-2 border-sign-white px-3.5 py-1.5 text-sm font-bold text-sign-white hover:bg-sign-white hover:text-plate">
                     <SignArrow rotate={-90} className="h-4 w-4" /> {t('twitch.gateBack')}
                 </Link>
             </div>

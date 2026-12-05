@@ -149,7 +149,7 @@ export const ToggleSwitch = ({ checked, onChange, disabled, label, tooltip }: { 
             <div className={`relative shrink-0 ${disabled ? 'opacity-50' : 'cursor-pointer'}`}>
                 <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => !disabled && onChange(e.target.checked)} className="sr-only peer" />
                 {/* Switch track: off = asphalt, on = reflective white with a blue knob. */}
-                <div className="w-11 h-6 bg-slate-700 rounded-full ring-1 ring-sign-white/40 peer peer-focus-visible:ring-2 peer-focus-visible:ring-sign-yellow peer-checked:bg-sign-white transition-colors after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-sign-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full peer-checked:after:bg-sign-blue"></div>
+                <div className="w-11 h-6 bg-slate-700 rounded-full ring-1 ring-sign-white/40 peer peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-checked:bg-sign-white transition-colors after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-sign-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full peer-checked:after:bg-plate"></div>
             </div>
         </label>
     );
@@ -198,11 +198,11 @@ export const ToggleButton = ({ classname, active, labelLeft, labelRight, iconLef
             />
 
             {/* Labels */}
-            <div className={`relative z-10 flex-1 flex flex-col items-center justify-center gap-1 py-2 text-sm font-semibold transition-colors duration-200 ${active === 'left' ? (isHost ? 'font-extrabold text-sign-blue' : 'text-white') : 'text-slate-300'}`}>
+            <div className={`relative z-10 flex-1 flex flex-col items-center justify-center gap-1 py-2 text-sm font-semibold transition-colors duration-200 ${active === 'left' ? (isHost ? 'font-extrabold text-plate' : 'text-white') : 'text-slate-300'}`}>
                 {iconLeft && <MaskIcon name={iconLeft} className="h-6 w-24" />}
                 {labelLeft}
             </div>
-            <div className={`relative z-10 flex-1 flex flex-col items-center justify-center gap-1 py-2 text-sm font-semibold transition-colors duration-200 ${active === 'right' ? (isHost ? 'font-extrabold text-sign-blue' : 'text-white') : 'text-slate-300'}`}>
+            <div className={`relative z-10 flex-1 flex flex-col items-center justify-center gap-1 py-2 text-sm font-semibold transition-colors duration-200 ${active === 'right' ? (isHost ? 'font-extrabold text-plate' : 'text-white') : 'text-slate-300'}`}>
                 {iconRight && <MaskIcon name={iconRight} className="h-6 w-24" />}
                 {labelRight}
             </div>
@@ -308,7 +308,7 @@ export const MultiToggleButton = <T extends string | number>({ classname = '', o
                                 className={`
                                     relative z-10 py-2 px-1 text-sm font-semibold transition-colors duration-200 focus:outline-none cursor-pointer
                                     whitespace-nowrap overflow-hidden text-ellipsis
-                                    ${isActive ? (isHost ? 'font-extrabold text-sign-blue' : 'text-white') : isOptionDisabled ? 'text-slate-400/40' : 'text-slate-300 hover:text-white'}
+                                    ${isActive ? (isHost ? 'font-extrabold text-plate' : 'text-white') : isOptionDisabled ? 'text-slate-400/40' : 'text-slate-300 hover:text-white'}
                                 `}
                                 style={!isGrid ? { flex: ratios[index] } : undefined}
                                 title={option.label}
@@ -418,7 +418,7 @@ export const Selection = ({ classname, title, options, value, onChange, disabled
                 <label className={`text-sm text-slate-300 ${stacked ? '' : 'flex-shrink-0'}`}>{title}</label>
 
                 <div className={`relative w-full ${stacked ? '' : 'max-w-[200px] sm:max-w-[250px]'}`} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
-                    <button ref={triggerRef} type="button" title={title} disabled={disabled} aria-haspopup="listbox" aria-expanded={open} onClick={toggleMenu} className="h-[42px] px-3 w-full rounded-lg glass-inset text-sm text-white cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sign-yellow hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between gap-2 text-left">
+                    <button ref={triggerRef} type="button" title={title} disabled={disabled} aria-haspopup="listbox" aria-expanded={open} onClick={toggleMenu} className="h-[42px] px-3 w-full rounded-lg glass-inset text-sm text-white cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between gap-2 text-left">
                         <span className="truncate">{selected?.label ?? value}</span>
                         <FaCaretDown size={14} className={`shrink-0 text-slate-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
                     </button>

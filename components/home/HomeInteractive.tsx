@@ -85,7 +85,7 @@ export default function HomeInteractive() {
             {t('home.yourName')}
         </label>
     ) : (
-        <button type="button" className="mb-2 block text-sm font-bold tracking-wide text-sign-white/85 uppercase transition-colors hover:text-sign-yellow" onClick={() => setShowBadNames(!showBadNames)}>
+        <button type="button" className="mb-2 block text-sm font-bold tracking-wide text-sign-white/85 uppercase transition-colors hover:text-accent" onClick={() => setShowBadNames(!showBadNames)}>
             {showBadNames ? t('home.yourBadassName') : t('home.yourName')}
         </button>
     );
@@ -122,7 +122,7 @@ export default function HomeInteractive() {
                 <div aria-hidden className="absolute top-[56px] -bottom-[140px] left-[3%] w-3 bg-gantry sm:top-[36%] sm:-bottom-[134px] sm:left-[9%] sm:w-4" />
                 <div aria-hidden className="absolute top-[56px] right-[3%] -bottom-[140px] w-3 bg-gantry sm:top-[36%] sm:right-[9%] sm:-bottom-[134px] sm:w-4" />
 
-                <div className="sign-plate relative z-10 grid gap-8 bg-sign-blue px-6 pt-7 pb-7 [--plate:var(--color-sign-blue)] sm:px-10 sm:pt-9 sm:pb-9 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
+                <div className="sign-plate relative z-10 grid gap-8 bg-plate px-6 pt-7 pb-7 [--plate:var(--color-plate)] sm:px-10 sm:pt-9 sm:pb-9 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
                     {/* Phone: the beam runs above the plate, so the plate hangs from it. */}
                     <div aria-hidden className="absolute -top-[17px] left-[18%] h-[17px] w-2.5 bg-gantry sm:hidden" />
                     <div aria-hidden className="absolute -top-[17px] right-[18%] h-[17px] w-2.5 bg-gantry sm:hidden" />
@@ -135,8 +135,8 @@ export default function HomeInteractive() {
                         <div className="mt-7 sm:mt-8">
                             {nameLabel}
                             <div className="flex flex-col gap-3 sm:flex-row">
-                                <input id="player-name" type="text" readOnly={nameLocked} placeholder={t('home.namePlaceholder')} className={`h-14 w-full min-w-0 rounded-lg border-2 border-sign-white/70 bg-sign-blue-deep px-4 text-lg font-semibold text-sign-white placeholder:text-sign-white/70 focus:border-sign-yellow focus:outline-none sm:flex-1 ${nameLocked ? 'cursor-not-allowed opacity-80' : ''}`} value={nameValue} onChange={(e) => setPlayerName(e.target.value)} />
-                                <button type="button" onClick={createGame} className="press inline-flex h-14 items-center justify-center gap-3 rounded-lg bg-sign-yellow px-7 text-xl font-black tracking-wide text-[#111] uppercase hover:brightness-105">
+                                <input id="player-name" type="text" readOnly={nameLocked} placeholder={t('home.namePlaceholder')} className={`h-14 w-full min-w-0 rounded-lg border-2 border-sign-white/70 bg-plate-deep px-4 text-lg font-semibold text-sign-white placeholder:text-sign-white/70 focus:border-accent focus:outline-none sm:flex-1 ${nameLocked ? 'cursor-not-allowed opacity-80' : ''}`} value={nameValue} onChange={(e) => setPlayerName(e.target.value)} />
+                                <button type="button" onClick={createGame} className="press inline-flex h-14 items-center justify-center gap-3 rounded-lg bg-accent px-7 text-xl font-black tracking-wide text-accent-ink uppercase hover:brightness-105">
                                     {t('home.createGame')}
                                     <SignArrow className="h-6 w-6" />
                                 </button>
@@ -144,7 +144,7 @@ export default function HomeInteractive() {
                             {nameLocked && (
                                 <p className="mt-2 text-sm text-sign-white/85">
                                     {account.twitchLocked ? t('home.nameManagedTwitch') : t('home.nameManagedAccount')}{' '}
-                                    <Link href="/account" className="font-semibold text-sign-white underline underline-offset-4 hover:text-sign-yellow">
+                                    <Link href="/account" className="font-semibold text-sign-white underline underline-offset-4 hover:text-accent">
                                         {t('home.manageInAccount')}
                                     </Link>
                                 </p>
@@ -155,13 +155,13 @@ export default function HomeInteractive() {
                             stays folded away until asked for. */}
                         {codeOpen ? (
                             <form onSubmit={joinGame} className="mt-5 flex flex-col gap-3 sm:flex-row">
-                                <input type="text" autoFocus placeholder={t('home.lobbyIdPlaceholder')} className="h-12 w-full min-w-0 rounded-lg border-2 border-sign-white/70 bg-sign-blue-deep px-4 font-mono text-lg tracking-widest text-sign-white placeholder:font-sans placeholder:tracking-normal placeholder:text-sign-white/70 focus:border-sign-yellow focus:outline-none sm:flex-1" value={lobbyId} onChange={(e) => setLobbyId(e.target.value)} />
-                                <button type="submit" className="press h-12 rounded-lg border-2 border-sign-white px-6 font-extrabold tracking-wide text-sign-white uppercase hover:bg-sign-white hover:text-sign-blue">
+                                <input type="text" autoFocus placeholder={t('home.lobbyIdPlaceholder')} className="h-12 w-full min-w-0 rounded-lg border-2 border-sign-white/70 bg-plate-deep px-4 font-mono text-lg tracking-widest text-sign-white placeholder:font-sans placeholder:tracking-normal placeholder:text-sign-white/70 focus:border-accent focus:outline-none sm:flex-1" value={lobbyId} onChange={(e) => setLobbyId(e.target.value)} />
+                                <button type="submit" className="press h-12 rounded-lg border-2 border-sign-white px-6 font-extrabold tracking-wide text-sign-white uppercase hover:bg-sign-white hover:text-plate">
                                     {t('home.joinGame')}
                                 </button>
                             </form>
                         ) : (
-                            <button type="button" onClick={() => setCodeOpen(true)} className="mt-5 text-base font-semibold text-sign-white underline underline-offset-4 hover:text-sign-yellow">
+                            <button type="button" onClick={() => setCodeOpen(true)} className="mt-5 text-base font-semibold text-sign-white underline underline-offset-4 hover:text-accent">
                                 {t('home.haveCode')}
                             </button>
                         )}

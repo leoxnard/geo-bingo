@@ -115,9 +115,9 @@ export default function CommunityBrowse() {
             <OptionsButton onRenamed={load} />
             <div className="relative max-w-6xl mx-auto px-4 py-8 flex flex-col gap-6">
                 {/* Header sign: back arrow, title, and the one yellow action */}
-                <header className="sign-plate flex flex-wrap items-center justify-between gap-x-6 gap-y-4 bg-sign-blue px-5 py-5 [--plate:var(--color-sign-blue)] sm:px-8 sm:py-6 mt-9 sm:mt-0 sm:mr-12 xl:mr-0">
+                <header className="sign-plate flex flex-wrap items-center justify-between gap-x-6 gap-y-4 bg-plate px-5 py-5 [--plate:var(--color-plate)] sm:px-8 sm:py-6 mt-9 sm:mt-0 sm:mr-12 xl:mr-0">
                     <div className="flex items-center gap-4">
-                        <Link href="/" className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue" aria-label={t('landing.backHome')}>
+                        <Link href="/" className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate" aria-label={t('landing.backHome')}>
                             <SignArrow rotate={-90} className="h-5 w-5" />
                         </Link>
                         <div>
@@ -126,14 +126,14 @@ export default function CommunityBrowse() {
                         </div>
                     </div>
 
-                    <Link href="/community/create" className="press flex items-center gap-2 rounded-lg bg-sign-yellow px-5 py-3 font-black uppercase text-[#111] hover:brightness-105">
+                    <Link href="/community/create" className="press flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-black uppercase text-accent-ink hover:brightness-105">
                         <FaPlus size={12} /> {t('community.createCta')}
                     </Link>
                 </header>
 
                 <div className="flex gap-2">
                     {SORTS.map((s) => (
-                        <button key={s.key} type="button" onClick={() => setSort(s.key)} aria-pressed={sort === s.key} className={`press rounded-lg px-5 py-2 text-sm font-black ${sort === s.key ? 'bg-sign-white text-sign-blue' : 'glass text-sign-white hover:brightness-110'}`}>
+                        <button key={s.key} type="button" onClick={() => setSort(s.key)} aria-pressed={sort === s.key} className={`press rounded-lg px-5 py-2 text-sm font-black ${sort === s.key ? 'bg-sign-white text-plate' : 'glass text-sign-white hover:brightness-110'}`}>
                             {t(s.labelKey as Parameters<typeof t>[0])}
                         </button>
                     ))}
@@ -155,7 +155,7 @@ export default function CommunityBrowse() {
                 ) : presets.length === 0 ? (
                     <div className="py-16 text-center flex flex-col items-center gap-4">
                         <p className="text-slate-300">{t('community.empty')}</p>
-                        <Link href="/community/create" className="press rounded-lg bg-sign-yellow px-5 py-3 font-black uppercase text-[#111] hover:brightness-105">
+                        <Link href="/community/create" className="press rounded-lg bg-accent px-5 py-3 font-black uppercase text-accent-ink hover:brightness-105">
                             {t('community.createCta')}
                         </Link>
                     </div>

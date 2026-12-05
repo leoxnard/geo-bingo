@@ -141,8 +141,8 @@ export default function PresetExportTool() {
                 />
 
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <input type="text" value={presetKey} onChange={(e) => setPresetKey(e.target.value)} placeholder="Preset key, e.g. Europe or North_America" className="flex-1 rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-sign-yellow" />
-                    <select value={presetGroup} onChange={(e) => setPresetGroup(e.target.value)} className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-sign-yellow" aria-label="Dropdown group">
+                    <input type="text" value={presetKey} onChange={(e) => setPresetKey(e.target.value)} placeholder="Preset key, e.g. Europe or North_America" className="flex-1 rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-accent" />
+                    <select value={presetGroup} onChange={(e) => setPresetGroup(e.target.value)} className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-accent" aria-label="Dropdown group">
                         {PRESET_GROUPS.map((g) => (
                             <option key={g} value={g}>
                                 {g}
@@ -150,8 +150,8 @@ export default function PresetExportTool() {
                         ))}
                         <option value={CUSTOM_GROUP}>Custom…</option>
                     </select>
-                    {presetGroup === CUSTOM_GROUP && <input type="text" value={customGroup} onChange={(e) => setCustomGroup(e.target.value)} placeholder="New group name" className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-sign-yellow" aria-label="Custom group name" />}
-                    <button type="button" onClick={copySnippet} disabled={!snippet} className="flex items-center justify-center gap-2 rounded-xl border-2 border-sign-white bg-sign-blue px-4 py-3 text-sm font-bold uppercase text-sign-white transition-colors hover:brightness-110 disabled:opacity-50">
+                    {presetGroup === CUSTOM_GROUP && <input type="text" value={customGroup} onChange={(e) => setCustomGroup(e.target.value)} placeholder="New group name" className="rounded-xl border border-slate-600 bg-slate-900 p-3 text-sign-white outline-none focus:border-accent" aria-label="Custom group name" />}
+                    <button type="button" onClick={copySnippet} disabled={!snippet} className="flex items-center justify-center gap-2 rounded-xl border-2 border-sign-white bg-plate px-4 py-3 text-sm font-bold uppercase text-sign-white transition-colors hover:brightness-110 disabled:opacity-50">
                         <FaCopy /> Copy snippet ({exportedAreas.length} area{exportedAreas.length === 1 ? '' : 's'})
                     </button>
                 </div>

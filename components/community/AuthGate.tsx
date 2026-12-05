@@ -83,16 +83,16 @@ export default function AuthGate({ children, title, description }: Props) {
 
             {stage === 'email' ? (
                 <form onSubmit={sendCode} className="flex flex-col gap-3">
-                    <input type="email" required placeholder={t('community.emailPlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white placeholder:text-sign-white/60 outline-none focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)]" value={email} onChange={(e) => setEmail(e.target.value)} />
-                    <button type="submit" disabled={busy} className="press bg-sign-yellow text-[#111] font-bold py-3 rounded-lg uppercase hover:brightness-105 disabled:opacity-50">
+                    <input type="email" required placeholder={t('community.emailPlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white placeholder:text-sign-white/60 outline-none focus:shadow-[inset_0_0_0_2px_var(--color-accent)]" value={email} onChange={(e) => setEmail(e.target.value)} />
+                    <button type="submit" disabled={busy} className="press bg-accent text-accent-ink font-bold py-3 rounded-lg uppercase hover:brightness-105 disabled:opacity-50">
                         {busy ? t('common.loading') : t('community.sendCode')}
                     </button>
                 </form>
             ) : (
                 <form onSubmit={verify} className="flex flex-col gap-3">
                     <p className="text-xs text-sign-white/85">{t('community.codeSent', { email })}</p>
-                    <input inputMode="numeric" required placeholder={t('community.codePlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white placeholder:text-sign-white/60 outline-none focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)] tracking-widest text-center" value={code} onChange={(e) => setCode(e.target.value)} />
-                    <button type="submit" disabled={busy} className="press bg-sign-yellow text-[#111] font-bold py-3 rounded-lg uppercase hover:brightness-105 disabled:opacity-50">
+                    <input inputMode="numeric" required placeholder={t('community.codePlaceholder')} className="w-full p-3 rounded-lg glass-inset text-sign-white placeholder:text-sign-white/60 outline-none focus:shadow-[inset_0_0_0_2px_var(--color-accent)] tracking-widest text-center" value={code} onChange={(e) => setCode(e.target.value)} />
+                    <button type="submit" disabled={busy} className="press bg-accent text-accent-ink font-bold py-3 rounded-lg uppercase hover:brightness-105 disabled:opacity-50">
                         {busy ? t('common.loading') : t('community.verify')}
                     </button>
                 </form>

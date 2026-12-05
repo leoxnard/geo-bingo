@@ -65,10 +65,10 @@ export default async function HowToPlayPage() {
         <main className="sign-world relative min-h-dvh overflow-hidden bg-grass text-sign-white">
             {/* SKY: back sign and the title as a direction sign. */}
             <section className="bg-gradient-to-b from-sky-top to-sky-horizon px-4 pt-5 pb-14 sm:px-8 sm:pb-20">
-                <Link href="/" className="sign-plate press inline-flex items-center gap-2 bg-sign-blue px-4 py-2.5 text-base font-bold [--plate:var(--color-sign-blue)] hover:brightness-110">
+                <Link href="/" className="sign-plate press inline-flex items-center gap-2 bg-plate px-4 py-2.5 text-base font-bold [--plate:var(--color-plate)] hover:brightness-110">
                     <SignArrow rotate={-90} className="h-5 w-5" /> GeoBingBong
                 </Link>
-                <div className="sign-plate mx-auto mt-8 max-w-3xl bg-sign-blue px-7 py-8 [--plate:var(--color-sign-blue)] sm:mt-12 sm:px-12 sm:py-11">
+                <div className="sign-plate mx-auto mt-8 max-w-3xl bg-plate px-7 py-8 [--plate:var(--color-plate)] sm:mt-12 sm:px-12 sm:py-11">
                     <h1 className="text-4xl leading-none font-black tracking-[-0.02em] sm:text-6xl">{t('landing.howTitle')}</h1>
                     <p className="mt-5 max-w-[60ch] text-base leading-relaxed font-medium sm:text-lg">{t('landing.aboutText')}</p>
                 </div>
@@ -83,7 +83,7 @@ export default async function HowToPlayPage() {
                 <ol className="relative mx-auto flex max-w-6xl flex-col gap-14 pl-16 md:gap-24 md:pl-0">
                     {steps.map((step, i) => (
                         <li key={i} className={`flex flex-col gap-5 md:items-center md:gap-36 ${i % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-                            <div className="sign-plate bg-sign-blue px-6 py-6 [--plate:var(--color-sign-blue)] md:flex-1 sm:px-8 sm:py-7">
+                            <div className="sign-plate bg-plate px-6 py-6 [--plate:var(--color-plate)] md:flex-1 sm:px-8 sm:py-7">
                                 <div className="flex items-center gap-3">
                                     {/* Exit-number box: the step number, as on a real exit sign. */}
                                     <span className="inline-flex h-9 min-w-11 items-center justify-center rounded-md border-[3px] border-sign-white px-2 text-xl font-black">{i + 1}</span>
@@ -104,14 +104,14 @@ export default async function HowToPlayPage() {
 
             {/* SERVICE BOARD: what the game offers, listed like rest-area services. */}
             <section className="relative px-4 pb-14 sm:px-8 sm:pb-20">
-                <div className="sign-plate relative mx-auto max-w-5xl bg-sign-blue px-6 py-8 [--plate:var(--color-sign-blue)] sm:px-10 sm:py-10">
+                <div className="sign-plate relative mx-auto max-w-5xl bg-plate px-6 py-8 [--plate:var(--color-plate)] sm:px-10 sm:py-10">
                     <h2 className="text-3xl leading-none font-black sm:text-4xl">{t('landing.featuresTitle')}</h2>
                     <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
                         {features.map((feature, i) => {
                             const Icon = feature.icon;
                             return (
                                 <li key={i} className="flex gap-4">
-                                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-sign-white text-sign-blue">
+                                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-sign-white text-plate">
                                         <Icon size={26} aria-hidden />
                                     </span>
                                     <div>
@@ -128,7 +128,7 @@ export default async function HowToPlayPage() {
             {/* END OF THE ROUTE: back on the road, one sign to start a game. */}
             <section className="relative border-t-4 border-sign-white bg-road px-4 py-16 text-center sm:px-8">
                 <p className="mx-auto max-w-xl text-lg font-semibold">{t('home.tagline')}</p>
-                <Link href="/#play" className="press mt-6 inline-flex items-center gap-3 rounded-lg bg-sign-yellow px-8 py-4 text-xl font-black tracking-wide text-[#111] uppercase hover:brightness-105">
+                <Link href="/#play" className="press mt-6 inline-flex items-center gap-3 rounded-lg bg-accent px-8 py-4 text-xl font-black tracking-wide text-accent-ink uppercase hover:brightness-105">
                     {t('home.createGame')} <SignArrow className="h-6 w-6" />
                 </Link>
             </section>

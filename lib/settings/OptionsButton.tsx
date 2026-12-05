@@ -20,7 +20,7 @@ menu is opened — no flash of an empty account row.
 ================================================================================
 */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import Link from 'next/link';
 import { FaCog, FaUserCircle } from 'react-icons/fa';
@@ -32,12 +32,27 @@ import { FEATURES } from '@/lib/featureFlags';
 import { useT } from '@/lib/i18n/I18nProvider';
 import { LOCALE_CODES, LOCALES } from '@/lib/i18n/locales';
 import { useSettings } from '@/lib/settings/SettingsProvider';
+import { applyTheme, isTheme, Theme, THEME_CODES, THEMES } from '@/lib/theme';
+
+function subscribeTheme(onChange: () => void) {
+    const observer = new MutationObserver(onChange);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
+}
 
 export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1000]', onRenamed }: { className?: string; onRenamed?: () => void }) {
     const { t, locale, setLocale } = useT();
     const { settings, setSetting } = useSettings();
     const { user } = useUser();
     const [open, setOpen] = useState(false);
+    // The theme lives on <html data-theme> (server-rendered from the cookie);
+    // subscribe to that attribute instead of mirroring it in state.
+    const currentTheme = useSyncExternalStore(
+        subscribeTheme,
+        () => document.documentElement.dataset.theme ?? null,
+        () => null,
+    );
+    const theme = isTheme(currentTheme) ? currentTheme : null;
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -49,6 +64,8 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
         return () => document.removeEventListener('mousedown', onClick);
     }, [open]);
 
+    const handleThemeChange = (code: Theme) => applyTheme(code);
+
     const volumePct = Math.round(settings.volume * 100);
 
     return (
@@ -57,7 +74,7 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
             <GameInvitesButton />
 
             <div ref={ref} className="relative">
-                <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="dialog" aria-expanded={open} aria-label={t('options.title')} className="rounded-lg p-2 text-sign-white/85 transition-colors hover:bg-sign-white hover:text-sign-blue">
+                <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="dialog" aria-expanded={open} aria-label={t('options.title')} className="rounded-lg p-2 text-sign-white/85 transition-colors hover:bg-sign-white hover:text-plate">
                     <FaCog size={18} />
                 </button>
 
@@ -69,7 +86,7 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
                     player profiles are switched off. */}
                     <div className="mb-4">
                         {FEATURES.playerProfiles ? (
-                            <Link href="/account" onClick={() => setOpen(false)} className="press inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
+                            <Link href="/account" onClick={() => setOpen(false)} className="press inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-plate">
                                 <FaUserCircle /> {user ? displayNameFor(user) : t('community.signIn')}
                             </Link>
                         ) : (
@@ -84,9 +101,23 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
                             const item = LOCALES[code];
                             const selected = code === locale;
                             return (
-                                <button key={code} type="button" aria-pressed={selected} onClick={() => setLocale(code)} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors ${selected ? 'bg-sign-white font-bold text-sign-blue' : 'text-sign-white hover:bg-sign-white/15'}`}>
+                                <button key={code} type="button" aria-pressed={selected} onClick={() => setLocale(code)} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors ${selected ? 'bg-sign-white font-bold text-plate' : 'text-sign-white hover:bg-sign-white/15'}`}>
                                     <span className="text-base leading-none">{item.flag}</span>
                                     <span>{item.label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Country of the road signs (lib/theme.ts) */}
+                    <p className="mb-1.5 text-xs font-bold uppercase text-sign-white/85">{t('options.design')}</p>
+                    <div className="mb-4 grid grid-cols-2 gap-1">
+                        {THEME_CODES.map((code) => {
+                            const selected = code === theme;
+                            return (
+                                <button key={code} type="button" aria-pressed={selected} onClick={() => handleThemeChange(code)} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors ${selected ? 'bg-sign-white font-bold text-plate' : 'text-sign-white hover:bg-sign-white/15'}`}>
+                                    <span className="text-base leading-none">{THEMES[code].flag}</span>
+                                    <span>{t(`theme.${code}`)}</span>
                                 </button>
                             );
                         })}
@@ -97,7 +128,7 @@ export default function OptionsButton({ className = 'absolute top-3 right-3 z-[1
                         <span>{t('options.volume')}</span>
                         <span>{volumePct}%</span>
                     </label>
-                    <input id="options-volume" type="range" min={0} max={100} value={volumePct} onChange={(e) => setSetting('volume', Number(e.target.value) / 100)} className="w-full accent-sign-yellow" />
+                    <input id="options-volume" type="range" min={0} max={100} value={volumePct} onChange={(e) => setSetting('volume', Number(e.target.value) / 100)} className="w-full accent-accent" />
                 </div>
             </div>
         </div>

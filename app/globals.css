@@ -1,14 +1,23 @@
 @import 'tailwindcss';
 
 @theme {
-    /* Road-sign world. Green plates carry navigation, yellow is reserved for the
-       one primary action on a screen, blue plates carry explanation. */
+    /* Road-sign world. The values below are the German theme (default); every
+       country theme further down overrides plate, accent, font and corner tokens
+       on html[data-theme], so components only ever name the roles. plate = the
+       direction-sign colour, accent = the one primary action per screen. */
     --color-sign-green: #0f5c3a;
     --color-sign-green-deep: #0b4a2f;
     --color-sign-white: #f2f1ec;
-    --color-sign-yellow: #f5b800;
-    --color-sign-blue: #1d5fae;
-    --color-sign-blue-deep: #154a8a;
+    --color-accent: #f5b800;
+    --color-accent-ink: #111111;
+    --color-plate: #1d5fae;
+    --color-plate-deep: #154a8a;
+    --color-plate-panel: #1b569f;
+    --color-plate-dark: #133f78;
+    --color-plate-well: #123a6d;
+    --color-lane-left: #f2f1ec;
+    --color-lane-right: #f2f1ec;
+    --color-lane-dash: #f2f1ec;
     --color-sky-top: #a9b8c7;
     --color-sky-horizon: #e3e7ea;
     --color-road: #5c5f64;
@@ -40,6 +49,65 @@
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --font-mono: var(--font-geist-mono);
+    --plate-radius: 14px;
+    --plate-line-width: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Country themes (lib/theme.ts). Each one swaps the signage of a real road
+   system: plate colour, the action colour, lettering, corner radius and the
+   carriageway markings on the landing scene. Germany is the :root default.
+--------------------------------------------------------------------------- */
+html[data-theme='us'] {
+    /* Interstate guide signs: MUTCD green, white border, Highway Gothic
+       (Overpass descends from it), warning-sign yellow, yellow left edge line. */
+    --color-plate: #0b6b47;
+    --color-plate-deep: #07563a;
+    --color-plate-panel: #0a6443;
+    --color-plate-dark: #074d33;
+    --color-plate-well: #06452e;
+    --color-accent: #ffcc00;
+    --color-accent-ink: #111111;
+    --color-lane-left: #f2c200;
+    --radius-lg: 0.6rem;
+    --radius-xl: 1rem;
+    --plate-radius: 18px;
+}
+html[data-theme='uk'] {
+    /* Motorway signs: deep motorway blue with a broad white border and tight
+       corners, Transport-like lettering, and the primary-route green with
+       yellow lettering for the one action. */
+    --color-plate: #0b4ea2;
+    --color-plate-deep: #083d80;
+    --color-plate-panel: #0a4b9b;
+    --color-plate-dark: #083a78;
+    --color-plate-well: #07336a;
+    --color-accent: #00703c;
+    --color-accent-ink: #ffd500;
+    --font-sans: var(--font-figtree), Arial, sans-serif;
+    --radius-md: 0.25rem;
+    --radius-lg: 0.3rem;
+    --radius-xl: 0.4rem;
+    --radius-2xl: 0.5rem;
+    --plate-radius: 6px;
+    --plate-line-width: 3px;
+}
+html[data-theme='jp'] {
+    /* Expressway guide signs: bright expressway green, strongly rounded
+       corners, rounded gothic lettering, and the red of the stop triangle for
+       the one action. */
+    --color-plate: #0f7d55;
+    --color-plate-deep: #0a6343;
+    --color-plate-panel: #0e7650;
+    --color-plate-dark: #0a5c3e;
+    --color-plate-well: #095437;
+    --color-accent: #d7261e;
+    --color-accent-ink: #ffffff;
+    --font-sans: var(--font-mplus-rounded), Arial, sans-serif;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1.25rem;
+    --radius-2xl: 1.5rem;
+    --plate-radius: 24px;
 }
 
 /* Always reserve the scrollbar gutter so layout width is identical whether or
@@ -53,13 +121,13 @@ html {
 body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-overpass), Arial, sans-serif;
+    font-family: var(--font-sans);
 }
 
 /* Road-sign plate (set --plate to the plate colour, --plate-line to the border line): a flat enamel sign with a reflective white border inset
    from the edge, the way real direction signs are built. */
 .sign-plate {
-    border-radius: 14px;
+    border-radius: var(--plate-radius);
     box-shadow:
         inset 0 0 0 4px var(--plate, var(--color-sign-green)),
         inset 0 0 0 7px var(--plate-line, var(--color-sign-white)),
@@ -67,15 +135,15 @@ body {
 }
 .sign-plate:focus-visible,
 .sign-world :focus-visible {
-    outline: 3px solid var(--color-sign-yellow);
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
 }
 .sign-world ::selection {
-    background: var(--color-sign-yellow);
-    color: #111;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
 }
 .sign-world {
-    caret-color: var(--color-sign-yellow);
+    caret-color: var(--color-accent);
 }
 /* Sign-world pages paint edge to edge: the reserved scrollbar gutter would show
    the legacy slate body background as a strip down the right edge. */
@@ -175,23 +243,23 @@ html:has(.sign-world) {
 .glass {
     /* Legacy class name, sign-world material: a blue enamel plate with a
        reflective white line, the panel of every app screen. */
-    background: #1b569f;
+    background: var(--color-plate-panel);
     border: 0;
     box-shadow:
-        inset 0 0 0 2px rgba(242, 241, 236, 0.9),
+        inset 0 0 0 var(--plate-line-width) rgba(242, 241, 236, 0.9),
         0 14px 28px -16px rgba(0, 0, 0, 0.6);
 }
 .glass-dark {
     /* Menus, popovers and overlays: the deeper plate blue. */
-    background: #133f78;
+    background: var(--color-plate-dark);
     border: 0;
     box-shadow:
-        inset 0 0 0 2px rgba(242, 241, 236, 0.85),
+        inset 0 0 0 var(--plate-line-width) rgba(242, 241, 236, 0.85),
         0 16px 32px -12px rgba(0, 0, 0, 0.6);
 }
 .glass-inset {
     /* Wells for inputs and grouped controls, sunk into a plate. */
-    background: #123a6d;
+    background: var(--color-plate-well);
     border: 0;
     box-shadow: inset 0 0 0 1.5px rgba(242, 241, 236, 0.45);
 }

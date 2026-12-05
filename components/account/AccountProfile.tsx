@@ -203,7 +203,7 @@ export default function AccountProfile() {
         <main className="sign-world relative min-h-dvh overflow-hidden bg-slate-950 px-4 py-8 text-sign-white">
             <OptionsButton />
             <div className="relative mx-auto flex w-full max-w-2xl flex-col gap-6">
-                <Link href="/" className="sign-plate press inline-flex w-fit items-center gap-2 bg-sign-blue px-4 py-2.5 text-base font-bold [--plate:var(--color-sign-blue)] hover:brightness-110">
+                <Link href="/" className="sign-plate press inline-flex w-fit items-center gap-2 bg-plate px-4 py-2.5 text-base font-bold [--plate:var(--color-plate)] hover:brightness-110">
                     <SignArrow rotate={-90} className="h-5 w-5" /> {t('account.backHome')}
                 </Link>
 
@@ -221,7 +221,7 @@ export default function AccountProfile() {
                         {/* Identity + account management (name edit, sign out, delete) */}
                         <header className="flex flex-col gap-4 glass rounded-xl p-6">
                             <div className="flex items-center gap-4">
-                                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sign-white text-2xl font-black uppercase text-sign-blue">{displayNameFor(user).charAt(0)}</div>
+                                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sign-white text-2xl font-black uppercase text-plate">{displayNameFor(user).charAt(0)}</div>
                                 <div className="min-w-0 flex-1">
                                     <h1 className="truncate text-2xl font-black text-sign-white">{displayNameFor(user)}</h1>
                                     {user.email && <p className="truncate text-sm text-slate-300">{user.email}</p>}
@@ -231,12 +231,12 @@ export default function AccountProfile() {
                             {renaming ? (
                                 <div className="flex flex-col gap-2">
                                     <p className="text-xs text-slate-300">{t('account.usernameHelp')}</p>
-                                    <input autoFocus type="text" maxLength={40} value={nameInput} onChange={(e) => setNameInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveRename()} className="w-full rounded-lg glass-inset p-3 text-sign-white outline-none focus:shadow-[inset_0_0_0_2px_var(--color-sign-yellow)]" />
+                                    <input autoFocus type="text" maxLength={40} value={nameInput} onChange={(e) => setNameInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveRename()} className="w-full rounded-lg glass-inset p-3 text-sign-white outline-none focus:shadow-[inset_0_0_0_2px_var(--color-accent)]" />
                                     <div className="flex justify-end gap-2">
-                                        <button type="button" onClick={() => setRenaming(false)} disabled={busy} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
+                                        <button type="button" onClick={() => setRenaming(false)} disabled={busy} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate disabled:opacity-50">
                                             {t('common.cancel')}
                                         </button>
-                                        <button type="button" onClick={saveRename} disabled={!nameInput.trim() || busy} className="press rounded-lg bg-sign-yellow text-[#111] hover:brightness-105 px-4 py-2 text-sm font-bold uppercase disabled:opacity-50">
+                                        <button type="button" onClick={saveRename} disabled={!nameInput.trim() || busy} className="press rounded-lg bg-accent text-accent-ink hover:brightness-105 px-4 py-2 text-sm font-bold uppercase disabled:opacity-50">
                                             {busy ? t('common.loading') : t('community.rename')}
                                         </button>
                                     </div>
@@ -246,7 +246,7 @@ export default function AccountProfile() {
                                     <h2 className="font-black text-red-300">{t('community.deleteAccountTitle')}</h2>
                                     <p className="text-sm text-slate-300">{t('community.deleteAccountWarning')}</p>
                                     <div className="flex justify-end gap-2">
-                                        <button type="button" onClick={() => setDeleting(false)} disabled={busy} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue disabled:opacity-50">
+                                        <button type="button" onClick={() => setDeleting(false)} disabled={busy} className="rounded-lg px-4 py-2 text-sm font-bold uppercase border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate disabled:opacity-50">
                                             {t('common.cancel')}
                                         </button>
                                         <button type="button" onClick={confirmDelete} disabled={busy} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold uppercase text-sign-white hover:bg-red-500 disabled:opacity-50">
@@ -257,11 +257,11 @@ export default function AccountProfile() {
                             ) : (
                                 <div className="flex flex-wrap items-center gap-2">
                                     {twitchLogin === null && (
-                                        <button type="button" onClick={openRename} className="inline-flex items-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
+                                        <button type="button" onClick={openRename} className="inline-flex items-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-plate">
                                             <FaPen size={12} /> {t('account.changeUsername')}
                                         </button>
                                     )}
-                                    <button type="button" onClick={signOut} className="inline-flex items-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-blue">
+                                    <button type="button" onClick={signOut} className="inline-flex items-center gap-2 rounded-lg border-2 border-sign-white px-4 py-2 text-sm font-bold text-sign-white transition-colors hover:bg-sign-white hover:text-plate">
                                         <FaSignOutAlt size={12} /> {t('community.signOut')}
                                     </button>
                                     <button type="button" onClick={() => setDeleting(true)} className="ml-auto text-xs font-bold text-red-300 transition-colors hover:text-red-200">
@@ -358,7 +358,7 @@ function GameRow({ g }: { g: GameHistoryEntry }) {
 
     return (
         <li className="flex items-center gap-3 rounded-lg glass-inset p-3">
-            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-sm font-black ${g.won ? 'bg-sign-white text-sign-blue' : 'border-2 border-sign-white/60 text-sign-white'}`}>{g.won ? <FaCrown size={13} /> : `#${g.placement ?? '?'}`}</div>
+            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-sm font-black ${g.won ? 'bg-sign-white text-plate' : 'border-2 border-sign-white/60 text-sign-white'}`}>{g.won ? <FaCrown size={13} /> : `#${g.placement ?? '?'}`}</div>
             <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-sign-white">
                     {modeLabel}

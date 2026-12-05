@@ -213,9 +213,9 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                 <div className={`min-w-[8px] h-2 rounded-full animate-pulse ${props.onlinePlayers.includes(p.id) ? 'bg-green-500' : 'bg-orange-500'}`} />
                 <div className="flex-1 min-w-0 flex items-center gap-2">
                     {p.id === props.playerId && isEditingSelfName ? (
-                        <input title={t('sidebar.rename')} ref={selfNameInputRef} value={selfNameInput} onChange={(e) => setSelfNameInput(e.target.value)} onBlur={saveSelfName} onKeyDown={(e) => e.key === 'Enter' && saveSelfName()} className="flex-1 bg-transparent border-b border-sign-yellow outline-none text-sign-white" autoFocus />
+                        <input title={t('sidebar.rename')} ref={selfNameInputRef} value={selfNameInput} onChange={(e) => setSelfNameInput(e.target.value)} onBlur={saveSelfName} onKeyDown={(e) => e.key === 'Enter' && saveSelfName()} className="flex-1 bg-transparent border-b border-accent outline-none text-sign-white" autoFocus />
                     ) : (
-                        <span className={`flex-1 truncate ${p.id === props.playerId ? 'text-sign-yellow font-bold' : 'text-sign-white'}`}>
+                        <span className={`flex-1 truncate ${p.id === props.playerId ? 'text-accent font-bold' : 'text-sign-white'}`}>
                             {p.name} {p.id === props.gameHostId ? `(${t('common.host')})` : ''}
                         </span>
                     )}
@@ -237,10 +237,10 @@ export default function LobbySidebar(props: LobbySidebarProps) {
 
             {props.isHost && p.id !== props.playerId && (
                 <div className="flex gap-2 w-full mt-1 border-t border-white/10 pt-2">
-                    <button type="button" onClick={() => props.makeHost(p.id)} className="press text-[10px] font-bold flex-[2] border border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue py-1 rounded transition-colors">
+                    <button type="button" onClick={() => props.makeHost(p.id)} className="press text-[10px] font-bold flex-[2] border border-sign-white text-sign-white hover:bg-sign-white hover:text-plate py-1 rounded transition-colors">
                         {t('sidebar.makeHost')}
                     </button>
-                    <button type="button" onClick={() => props.kickPlayer(p.id)} className="press text-[10px] font-bold flex-1 border border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue py-1 rounded transition-colors">
+                    <button type="button" onClick={() => props.kickPlayer(p.id)} className="press text-[10px] font-bold flex-1 border border-sign-white text-sign-white hover:bg-sign-white hover:text-plate py-1 rounded transition-colors">
                         {t('sidebar.kick')}
                     </button>
                     <button type="button" onClick={() => props.banPlayer(p.id)} className="press text-[10px] font-bold flex-1 bg-red-600 text-white hover:bg-red-500 py-1 rounded transition-colors">
@@ -265,7 +265,7 @@ export default function LobbySidebar(props: LobbySidebarProps) {
             {/* Your category language — the one setting a guest controls, so it
                 sits up top with an accent until chosen. */}
             {props.translateCategories && !props.isHost && (
-                <div className={`p-5 rounded-xl h-fit transition-all ${iHaveSetLanguage ? 'glass' : 'glass outline outline-4 outline-sign-yellow'}`}>
+                <div className={`p-5 rounded-xl h-fit transition-all ${iHaveSetLanguage ? 'glass' : 'glass outline outline-4 outline-accent'}`}>
                     <h2 className="flex items-center gap-2 text-lg font-black tracking-[-0.02em] text-sign-white mb-1">{iHaveSetLanguage ? t('sidebar.myCategoryLanguage') : t('sidebar.chooseLanguagePrompt')}</h2>
                     <p className="text-xs text-sign-white/85 mb-4">{t('sidebar.chooseLanguageHint')}</p>
                     <Selection position="clean" stacked title={t('sidebar.myCategoryLanguage')} value={iHaveSetLanguage ? props.displayLocale : '__none__'} onChange={(v) => v !== '__none__' && props.onDisplayLocaleChange(v as Locale)} options={[...(iHaveSetLanguage ? [] : [{ label: t('sidebar.selectLanguagePlaceholder'), value: '__none__' }]), ...LOCALE_CODES.map((code) => ({ label: LOCALES[code].label, value: code }))]} />
@@ -316,7 +316,7 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                             <button onClick={handleRandomizeTeams} className="glass press p-2 text-sign-white/85 hover:text-sign-white rounded-lg transition" title={t('sidebar.randomizeTeams')}>
                                 <FaRandom />
                             </button>
-                            <button onClick={() => setTeamCount(Math.min(displayTeamCount + 1, darkTeamColors.length))} disabled={displayTeamCount >= darkTeamColors.length} className={`p-2 rounded-lg transition ${displayTeamCount >= darkTeamColors.length ? 'glass-inset text-sign-white/50 cursor-not-allowed' : 'press bg-sign-white text-sign-blue hover:brightness-95'}`} title={t('sidebar.addTeam')}>
+                            <button onClick={() => setTeamCount(Math.min(displayTeamCount + 1, darkTeamColors.length))} disabled={displayTeamCount >= darkTeamColors.length} className={`p-2 rounded-lg transition ${displayTeamCount >= darkTeamColors.length ? 'glass-inset text-sign-white/50 cursor-not-allowed' : 'press bg-sign-white text-plate hover:brightness-95'}`} title={t('sidebar.addTeam')}>
                                 <FaPlus />
                             </button>
                         </div>
@@ -360,11 +360,11 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                         const startDisabled = noCategories || props.isGenerating || waitingForLanguages;
                         return (
                             <>
-                                <button type="button" onClick={props.handleStartGame} disabled={startDisabled} className={`w-full py-4 rounded-lg text-lg font-black uppercase tracking-wide mt-8 ${startDisabled ? 'glass-inset text-sign-white/60 cursor-not-allowed' : 'press bg-sign-yellow text-[#111] hover:brightness-105'}`}>
+                                <button type="button" onClick={props.handleStartGame} disabled={startDisabled} className={`w-full py-4 rounded-lg text-lg font-black uppercase tracking-wide mt-8 ${startDisabled ? 'glass-inset text-sign-white/60 cursor-not-allowed' : 'press bg-accent text-accent-ink hover:brightness-105'}`}>
                                     {props.isGenerating ? t('common.generating') : t('sidebar.startGame')}
                                 </button>
                                 {waitingForLanguages && !props.isGenerating && (
-                                    <p className="mt-2 text-xs text-sign-yellow text-center">
+                                    <p className="mt-2 text-xs text-accent text-center">
                                         {t('sidebar.waitingForLanguages')}
                                         <span className="block text-sign-white/85">{pendingLanguagePlayers.map((p) => p.name).join(', ')}</span>
                                     </p>
@@ -376,7 +376,7 @@ export default function LobbySidebar(props: LobbySidebarProps) {
                     <div className="glass-inset w-full text-sign-white/85 text-center py-4 rounded-lg font-bold mt-8">{props.isGenerating ? t('common.generating') : t('common.waitingForHost')}</div>
                 )}
 
-                <button type="button" onClick={props.handleLeaveLobby} className="press w-full py-3 rounded-lg border-2 border-sign-white font-bold mt-3 text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors">
+                <button type="button" onClick={props.handleLeaveLobby} className="press w-full py-3 rounded-lg border-2 border-sign-white font-bold mt-3 text-sign-white hover:bg-sign-white hover:text-plate transition-colors">
                     {t('sidebar.leaveLobby')}
                 </button>
             </div>
@@ -387,7 +387,7 @@ export default function LobbySidebar(props: LobbySidebarProps) {
 
                 <div className="flex flex-col gap-5">
                     {props.isHost && (
-                        <button type="button" onClick={props.onPresetClick} className="press w-full py-2.5 rounded-lg font-bold border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-sign-blue transition-colors">
+                        <button type="button" onClick={props.onPresetClick} className="press w-full py-2.5 rounded-lg font-bold border-2 border-sign-white text-sign-white hover:bg-sign-white hover:text-plate transition-colors">
                             {t('community.browseTitle')}
                         </button>
                     )}
