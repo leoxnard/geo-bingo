@@ -2,12 +2,16 @@
 ================================================================================
 AI VERIFY UTILITY
 ================================================================================
-Verifies player submissions against their category using Gemini multimodal API.
-Each submission's Street View image is fetched + sent to Gemini in parallel.
+Verifies player submissions against their category. Each submission's Street
+View image is fetched and sent to Jev (/api/verify, a probability, no reason
+text) first; if Jev is unavailable or fails, Gemini's multimodal API (YES/NO
+plus a one-sentence reason) judges it instead.
 Caches verdicts via a hash of (lat,lng,heading,pitch,zoom) so unchanged
 submissions are not re-verified on subsequent runs.
 ================================================================================
 */
+
+import { JEV_ACCEPT } from '@/lib/aiModels';
 
 import { fovForZoom } from './Functions';
 import { callGemini, withModelFallback } from './geminiClient';
@@ -128,6 +132,23 @@ export async function verifySingleView(view: ViewToVerify, mapsKey: string): Pro
     const imageUrl = `https://maps.googleapis.com/maps/api/streetview?size=640x640&${locationParam}&heading=${safeHeading}&pitch=${view.pitch}&fov=${fovForZoom(view.zoom)}&key=${mapsKey}`;
 
     const [{ mime, data }, location] = await Promise.all([fetchImageAsBase64(imageUrl), reverseGeocodeCoarse(view.lat, view.lng, mapsKey)]);
+
+    // Jev first: faster and cheaper. Any failure (no key, HTTP error, timeout)
+    // falls through to the Gemini check below.
+    try {
+        const res = await fetch('/api/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ category: view.category, location, image: { mime, data } }),
+        });
+        if (res.ok) {
+            const { p } = (await res.json()) as { p: number };
+            return { passed: p >= JEV_ACCEPT, reason: '' };
+        }
+        console.warn(`[aiVerify] Jev HTTP ${res.status} for "${view.category}", falling back to Gemini`);
+    } catch (err) {
+        console.warn('[aiVerify] Jev failed, falling back to Gemini:', err);
+    }
 
     const locationLine = location ? `\nFor context, this Street View location is in: ${location}. Use this only as a soft plausibility hint (e.g. for region-specific categories) — judge primarily by what is actually visible, and do not approve something that isn't clearly shown just because the location fits.\n` : '';
 

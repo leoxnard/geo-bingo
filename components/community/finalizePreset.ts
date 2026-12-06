@@ -2,23 +2,23 @@
 ================================================================================
 PRESET FINALIZE (icon + language + translations)
 ================================================================================
-Replaces the manual emoji picker. On publish we ask Gemini (one request) to:
+Replaces the manual emoji picker. On publish we ask a free AI model (one request, /api/ai) to:
   * pick a single emoji that represents the whole preset, and
   * detect the ISO 639-1 language the categories are written in.
 Then DeepL (/api/translate) translates the category names into every app
 language so an imported game can display them in any single board language.
 
-Everything degrades gracefully: a failed Gemini call yields an empty icon (the
+Everything degrades gracefully: a failed AI call yields an empty icon (the
 caller keeps the existing/fallback emoji) and a failed/partial DeepL call is
 back-filled with the original names, so publishing never blocks on the AI.
 ================================================================================
 */
 
-import { callGemini, withModelFallback } from '@/components/utils/geminiClient';
+import { generateText } from '@/components/utils/aiClient';
 import { LOCALE_CODES } from '@/lib/i18n/locales';
 
 export interface FinalizeResult {
-    /** Gemini-picked emoji, or '' when the call failed (caller supplies a fallback). */
+    /** AI-picked emoji, or '' when the call failed (caller supplies a fallback). */
     icon: string;
     /** Detected ISO 639-1 language code of the categories (best-effort, may be ''). */
     language: string;
@@ -73,7 +73,7 @@ function extractJson(text: string): string {
 export async function finalizePreset(input: { name: string; description: string; categoryNames: string[]; categoryHints?: string[] }): Promise<FinalizeResult> {
     const { name, description, categoryNames, categoryHints = [] } = input;
 
-    // 1) Gemini — one request for both the emoji and the source language.
+    // 1) AI — one request for both the emoji and the source language.
     let icon = '';
     let language = '';
     try {
@@ -87,16 +87,7 @@ Return ONLY a compact JSON object with exactly these two keys:
 - "language": the ISO 639-1 code (two lowercase letters) of the language the categories are written in.
 Example: {"emoji":"🗼","language":"fr"}`;
 
-        const res = await withModelFallback(async (model) => {
-            const r = await callGemini(model, {
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: { responseMimeType: 'application/json' },
-            });
-            if (!r.ok) throw new Error('gemini request failed');
-            return r;
-        });
-        const data = await res.json();
-        const text: string = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+        const text = await generateText([{ text: prompt }], { json: true });
         const parsed = JSON.parse(extractJson(text)) as { emoji?: unknown; language?: unknown };
         if (typeof parsed.emoji === 'string') icon = parsed.emoji.trim();
         if (typeof parsed.language === 'string') language = parsed.language.trim().toLowerCase();
@@ -105,7 +96,7 @@ Example: {"emoji":"🗼","language":"fr"}`;
     }
 
     // 2) DeepL — translate into every app language, letting DeepL auto-detect the
-    // source per batch. We deliberately do NOT pin Gemini's detected `language`:
+    // source per batch. We deliberately do NOT pin the AI's detected `language`:
     // it's inferred from a prompt that also contains the title, so a title written
     // in a different language than the categories biased it to the wrong code —
     // and a wrong source_lang makes DeepL return the text untranslated (e.g. German

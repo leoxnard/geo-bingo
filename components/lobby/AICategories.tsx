@@ -1,4 +1,4 @@
-import { callGemini, withModelFallback } from '../utils/geminiClient';
+import { generateText } from '../utils/aiClient';
 import { BingoCategory } from '../utils/types';
 
 // The generator picks its own batch size rather than taking a host-set count:
@@ -76,33 +76,10 @@ ${contextBlock}${exclusionBlock}${varietyBlock}
 REQUIRED JSON TEMPLATE (EXACT):
 ["category 1", "category 2", "category 3"]`;
 
-        // Structure validation happens INSIDE the fallback so an empty/broken reply
-        // from a weaker model falls through to the next model instead of failing.
-        const aiText = await withModelFallback(async (model) => {
-            const res = await callGemini(model, {
-                contents: [
-                    {
-                        parts: [
-                            {
-                                text: prompt,
-                            },
-                        ],
-                    },
-                ],
-                generationConfig: { temperature: 1.25 },
-            });
-            if (!res.ok) {
-                const errorBody = await res.json().catch(() => ({}));
-                throw new Error(`Gemini API error with model ${model}: ${errorBody.error?.message || 'Unknown AI error'}`);
-            }
-            const data = await res.json();
-            const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (typeof text !== 'string' || !text.trim()) {
-                console.error('Invalid AI response structure:', data);
-                throw new Error(`Invalid AI response structure from model ${model}`);
-            }
-            return text;
-        });
+        // Model choice and fallback (including "no JSON in the reply") happen in
+        // /api/ai. 1.0 instead of Gemini's old 1.25: several free models drift
+        // into nonsense above 1.
+        const aiText = await generateText([{ text: prompt }], { json: true, temperature: 1 });
 
         let categories: string[];
 

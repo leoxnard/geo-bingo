@@ -11,10 +11,10 @@ Geo BingBong is a multiplayer geolocation game that brings the fun of Bingo into
 - **Preset Voting:** Upvote your favorite community presets (with automatic model-fallback regenerate option for authors) to help others find the best content. Authors can also edit or delete their own presets.
 - **Game Modes:** Choose between classic List mode or Bingo Mode (dynamic 3×3, 4×4, or 5×5 grid sizes).
 - **Team Support:** Play Free-for-All or split into teams.
-- **Dynamic AI Categories:** Powered by the Gemini API, each game generates unique and fun categories with selectable difficulty (easy, default, hard) to keep things fresh.
+- **Dynamic AI Categories:** Powered by free OpenRouter models, each game generates unique and fun categories with selectable difficulty (easy, default, hard) to keep things fresh.
 - **Nearby Place Categories:** Optionally generate categories from real Points of Interest near the game area using the Google Places API, so every game reflects its actual surroundings.
-- **Nearby Street View Categories:** Gemini's vision API scans random Street View panoramas inside the game area and derives categories directly from what's visible on the streets.
-- **AI Submission Verification:** Optionally have Gemini vision-check captures against their category, automatically ending the round once every tile passes.
+- **Nearby Street View Categories:** AI vision (Gemini free tier, with DeepSeek and free models as fallback) scans random Street View panoramas inside the game area and derives categories directly from what's visible on the streets.
+- **AI Submission Verification:** Optionally have AI (Jev, with Gemini as fallback) vision-check captures against their category, automatically ending the round once every tile passes.
 - **Map Areas:** Hosts can create allow and disallow regions on the map to guide players to specific areas or landmarks.
 - **Custom Settings:** Hosts can customize game duration (up to 60 minutes), category exclusivity (first-finder or shared), win conditions, and more.
 - **Snapshot Memory:** Bingo tiles update with the Street View snapshot of your exact camera position, zoom, and angle once you find a category.
@@ -26,7 +26,7 @@ Geo BingBong is a multiplayer geolocation game that brings the fun of Bingo into
 
 - **Framework:** [Next.js](https://nextjs.org/) 16.2 (App Router, webpack)
 - **Backend & Database:** [Supabase](https://supabase.com/) (PostgreSQL, Realtime Channels, pg_cron)
-- **AI:** [Gemini API](https://ai.google.dev/gemini) for generating dynamic categories, verifying submissions, and translating challenge labels (with automatic model fallback for rate limit resilience)
+- **AI:** free [OpenRouter](https://openrouter.ai) models for generating categories and translating challenge labels (server-side fallback chain), Jev on OpenRouter for verifying submissions, and the [Gemini API](https://ai.google.dev/gemini) as verification fallback
 - **Maps:** `@react-google-maps/api` & Google Maps APIs (JavaScript API, Street View Static API, Places API)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4
 - **Deployment:** self-hosted via [Coolify](https://coolify.io/) (Docker + Traefik), delivered through a Cloudflare Tunnel
@@ -63,19 +63,22 @@ NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
 
-# Server-side only (no NEXT_PUBLIC_ prefix) — proxied via /api/gemini so the key
-# never reaches the browser. Restrict the Maps key by HTTP referrer in Google Cloud.
+# Server-side only (no NEXT_PUBLIC_ prefix) — proxied via /api/ai, /api/verify and
+# /api/gemini so no key reaches the browser. Restrict the Maps key by HTTP referrer.
 #
-# Gemini keys: a single GEMINI_API_KEY works for everything. To shield verification
-# from the free tier's per-minute limit, optionally set two keys — a free-tier key
-# for category generation and a paid-tier key for the verification bursts. Each tier
-# falls back to GEMINI_API_KEY if its specific key is unset.
-GEMINI_API_KEY=your_gemini_api_key
-# GEMINI_API_KEY_FREE=your_free_tier_key   # used for AI category generation
-# GEMINI_API_KEY_PAID=your_paid_tier_key   # used for submission verification
+# OpenRouter: the free key serves all text generation from free models only. Give it
+# a $0 credit limit on OpenRouter so it can never spend money. The paid key runs Jev
+# for submission verification and DeepSeek as image fallback. Both fall back to OPENROUTER_API_KEY.
+OPENROUTER_API_KEY_FREE=your_openrouter_key_with_0_dollar_limit
+# OPENROUTER_API_KEY_PAID=your_openrouter_key   # Jev verification
+#
+# Optional Gemini key (free tier is enough): first model for Street View image
+# categories and verification fallback when Jev fails.
+# GEMINI_API_KEY=your_gemini_api_key
+# GEMINI_API_KEY_PAID=your_paid_tier_key   # verification fallback only
 
 # Optional — used by /api/translate to translate daily challenge category names via
-# DeepL as a fallback when Gemini translation is unavailable.
+# DeepL as a fallback when AI translation is unavailable.
 # DEEPL_API_KEY=your_deepl_api_key
 
 # Optional — which deployment this is: 'production', 'preview' or unset for local

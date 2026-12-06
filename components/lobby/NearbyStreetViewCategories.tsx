@@ -16,7 +16,7 @@ two runs on the same spot don't produce the same board.
 ================================================================================
 */
 
-import { callGemini, withModelFallback } from '../utils/geminiClient';
+import { AiPart, generateText } from '../utils/aiClient';
 import { BingoCategory } from '../utils/types';
 import { getPromptForStreetViewCategories } from './prompts/StreetViewPrompts';
 
@@ -154,8 +154,6 @@ export const generateNearbyStreetViewCategories = async (startPos: { lat: number
             throw new Error('Keine Street-View-Bilder in diesem Bereich gefunden. Bitte wähle einen größeren Radius.');
         }
 
-        type GeminiPart = { text: string } | { inlineData: { mimeType: string; data: string } };
-
         const batches: PanoImage[][] = [];
         for (let i = 0; i < validImages.length; i += GEMINI_BATCH_SIZE) {
             batches.push(validImages.slice(i, i + GEMINI_BATCH_SIZE));
@@ -168,46 +166,22 @@ export const generateNearbyStreetViewCategories = async (startPos: { lat: number
 
         const runBatch = async (batch: PanoImage[], quota: number, exclude: string[]): Promise<RawAIItem[]> => {
             const prompt = getPromptForStreetViewCategories(batch.length, difficulty, language, quota, exclude);
-            const parts: GeminiPart[] = [{ text: prompt }];
+            const parts: AiPart[] = [{ text: prompt }];
             batch.forEach((img) => {
                 parts.push({ text: `Bild-ID: ${img.id}` });
-                parts.push({
-                    inlineData: {
-                        mimeType: 'image/jpeg',
-                        data: img.base64,
-                    },
-                });
+                parts.push({ image: { mime: 'image/jpeg', data: img.base64 } });
             });
 
-            return withModelFallback(async (model) => {
-                const res = await callGemini(model, {
-                    contents: [{ parts }],
-                    generationConfig: {
-                        responseMimeType: 'application/json',
-                        temperature: 1.1,
-                    },
-                });
-                if (!res.ok) throw new Error(`Gemini ${model} HTTP ${res.status}`);
-                // Parse and validate INSIDE the fallback so a lazy or truncated reply
-                // from a weaker model falls through to the next model instead of
-                // silently thinning the result.
-                const data = await res.json();
-                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (typeof text !== 'string' || !text.trim()) throw new Error(`Gemini ${model} returned an empty reply`);
-                const parsed = JSON.parse(
-                    text
-                        .replace(/```json/g, '')
-                        .replace(/```/g, '')
-                        .trim(),
-                );
-                if (!Array.isArray(parsed) || parsed.length === 0) throw new Error(`Gemini ${model} returned no usable items`);
-                return parsed as RawAIItem[];
-            });
+            // /api/ai only returns parseable JSON; an empty list still counts as a
+            // failed batch so allSettled drops it.
+            const parsed = JSON.parse(await generateText(parts, { json: true, temperature: 1 }));
+            if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('AI returned no usable items');
+            return parsed as RawAIItem[];
         };
 
         const settled = await Promise.allSettled(batches.map((batch) => runBatch(batch, perBatchQuota, excludeCategories)));
         settled.forEach((r) => {
-            if (r.status === 'rejected') console.error('Street View Gemini batch failed:', r.reason);
+            if (r.status === 'rejected') console.error('Street View AI batch failed:', r.reason);
         });
         const parsedItems = settled.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
 

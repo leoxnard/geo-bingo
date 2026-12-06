@@ -8,8 +8,8 @@ Supports difficulty levels and category filtering for game variety.
 ================================================================================
 */
 
+import { generateText } from '../utils/aiClient';
 import { getGridLocations, getDistance, shuffle } from '../utils/Functions';
-import { callGemini, withModelFallback } from '../utils/geminiClient';
 import { BingoCategory } from '../utils/types';
 import { getPromptForNearbyPlaceCategories } from './prompts/NearbyPlacePrompts';
 
@@ -140,22 +140,7 @@ export const generateNearbyPlaceCategories = async (startPos: { lat: number; lng
 
         const prompt = getPromptForNearbyPlaceCategories(cityCountry, uniquePlacesForLLM, requiredCount, difficulty, language);
 
-        const aiResponse = await withModelFallback(async (model) => {
-            const res = await callGemini(model, {
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: {
-                    responseMimeType: 'application/json',
-                },
-            });
-            if (!res.ok) {
-                const errorBody = await res.json().catch(() => ({}));
-                throw new Error(`Gemini API error with model ${model}: ${errorBody.error?.message || 'Unknown AI error'}`);
-            }
-            return res;
-        });
-
-        const aiData = await aiResponse.json();
-        let aiTextResponse = aiData.candidates[0].content.parts[0].text;
+        let aiTextResponse = await generateText([{ text: prompt }], { json: true });
 
         aiTextResponse = aiTextResponse
             .replace(/```json/g, '')

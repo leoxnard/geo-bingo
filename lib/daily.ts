@@ -10,7 +10,7 @@ auth.uid() / the admin allow-list.
 ================================================================================
 */
 
-import { callGemini, withModelFallback } from '@/components/utils/geminiClient';
+import { generateText } from '@/components/utils/aiClient';
 import type { DailyAdminChallenge, DailyCandidate, DailyChallenge, DailyFind, DailyLeaderboardEntry, DailyRecentChallenge, DailyStats, DailyViewpoint } from '@/components/utils/types';
 
 import { track } from './analytics';
@@ -31,13 +31,13 @@ function extractJsonArray(text: string): string {
     return start >= 0 && end > start ? cleaned.slice(start, end + 1) : cleaned;
 }
 
-// Gemini translates short scavenger-hunt labels into every locale in ONE
+// A free AI model translates short scavenger-hunt labels into every locale in ONE
 // context-aware call. Unlike DeepL's per-target auto-detect — which echoes
 // compounds it can't translate ("Bauzaun") and drifts to different senses per
-// language for ambiguous words ("Weg" → en "Gone" but fr "Route") — Gemini picks
+// language for ambiguous words ("Weg" → en "Gone" but fr "Route") — the model picks
 // one concrete visual meaning and renders it consistently. Returns null on any
 // failure so the caller can fall back to DeepL.
-async function translateCategoriesViaGemini(texts: string[]): Promise<CategoryTranslations[] | null> {
+async function translateCategoriesViaAi(texts: string[]): Promise<CategoryTranslations[] | null> {
     if (texts.length === 0) return [];
     const prompt = `You translate short category labels for a Google Street View visual scavenger-hunt game.
 Each label names something a player must SPOT in Street View — a physical object, vehicle, building, sign, terrain feature, etc. Labels may be written in any language.
@@ -55,20 +55,7 @@ ${JSON.stringify(texts)}
 Return ONLY a JSON array with one object per label, in the same order, each object having exactly these keys: ${LOCALE_CODES.map((c) => `"${c}"`).join(', ')}.`;
 
     try {
-        const res = await withModelFallback(async (model) => {
-            const r = await callGemini(
-                model,
-                {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { responseMimeType: 'application/json' },
-                },
-                'free',
-            );
-            if (!r.ok) throw new Error('gemini request failed');
-            return r;
-        }, 'free');
-        const data = await res.json();
-        const text: string = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+        const text = await generateText([{ text: prompt }], { json: true });
         const parsed = JSON.parse(extractJsonArray(text)) as unknown;
         if (!Array.isArray(parsed) || parsed.length !== texts.length) return null;
         return texts.map((tx, i) => {
@@ -108,15 +95,15 @@ async function deeplTranslateInto(slice: string[], out: CategoryTranslations[], 
     }
 }
 
-// Translate each name into every app locale. Gemini is primary (consistent,
-// context-aware); DeepL covers any chunk Gemini couldn't return. Best-effort —
+// Translate each name into every app locale. The AI model is primary (consistent,
+// context-aware); DeepL covers any chunk the AI couldn't return. Best-effort —
 // anything still missing falls back to the original so adding never blocks.
 export async function translateCategories(texts: string[]): Promise<CategoryTranslations[]> {
     const out: CategoryTranslations[] = texts.map((tx) => Object.fromEntries(LOCALE_CODES.map((c) => [c, tx])));
     const CHUNK = 40;
     for (let i = 0; i < texts.length; i += CHUNK) {
         const slice = texts.slice(i, i + CHUNK);
-        const gem = await translateCategoriesViaGemini(slice);
+        const gem = await translateCategoriesViaAi(slice);
         if (gem) {
             slice.forEach((_, j) => (out[i + j] = gem[j]));
             continue;
