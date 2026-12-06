@@ -19,6 +19,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { useAccountName } from '@/components/community/useAccountName';
+import { Birds, HorizonScenery } from '@/components/home/Scenery';
 import { track } from '@/lib/analytics';
 import { FEATURES } from '@/lib/featureFlags';
 import { useT } from '@/lib/i18n/I18nProvider';
@@ -95,14 +96,14 @@ export default function HomeInteractive() {
             {/* Dark gear: the default slate-400 disappears against the light sky. */}
             <OptionsButton className="absolute top-3 right-3 z-[1000] [&>div>button]:text-[#2b2e33]" />
 
-            {/* Overcast sky: a few soft cloud banks, still and low contrast. */}
+            {/* Overcast sky: a few soft cloud banks drifting very slowly, low contrast. */}
             <svg aria-hidden viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full">
                 <defs>
                     <filter id="cloud-soft" x="-20%" y="-50%" width="140%" height="200%">
                         <feGaussianBlur stdDeviation="18" />
                     </filter>
                 </defs>
-                <g filter="url(#cloud-soft)" fill="#f4f6f8">
+                <g filter="url(#cloud-soft)" fill="#f4f6f8" className="cloud-drift">
                     <ellipse cx="180" cy="120" rx="190" ry="38" opacity="0.7" />
                     <ellipse cx="300" cy="150" rx="150" ry="30" opacity="0.55" />
                     <ellipse cx="1150" cy="90" rx="230" ry="42" opacity="0.65" />
@@ -111,6 +112,8 @@ export default function HomeInteractive() {
                     <ellipse cx="200" cy="470" rx="260" ry="30" opacity="0.45" />
                 </g>
             </svg>
+            <Birds />
+            <HorizonScenery />
 
             {/* Gantry over the motorway: galvanised beam and posts behind one blue
                 direction sign. The section ends at the horizon; the posts reach past it

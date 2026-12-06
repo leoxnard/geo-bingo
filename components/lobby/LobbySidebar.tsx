@@ -210,7 +210,7 @@ export default function LobbySidebar(props: LobbySidebarProps) {
     const renderPlayerItem = (p: Player) => (
         <li key={p.id} draggable onDragStart={(e) => handleDragStart(e, p.id)} className="glass-inset flex flex-col gap-2 p-3 rounded-lg cursor-grab active:cursor-grabbing transition-all hover:brightness-125">
             <div className="flex items-center gap-3">
-                <div className={`min-w-[8px] h-2 rounded-full animate-pulse ${props.onlinePlayers.includes(p.id) ? 'bg-green-500' : 'bg-orange-500'}`} />
+                <div className={`min-w-[8px] h-2 rounded-full ${props.onlinePlayers.includes(p.id) ? 'bg-green-500' : 'bg-orange-500'}`} />
                 <div className="flex-1 min-w-0 flex items-center gap-2">
                     {p.id === props.playerId && isEditingSelfName ? (
                         <input title={t('sidebar.rename')} ref={selfNameInputRef} value={selfNameInput} onChange={(e) => setSelfNameInput(e.target.value)} onBlur={saveSelfName} onKeyDown={(e) => e.key === 'Enter' && saveSelfName()} className="flex-1 bg-transparent border-b border-accent outline-none text-sign-white" autoFocus />

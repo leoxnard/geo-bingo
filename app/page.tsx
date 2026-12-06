@@ -14,6 +14,7 @@ paint. The how-to-play / features content lives on its own indexable page at
 import type { Metadata } from 'next';
 
 import HomeInteractive from '@/components/home/HomeInteractive';
+import { RoadsideScenery } from '@/components/home/Scenery';
 import { getServerLocale } from '@/lib/i18n/getServerLocale';
 import { translate } from '@/lib/i18n/translate';
 
@@ -69,9 +70,9 @@ export default async function Home() {
                 <svg aria-hidden viewBox="0 0 1000 1000" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[560px] w-full sm:h-[680px]">
                     <defs>
                         <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stopColor="#7fa35a" />
-                            <stop offset="0.35" stopColor="#5d9140" />
-                            <stop offset="1" stopColor="#4a7f31" />
+                            <stop offset="0" style={{ stopColor: 'var(--verge-top)' }} />
+                            <stop offset="0.35" style={{ stopColor: 'var(--verge-mid)' }} />
+                            <stop offset="1" style={{ stopColor: 'var(--verge-bottom)' }} />
                         </linearGradient>
                     </defs>
                     <rect x="0" y="0" width="1000" height="1000" fill="url(#grass)" />
@@ -83,6 +84,7 @@ export default async function Home() {
                     ))}
                     <path d={ROAD.dashes} stroke="var(--color-lane-dash)" strokeWidth="4" fill="none" vectorEffect="non-scaling-stroke" />
                 </svg>
+                <RoadsideScenery />
                 <p className="sign-plate relative max-w-xl bg-sign-white px-7 py-6 text-base leading-relaxed font-medium text-[#111] [--plate-line:#111] [--plate:var(--color-sign-white)]">{translate(locale, 'home.about')}</p>
 
                 <footer className="relative mt-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 pt-10 text-sm font-semibold text-sign-white">

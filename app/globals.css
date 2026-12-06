@@ -51,6 +51,9 @@
     --font-mono: var(--font-geist-mono);
     --plate-radius: 14px;
     --plate-line-width: 2px;
+    --verge-top: #7fa35a;
+    --verge-mid: #5d9140;
+    --verge-bottom: #4a7f31;
 }
 
 /* ---------------------------------------------------------------------------
@@ -69,6 +72,10 @@ html[data-theme='us'] {
     --color-accent: #ffcc00;
     --color-accent-ink: #111111;
     --color-lane-left: #f2c200;
+    --color-horizon-rail: #b48a5a;
+    --verge-top: #d2b07a;
+    --verge-mid: #c19a62;
+    --verge-bottom: #a9834e;
     --radius-lg: 0.6rem;
     --radius-xl: 1rem;
     --plate-radius: 18px;
@@ -90,6 +97,9 @@ html[data-theme='uk'] {
     --radius-xl: 0.4rem;
     --radius-2xl: 0.5rem;
     --plate-radius: 6px;
+    --verge-top: #86b862;
+    --verge-mid: #5f9c43;
+    --verge-bottom: #4a8732;
     --plate-line-width: 3px;
 }
 html[data-theme='jp'] {
@@ -108,6 +118,9 @@ html[data-theme='jp'] {
     --radius-xl: 1.25rem;
     --radius-2xl: 1.5rem;
     --plate-radius: 24px;
+    --verge-top: #8db066;
+    --verge-mid: #6a984c;
+    --verge-bottom: #548239;
 }
 
 /* Always reserve the scrollbar gutter so layout width is identical whether or
@@ -145,6 +158,77 @@ body {
 .sign-world {
     caret-color: var(--color-accent);
 }
+/* Landing scenery (components/home/Scenery.tsx): every country is rendered,
+   only the active theme's group shows. Motion is slow and ambient. */
+[data-scene] {
+    display: none;
+}
+html[data-theme='de'] [data-scene='de'],
+html[data-theme='us'] [data-scene='us'],
+html[data-theme='uk'] [data-scene='uk'],
+html[data-theme='jp'] [data-scene='jp'] {
+    display: inline;
+}
+.cloud-drift {
+    animation: cloud-drift 70s ease-in-out infinite alternate;
+}
+@keyframes cloud-drift {
+    from {
+        transform: translateX(-60px);
+    }
+    to {
+        transform: translateX(60px);
+    }
+}
+.bird-flight {
+    animation: bird-flight 48s linear infinite;
+}
+@keyframes bird-flight {
+    from {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(calc(50vw + 60px), 14px);
+    }
+    to {
+        transform: translate(calc(100vw + 240px), 0);
+    }
+}
+.bird-flap {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bird-flap 0.5s ease-in-out infinite alternate;
+}
+@keyframes bird-flap {
+    to {
+        transform: scaleY(-0.6);
+    }
+}
+.blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5s infinite;
+}
+@keyframes blink {
+    0%,
+    93%,
+    100% {
+        transform: scaleY(1);
+    }
+    96% {
+        transform: scaleY(0.1);
+    }
+}
+.turbine {
+    transform-box: view-box;
+    animation: turbine 10s linear infinite;
+}
+@keyframes turbine {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 /* Sign-world pages paint edge to edge: the reserved scrollbar gutter would show
    the legacy slate body background as a strip down the right edge. */
 html:has(.sign-world) {
@@ -283,6 +367,13 @@ html:has(.sign-world) {
    sheen and brightness only. */
 
 @media (prefers-reduced-motion: reduce) {
+    .cloud-drift,
+    .bird-flight,
+    .bird-flap,
+    .blink,
+    .turbine {
+        animation: none;
+    }
     .btn-sheen::after {
         display: none;
     }

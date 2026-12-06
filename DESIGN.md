@@ -209,3 +209,5 @@ The signage changes with the country picked in the options menu (`lib/theme.ts`,
 - **Japan `jp`:** expressway green, strongly rounded corners, M PLUS Rounded lettering, red action with white lettering.
 
 Never hardcode a theme colour in a component; add a role token instead. A new country = one CSS block, an entry in `THEMES` and a `theme.<code>` string in all five locales.
+
+Each country also has its own landing scenery (`components/home/Scenery.tsx`): a horizon landscape, verge colour, roadside plants, a roadside sign and an animal that blinks. All four are rendered and `[data-scene]` CSS shows the active one. Ambient motion (drifting clouds, birds, blinking, wind turbines) lives on the landing only; app screens stay still apart from functional feedback.

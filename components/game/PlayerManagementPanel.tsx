@@ -49,7 +49,7 @@ export default function PlayerManagementPanel({ open, onClose, players, onlinePl
                     {players.map((p) => (
                         <li key={p.id} className="glass-inset flex flex-col gap-2 rounded-lg p-3">
                             <div className="flex items-center gap-3">
-                                <div className={`h-2 min-w-[8px] animate-pulse rounded-full ${onlinePlayers.includes(p.id) ? 'bg-green-500' : 'bg-orange-500'}`} />
+                                <div className={`h-2 min-w-[8px] rounded-full ${onlinePlayers.includes(p.id) ? 'bg-green-500' : 'bg-orange-500'}`} />
                                 <span className={`flex-1 truncate ${p.id === playerId ? 'text-accent font-bold' : 'text-sign-white'}`}>
                                     {p.name} {p.id === gameHostId ? `(${t('common.host')})` : ''}
                                 </span>
