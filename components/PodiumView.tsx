@@ -390,7 +390,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                 <div className="w-full max-w-6xl mx-auto flex flex-col items-center text-white relative z-10">
                     <div className="w-full flex md:mb-4">
                         <div className="flex items-center gap-4">
-                            <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-4xl font-black uppercase tracking-widest text-transparent">{t('podium.results')}</h1>
+                            <h1 className="text-4xl font-black uppercase tracking-widest text-indigo-200">{t('podium.results')}</h1>
                         </div>
                     </div>
                 </div>
@@ -463,7 +463,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                 {/* HEADER / TOP BAR */}
                 <div className="w-full flex md:mb-4">
                     <div className="flex items-center gap-4">
-                        <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-4xl font-black uppercase tracking-widest text-transparent">{t('podium.results')}</h1>
+                        <h1 className="text-4xl font-black uppercase tracking-widest text-indigo-200">{t('podium.results')}</h1>
                     </div>
                 </div>
 
@@ -486,7 +486,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     </div>
                                 )}
                             </div>
-                            <div className="w-full bg-slate-300 h-24 md:h-32 rounded-t-2xl flex justify-center items-start pt-6 shadow-[0_0_40px_rgba(203,213,225,0.2)]">
+                            <div className="w-full bg-slate-300 h-24 md:h-32 rounded-t-2xl flex justify-center items-start pt-6">
                                 <span className="text-5xl font-black text-slate-500">2</span>
                             </div>
                         </div>
@@ -509,8 +509,8 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     </div>
                                 )}
                             </div>
-                            <div className="w-full bg-yellow-400 h-36 md:h-48 rounded-t-2xl flex justify-center items-start pt-6 shadow-[0_0_60px_rgba(250,204,21,0.4)] relative overflow-hidden">
-                                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/20 to-transparent"></div>
+                            <div className="w-full bg-yellow-400 h-36 md:h-48 rounded-t-2xl flex justify-center items-start pt-6 relative overflow-hidden">
+                                <div className="absolute top-0 left-0 w-full h-full bg-white/20"></div>
                                 <span className="text-6xl font-black text-yellow-600 relative z-10">1</span>
                             </div>
                         </div>
@@ -533,7 +533,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     </div>
                                 )}
                             </div>
-                            <div className="w-full bg-amber-700 h-18 md:h-24 rounded-t-2xl flex justify-center items-start pt-6 shadow-[0_0_40px_rgba(180,83,9,0.2)]">
+                            <div className="w-full bg-amber-700 h-18 md:h-24 rounded-t-2xl flex justify-center items-start pt-6">
                                 <span className="text-5xl font-black text-amber-900">3</span>
                             </div>
                         </div>
@@ -560,7 +560,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                 <span className="text-2xl font-black text-slate-600">#{player.rank}</span>
                                                 <span className="font-bold text-xl text-indigo-300">{player.name}</span>
                                             </div>
-                                            <span className="bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-1 rounded-lg text-lg font-bold text-white shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]">{t('podium.points', { score: player.score })}</span>
+                                            <span className="bg-indigo-500 px-4 py-1 rounded-lg text-lg font-bold text-white">{t('podium.points', { score: player.score })}</span>
                                         </div>
 
                                         {/* Stats Grid */}
@@ -617,12 +617,12 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                             }}
                                                         >
                                                             {player.gridStatus?.map((status: number, idx: number) => (
-                                                                <div key={idx} className={`w-2 h-2 rounded-sm ${status === 3 ? 'bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.6)] z-10' : status === 1 ? 'bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.4)]' : status === 2 ? 'bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.4)]' : 'bg-slate-700'}`} />
+                                                                <div key={idx} className={`w-2 h-2 rounded-sm ${status === 3 ? 'bg-yellow-400  z-10' : status === 1 ? 'bg-green-500 ' : status === 2 ? 'bg-red-500 ' : 'bg-slate-700'}`} />
                                                             ))}
                                                         </div>
 
                                                         {/* --- HOVER OVERLAY --- */}
-                                                        <div className="glass-dark absolute bottom-full mb-3 left-1/2 -translate-x-1/2 hidden group-hover:flex z-50 w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] p-3 !border-indigo-400/50 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.8)] pointer-events-none flex-col">
+                                                        <div className="glass-dark absolute bottom-full mb-3 left-1/2 -translate-x-1/2 hidden group-hover:flex z-50 w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] p-3 !border-indigo-400/50 rounded-xl pointer-events-none flex-col">
                                                             <div
                                                                 className="grid gap-1.5 flex-1"
                                                                 style={{
@@ -634,7 +634,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                                                     const status = player.gridStatus[idx];
                                                                     let styleClass = 'bg-slate-800 text-slate-400 border-slate-700';
 
-                                                                    if (status === 3) styleClass = 'bg-yellow-900/40 text-yellow-400 border-yellow-500/50 shadow-[0_0_10px_rgba(250,204,21,0.2)] font-bold';
+                                                                    if (status === 3) styleClass = 'bg-yellow-900/40 text-yellow-400 border-yellow-500/50  font-bold';
                                                                     else if (status === 1) styleClass = 'bg-green-900/30 text-green-400 border-green-500/40';
                                                                     else if (status === 2) styleClass = 'bg-red-900/20 text-red-500 border-red-500/30 opacity-60';
 
@@ -734,7 +734,7 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                                     const { data, error } = await supabase.rpc('set_game_status', { p_game_id: gameId, p_host_id: hostToken, p_status: 'lobby' });
                                     if (error || (data && data.success === false)) console.error('Error returning to lobby:', error || data?.error);
                                 }}
-                                className="btn-sheen press bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 text-white font-bold py-3 px-8 rounded-lg uppercase text-sm tracking-wide shadow-[0_14px_28px_-10px_rgba(99,102,241,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]"
+                                className="btn-sheen press bg-violet-500 text-white font-bold py-3 px-8 rounded-lg uppercase text-sm tracking-wide"
                             >
                                 {t('podium.backToLobby')}
                             </button>

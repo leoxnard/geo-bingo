@@ -287,7 +287,7 @@ export default function DailyChallengeView({ date }: { date: string }) {
         return (
             <div className="flex h-dvh flex-col items-center justify-center gap-4 bg-slate-950 px-6 text-center text-slate-300">
                 <p className="text-lg font-medium">{t('daily.noChallenge')}</p>
-                <Link href="/daily" className="press rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2.5 font-bold uppercase text-white">
+                <Link href="/daily" className="press rounded-xl bg-indigo-500 px-5 py-2.5 font-bold uppercase text-white">
                     {t('daily.backToHub')}
                 </Link>
             </div>
@@ -314,7 +314,7 @@ export default function DailyChallengeView({ date }: { date: string }) {
                         )}
                         {!user && <p className="mt-3 text-xs text-amber-300">{t('daily.anonNote')}</p>}
                         {(isAdmin || !user) && (
-                            <button type="button" onClick={playAgain} className="mt-4 press rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2.5 text-sm font-bold uppercase text-white">
+                            <button type="button" onClick={playAgain} className="mt-4 press rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-bold uppercase text-white">
                                 admin: {t('daily.replay')}
                             </button>
                         )}
@@ -371,7 +371,7 @@ export default function DailyChallengeView({ date }: { date: string }) {
             {/* Bottom: I found it (click-through container so the map's Pegman stays reachable) */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2 p-4 sm:p-6">
                 {lastReason && <p className="max-w-md rounded-xl bg-red-900/80 px-3 py-2 text-center text-xs text-red-100 shadow">{t('daily.notAcceptedReason', { reason: lastReason })}</p>}
-                <button type="button" onClick={onFound} disabled={phase === 'verifying'} className="pointer-events-auto flex items-center gap-2 btn-sheen press rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-8 py-3.5 text-base font-bold uppercase tracking-wide text-white shadow-2xl transition-all disabled:opacity-60">
+                <button type="button" onClick={onFound} disabled={phase === 'verifying'} className="pointer-events-auto flex items-center gap-2 btn-sheen press rounded-full bg-violet-500 px-8 py-3.5 text-base font-bold uppercase tracking-wide text-white shadow-2xl transition-all disabled:opacity-60">
                     {phase === 'verifying' ? (
                         <>
                             <FaSpinner className="animate-spin" /> {t('daily.verifying')}

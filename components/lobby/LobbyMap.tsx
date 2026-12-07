@@ -1007,7 +1007,7 @@ export default function LobbyMap({ isHost, isLoaded, startingPoint, gameBoundary
                                     placeMenuRect &&
                                     createPortal(
                                         <div ref={placeMenuRef} style={{ left: placeMenuRect.left, top: placeMenuRect.top, width: placeMenuRect.width }} className="fixed z-[9999] pt-1">
-                                            <div className="bg-slate-900 border border-white/15 rounded-lg shadow-[0_20px_40px_-14px_rgba(2,6,23,0.75)] py-1 max-h-64 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                                            <div className="bg-slate-900 border border-white/15 rounded-lg py-1 max-h-64 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                                                 {placeLoading ? (
                                                     <div className="px-4 py-2 text-slate-400 text-sm flex items-center gap-2">
                                                         <FaSpinner className="animate-spin" size={12} /> {t('map.searchPlaceSearching')}

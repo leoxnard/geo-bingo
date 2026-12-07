@@ -418,10 +418,10 @@ export default function CommunityBuilder() {
                             <div>
                                 <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('settings.gameMode')}</label>
                                 <div className="flex gap-2">
-                                    <button type="button" onClick={() => setBingoEnabled(false)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${!isBingo ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass text-slate-300 hover:text-white'}`}>
+                                    <button type="button" onClick={() => setBingoEnabled(false)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${!isBingo ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
                                         {t('settings.classicList')}
                                     </button>
-                                    <button type="button" onClick={() => canBingo && setBingoEnabled(true)} disabled={!canBingo} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${isBingo ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass text-slate-300 hover:text-white'} disabled:opacity-40 disabled:cursor-not-allowed `}>
+                                    <button type="button" onClick={() => canBingo && setBingoEnabled(true)} disabled={!canBingo} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${isBingo ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'} disabled:opacity-40 disabled:cursor-not-allowed `}>
                                         {t('settings.bingoGrid')}
                                     </button>
                                 </div>
@@ -447,7 +447,7 @@ export default function CommunityBuilder() {
                                                     className={`relative flex items-center justify-center text-center rounded-lg glass-inset cursor-grab active:cursor-grabbing hover:border-indigo-500 transition-all overflow-hidden aspect-square p-1 ${draggedBingoIndex === i ? 'opacity-50 scale-95 border-indigo-500' : ''}`}
                                                 >
                                                     {cat.lat !== undefined && <img src={getStreetViewImageUrl(cat, 120)} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-30" />}
-                                                    <span className="relative z-10 text-[10px] sm:text-xs font-bold leading-tight line-clamp-3 [word-break:break-word] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">{cat.categoryName}</span>
+                                                    <span className="relative z-10 text-[10px] sm:text-xs font-bold leading-tight line-clamp-3 [word-break:break-word] text-white drop-">{cat.categoryName}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -461,7 +461,7 @@ export default function CommunityBuilder() {
                                     <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('community.endCondition')}</label>
                                     <div className="flex gap-2">
                                         {(['timer', 'first_bingo'] as const).map((ec) => (
-                                            <button key={ec} type="button" onClick={() => setSetting('endCondition', ec)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${(settings.endCondition ?? 'timer') === ec ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass text-slate-300 hover:text-white'}`}>
+                                            <button key={ec} type="button" onClick={() => setSetting('endCondition', ec)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${(settings.endCondition ?? 'timer') === ec ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
                                                 {ec === 'timer' ? t('community.endTimer') : t('community.endFirstBingo')}
                                             </button>
                                         ))}
@@ -476,7 +476,7 @@ export default function CommunityBuilder() {
                                     <div className="flex gap-2">
                                         {/* Mixed is a per-category, per-game choice, so a preset only carries the two board-wide modes. */}
                                         {(['yes_no', 'scale'] as const).map((vm) => (
-                                            <button key={vm} type="button" onClick={() => setSetting('votingMode', vm)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${(settings.votingMode ?? 'yes_no') === vm ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass text-slate-300 hover:text-white'}`}>
+                                            <button key={vm} type="button" onClick={() => setSetting('votingMode', vm)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${(settings.votingMode ?? 'yes_no') === vm ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
                                                 {vm === 'scale' ? t('settings.scaleVoting') : t('settings.yesNoVoting')}
                                             </button>
                                         ))}
@@ -489,7 +489,7 @@ export default function CommunityBuilder() {
                                 <label className="text-xs text-slate-400 font-bold uppercase mb-1 block">{t('community.difficulty')}</label>
                                 <div className="flex gap-2">
                                     {(['easy', 'medium', 'hard'] as const).map((d) => (
-                                        <button key={d} type="button" onClick={() => setDifficulty(d)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${difficulty === d ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass text-slate-300 hover:text-white'}`}>
+                                        <button key={d} type="button" onClick={() => setDifficulty(d)} className={`flex-1 py-2 rounded-lg text-sm font-bold uppercase transition-colors ${difficulty === d ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
                                             {d === 'easy' ? t('community.diffEasy') : d === 'medium' ? t('community.diffMedium') : t('community.diffHard')}
                                         </button>
                                     ))}
@@ -533,7 +533,7 @@ export default function CommunityBuilder() {
                             {!canSubmit && <p className="text-amber-400 text-xs">{t('community.submitRequirements')}</p>}
                             {!user && <p className="text-xs text-slate-400">{t('community.signUpHint')}</p>}
                             <AuthGate>
-                                <button type="button" onClick={handleSubmit} disabled={!canSubmit || submitting} className="w-full btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-bold py-4 rounded-xl uppercase transition-all disabled:opacity-50">
+                                <button type="button" onClick={handleSubmit} disabled={!canSubmit || submitting} className="w-full btn-sheen press bg-indigo-500 text-white font-bold py-4 rounded-xl uppercase transition-all disabled:opacity-50">
                                     {submitting ? t('community.submitting') : editId ? t('community.saveChanges') : t('community.submit')}
                                 </button>
                             </AuthGate>
@@ -548,7 +548,7 @@ export default function CommunityBuilder() {
                     <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="px-5 py-2.5 glass press rounded-xl text-white font-bold uppercase text-sm disabled:opacity-40">
                         {t('community.back')}
                     </button>
-                    <button type="button" onClick={() => setStep((s) => Math.min(TOTAL_STEPS - 1, s + 1))} disabled={step === 0 && categories.length === 0} className="px-5 py-2.5 rounded-xl btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-bold uppercase text-sm disabled:opacity-40">
+                    <button type="button" onClick={() => setStep((s) => Math.min(TOTAL_STEPS - 1, s + 1))} disabled={step === 0 && categories.length === 0} className="px-5 py-2.5 rounded-xl btn-sheen press bg-indigo-500 text-white font-bold uppercase text-sm disabled:opacity-40">
                         {t('community.next')}
                     </button>
                 </footer>
@@ -567,7 +567,7 @@ export default function CommunityBuilder() {
                             <button type="button" onClick={() => setPendingStart(null)} className="px-4 py-2 rounded-xl glass press text-white font-bold uppercase text-sm">
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={acknowledgeStart} className="px-4 py-2 rounded-xl btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-bold uppercase text-sm">
+                            <button type="button" onClick={acknowledgeStart} className="px-4 py-2 rounded-xl btn-sheen press bg-indigo-500 text-white font-bold uppercase text-sm">
                                 {t('community.startWarnAck')}
                             </button>
                         </div>
@@ -593,7 +593,7 @@ export default function CommunityBuilder() {
                             >
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={confirmRename} disabled={!renameValue.trim()} className="px-4 py-2 rounded-xl btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-bold uppercase text-sm disabled:opacity-50">
+                            <button type="button" onClick={confirmRename} disabled={!renameValue.trim()} className="px-4 py-2 rounded-xl btn-sheen press bg-indigo-500 text-white font-bold uppercase text-sm disabled:opacity-50">
                                 {t('community.rename')}
                             </button>
                         </div>

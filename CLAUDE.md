@@ -223,14 +223,13 @@ Enforced by Prettier + ESLint (`--max-warnings 0`), so just run the tools — bu
 
 Read `DESIGN.md` before writing any UI. The short version:
 
-- Dark-only glassmorphism. **No `backdrop-filter`** — the frost is faked with layered gradients
-  (`.glass`, `.glass-dark`, `.glass-inset` in `app/globals.css`). This is deliberate; don't
-  "upgrade" it.
+- Dark-only flat design. **No gradients, no blur, no glow shadows** in elements — panels
+  (`.glass`, `.glass-dark`, `.glass-inset` in `app/globals.css`) are one translucent fill + border.
 - Reuse `components/utils/Elements.tsx` (`ToggleSwitch`, `ToggleButton`, `MultiToggleButton`,
   `RangeSlider`, `Selection`, `InfoHint`, `MaskIcon`, …) instead of new controls. Never a native
   `<select>` — use `Selection`. Tooltips/menus over glass must portal to `document.body`.
-- Accents indigo→violet→fuchsia; amber only for one standout action per screen.
-- No hover-lift/translate; feedback is `.press`, `hover:brightness-125`, `.btn-sheen`.
+- Accents are solid indigo/violet; amber only for one standout action per screen.
+- No hover-lift/translate; feedback is `.press` and `hover:brightness-125`.
 - Every new animation must also be disabled in the `prefers-reduced-motion` blocks in
   `globals.css`.
 - Page backgrounds render `GlassAmbience` once.

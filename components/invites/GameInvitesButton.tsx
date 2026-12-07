@@ -55,7 +55,7 @@ export default function GameInvitesButton() {
                             <p className="min-w-0 flex-1 text-xs text-slate-300">
                                 <span className="font-bold text-white">{inv.inviter_name}</span> {t('invites.invitedYouShort')}
                             </p>
-                            <button type="button" onClick={() => join(inv)} className="press shrink-0 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-3 py-1.5 text-xs font-bold uppercase text-white shadow-[0_8px_16px_-6px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                            <button type="button" onClick={() => join(inv)} className="press shrink-0 rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-bold uppercase text-white">
                                 {t('invites.join')}
                             </button>
                             <button type="button" onClick={() => dismiss(inv.id)} aria-label={t('invites.dismiss')} className="shrink-0 rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-700/60 hover:text-white">

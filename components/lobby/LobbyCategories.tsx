@@ -1003,7 +1003,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
 
             {isGeneratedSource && isHost && (
                 <div className="flex items-center justify-center pt-3">
-                    <button onClick={handleGenerate} disabled={!isHost || isGenerating} className={`px-4 py-2 rounded-lg font-medium transition-all ${isGenerating ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] focus:outline-none focus:ring-2 focus:ring-indigo-400'}`}>
+                    <button onClick={handleGenerate} disabled={!isHost || isGenerating} className={`px-4 py-2 rounded-lg font-medium transition-all ${isGenerating ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-indigo-500 text-white  focus:outline-none focus:ring-2 focus:ring-indigo-400'}`}>
                         {isGenerating ? t('common.generating') : categoriesGenerated ? t('cat.regenerate') : t('cat.generate')}
                     </button>
                 </div>
@@ -1075,7 +1075,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                 {/* Database picker + primary Fill Up — full width on its own row on mobile. */}
                                 <div className="flex flex-1 gap-2 items-end justify-end min-w-0">
                                     <Selection title={t('cat.database')} options={ENABLED_DATABASES.map((d) => ({ label: t(d.labelKey as Parameters<typeof t>[0]), value: d.key }))} value={wordSource} onChange={setWordSource} position="clean" />
-                                    <button type="button" onClick={fillUpRandom} className="btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white px-4 rounded-lg font-bold whitespace-nowrap shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] h-[42px] shrink-0">
+                                    <button type="button" onClick={fillUpRandom} className="btn-sheen press bg-indigo-500 text-white px-4 rounded-lg font-bold whitespace-nowrap h-[42px] shrink-0">
                                         {t('cat.fillUp')}
                                     </button>
                                 </div>
@@ -1125,7 +1125,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                                 placeholder={t('cat.suggestPlaceholder')}
                                 className="flex-1 p-3 rounded-lg glass-inset text-white outline-none focus:ring-1 focus:ring-indigo-500"
                             />
-                            <button type="button" onClick={handleSuggestCategory} className="btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white px-6 rounded-lg font-bold shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                            <button type="button" onClick={handleSuggestCategory} className="btn-sheen press bg-indigo-500 text-white px-6 rounded-lg font-bold">
                                 {t('cat.suggest')}
                             </button>
                             {FEATURES.exploreWords && (
@@ -1199,7 +1199,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                             <button type="button" onClick={() => setShowImport(false)} className="glass press text-slate-300 hover:text-white px-4 rounded-lg font-bold h-[42px]">
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={handlePasteImport} disabled={!pasteText.trim()} className="btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white px-4 rounded-lg font-bold shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] h-[42px] disabled:opacity-50">
+                            <button type="button" onClick={handlePasteImport} disabled={!pasteText.trim()} className="btn-sheen press bg-indigo-500 text-white px-4 rounded-lg font-bold h-[42px] disabled:opacity-50">
                                 {t('cat.pasteContinue')}
                             </button>
                         </div>
@@ -1223,7 +1223,7 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                             <button type="button" onClick={() => setImportPending(null)} className="glass press text-slate-300 hover:text-white px-4 rounded-lg font-bold h-[42px]">
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={applyImport} className="btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white px-4 rounded-lg font-bold shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] h-[42px]">
+                            <button type="button" onClick={applyImport} className="btn-sheen press bg-indigo-500 text-white px-4 rounded-lg font-bold h-[42px]">
                                 {t('cat.importConfirm', { count: importCount })}
                             </button>
                         </div>

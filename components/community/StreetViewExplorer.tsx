@@ -386,7 +386,7 @@ const StreetViewExplorer = forwardRef<StreetViewExplorerHandle, StreetViewExplor
                         {/* Search jumps the panorama */}
                         <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[min(92%,360px)] z-10 flex gap-2">
                             <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && runSearch()} placeholder={t('community.searchPlace')} className="flex-1 p-2.5 rounded-xl glass-inset focus:!border-indigo-400 text-white outline-none shadow-lg" />
-                            <button type="button" onClick={runSearch} aria-label={t('community.searchPlace')} className="px-3 rounded-xl btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-lg">
+                            <button type="button" onClick={runSearch} aria-label={t('community.searchPlace')} className="px-3 rounded-xl btn-sheen press bg-indigo-500 text-white shadow-lg">
                                 <FaSearch />
                             </button>
                         </div>
@@ -411,7 +411,7 @@ const StreetViewExplorer = forwardRef<StreetViewExplorerHandle, StreetViewExplor
                         )}
 
                         {opened && (onSave || onCaptureSpot) && (
-                            <button type="button" onClick={handleSaveClick} className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-bold py-3 px-6 rounded-full shadow-xl uppercase">
+                            <button type="button" onClick={handleSaveClick} className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 btn-sheen press bg-indigo-500 text-white font-bold py-3 px-6 rounded-full shadow-xl uppercase">
                                 <FaCamera /> {t('community.saveSpot')}
                             </button>
                         )}
@@ -464,7 +464,7 @@ const StreetViewExplorer = forwardRef<StreetViewExplorerHandle, StreetViewExplor
                             >
                                 {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={confirmSave} disabled={!categoryName.trim()} className="px-4 py-2 rounded-xl btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-bold uppercase text-sm disabled:opacity-50">
+                            <button type="button" onClick={confirmSave} disabled={!categoryName.trim()} className="px-4 py-2 rounded-xl btn-sheen press bg-indigo-500 text-white font-bold uppercase text-sm disabled:opacity-50">
                                 {t('community.saveCategory')}
                             </button>
                         </div>

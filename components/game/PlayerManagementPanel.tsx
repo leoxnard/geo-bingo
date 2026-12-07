@@ -36,7 +36,7 @@ export default function PlayerManagementPanel({ open, onClose, players, onlinePl
 
     return (
         <div className="fixed inset-0 z-[70]" onClick={onClose}>
-            <div role="dialog" aria-label={t('players.panelTitle')} onClick={(e) => e.stopPropagation()} className="glass-dark absolute left-3 top-16 w-72 rounded-2xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            <div role="dialog" aria-label={t('players.panelTitle')} onClick={(e) => e.stopPropagation()} className="glass-dark absolute left-3 top-16 w-72 rounded-2xl p-4">
                 <div className="mb-3 flex items-center justify-between">
                     <h3 className="text-sm font-black uppercase tracking-widest text-indigo-300">{t('players.panelTitle')}</h3>
                     <button type="button" onClick={onClose} aria-label={t('common.close')} className="press text-slate-400 hover:text-white">

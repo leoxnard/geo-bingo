@@ -16,7 +16,7 @@ export default function Impressum() {
         <main className="relative flex min-h-screen flex-col items-center overflow-hidden bg-slate-950 px-4 py-16 text-white leading-relaxed sm:p-24">
             <GlassAmbience drifters={false} />
             <div className="glass relative mt-4 flex w-full max-w-md flex-col gap-3 rounded-3xl p-8 sm:mt-12">
-                <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-3xl font-extrabold tracking-tighter text-transparent">Legal Notice</h1>
+                <h1 className="pb-[0.12em] text-3xl font-extrabold tracking-tighter text-indigo-200">Legal Notice</h1>
 
                 <div>
                     <h2 className="font-semibold text-lg text-slate-200">Information pursuant to § 5 TMG</h2>
@@ -48,7 +48,7 @@ export default function Impressum() {
                     </p>
                 </div>
 
-                <div className="my-2 h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                <div className="my-2 h-px w-full bg-transparent"></div>
 
                 <div className="flex flex-wrap items-center justify-center gap-3">
                     <Link href="/" className="glass press rounded-full px-4 py-2 text-sm font-bold uppercase tracking-widest text-slate-300 transition-colors hover:text-white">

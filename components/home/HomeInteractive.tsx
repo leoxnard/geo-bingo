@@ -85,7 +85,7 @@ export default function HomeInteractive() {
                 <div className="glass animate-chip-float absolute top-[16%] left-[12%] flex h-16 w-16 items-center justify-center rounded-2xl text-2xl [--chip-tilt:-8deg]" style={{ animationDelay: '-1s' }}>
                     🗼
                 </div>
-                <div className="animate-chip-float absolute top-[30%] left-[19%] flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/80 to-indigo-600/80 text-xl shadow-[0_16px_32px_-8px_rgba(217,70,239,0.5),inset_0_1px_0_rgba(255,255,255,0.35)] [--chip-tilt:6deg]" style={{ animationDelay: '-3.5s' }}>
+                <div className="animate-chip-float absolute top-[30%] left-[19%] flex h-14 w-14 items-center justify-center rounded-2xl bg-fuchsia-500/80 text-xl [--chip-tilt:6deg]" style={{ animationDelay: '-3.5s' }}>
                     ✓
                 </div>
                 <div className="glass animate-chip-float absolute top-[58%] left-[10%] flex h-14 w-14 items-center justify-center rounded-2xl text-xl [--chip-tilt:5deg]" style={{ animationDelay: '-5s' }}>
@@ -94,7 +94,7 @@ export default function HomeInteractive() {
                 <div className="glass animate-chip-float absolute top-[20%] right-[13%] flex h-14 w-14 items-center justify-center rounded-2xl text-xl [--chip-tilt:7deg]" style={{ animationDelay: '-2s' }}>
                     🚲
                 </div>
-                <div className="animate-chip-float absolute top-[38%] right-[9%] flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/80 to-indigo-500/80 text-2xl shadow-[0_16px_32px_-8px_rgba(34,211,238,0.5),inset_0_1px_0_rgba(255,255,255,0.35)] [--chip-tilt:-6deg]" style={{ animationDelay: '-4.5s' }}>
+                <div className="animate-chip-float absolute top-[38%] right-[9%] flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-400/80 text-2xl [--chip-tilt:-6deg]" style={{ animationDelay: '-4.5s' }}>
                     ✓
                 </div>
                 <div className="glass animate-chip-float absolute top-[62%] right-[15%] flex h-14 w-14 items-center justify-center rounded-2xl text-xl [--chip-tilt:-4deg]" style={{ animationDelay: '-6s' }}>
@@ -103,7 +103,7 @@ export default function HomeInteractive() {
             </div>
 
             <div className="animate-fade-in-up mb-6 flex flex-col items-center justify-center gap-4 sm:mb-8 sm:flex-row sm:gap-6">
-                <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-center text-4xl font-extrabold tracking-tighter text-transparent sm:text-left sm:text-6xl">Geo BingBong</h1>
+                <h1 className="pb-[0.12em] text-center text-4xl font-extrabold tracking-tighter text-indigo-200 sm:text-left sm:text-6xl">Geo BingBong</h1>
             </div>
 
             <div className="glass animate-fade-in-up flex w-full max-w-md flex-col gap-3 rounded-3xl p-4 md:gap-6 md:p-8" style={{ animationDelay: '0.08s' }}>
@@ -116,7 +116,7 @@ export default function HomeInteractive() {
                             {showBadNames ? t('home.yourBadassName') : t('home.yourName')}
                         </button>
                     )}
-                    <input type="text" readOnly={nameLocked} placeholder={t('home.namePlaceholder')} className={`glass-inset w-full rounded-xl p-4 text-lg font-medium text-white placeholder:text-slate-500 transition-shadow focus:shadow-[inset_0_2px_6px_rgba(2,6,23,0.45),0_0_0_2px_rgba(129,140,248,0.7)] focus:outline-none ${nameLocked ? 'cursor-not-allowed opacity-80' : ''}`} value={nameValue} onChange={(e) => setPlayerName(e.target.value)} />
+                    <input type="text" readOnly={nameLocked} placeholder={t('home.namePlaceholder')} className={`glass-inset w-full rounded-xl p-4 text-lg font-medium text-white placeholder:text-slate-500 transition-shadow focus:shadow-[0_0_0_2px_rgba(129,140,248,0.7)] focus:outline-none ${nameLocked ? 'cursor-not-allowed opacity-80' : ''}`} value={nameValue} onChange={(e) => setPlayerName(e.target.value)} />
                     {nameLocked && (
                         <p className="mt-2 text-xs text-slate-400">
                             {account.twitchLocked ? t('home.nameManagedTwitch') : t('home.nameManagedAccount')}{' '}
@@ -127,16 +127,16 @@ export default function HomeInteractive() {
                     )}
                 </div>
 
-                <div className="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent md:my-2"></div>
+                <div className="h-px w-full bg-transparent md:my-2"></div>
 
-                <button type="button" onClick={createGame} className="btn-sheen press w-full rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 py-4 font-bold tracking-wide text-white uppercase shadow-[0_16px_32px_-10px_rgba(99,102,241,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                <button type="button" onClick={createGame} className="btn-sheen press w-full rounded-xl bg-violet-500 py-4 font-bold tracking-wide text-white uppercase">
                     {t('home.createGame')}
                 </button>
 
                 <div className="text-center text-sm font-medium tracking-widest text-slate-400 uppercase">{t('home.or')}</div>
 
                 <form onSubmit={joinGame} className="flex flex-col gap-3">
-                    <input type="text" placeholder={t('home.lobbyIdPlaceholder')} className="glass-inset rounded-xl p-4 font-medium text-white placeholder:text-slate-500 transition-shadow focus:shadow-[inset_0_2px_6px_rgba(2,6,23,0.45),0_0_0_2px_rgba(34,211,238,0.6)] focus:outline-none" value={lobbyId} onChange={(e) => setLobbyId(e.target.value)} />
+                    <input type="text" placeholder={t('home.lobbyIdPlaceholder')} className="glass-inset rounded-xl p-4 font-medium text-white placeholder:text-slate-500 transition-shadow focus:shadow-[0_0_0_2px_rgba(34,211,238,0.6)] focus:outline-none" value={lobbyId} onChange={(e) => setLobbyId(e.target.value)} />
                     <button type="submit" className="glass btn-sheen press w-full rounded-xl py-3 font-bold tracking-wide text-white uppercase">
                         {t('home.joinGame')}
                     </button>
@@ -144,7 +144,7 @@ export default function HomeInteractive() {
             </div>
 
             {FEATURES.dailyChallenge && (
-                <Link href="/daily" className="btn-sheen press mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-6 py-3 text-sm font-bold tracking-wide text-slate-900 uppercase shadow-[0_14px_28px_-10px_rgba(251,191,36,0.6),inset_0_1px_0_rgba(255,255,255,0.45)]">
+                <Link href="/daily" className="btn-sheen press mt-6 inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold tracking-wide text-slate-900 uppercase">
                     {t('daily.play')}
                 </Link>
             )}

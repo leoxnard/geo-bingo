@@ -105,43 +105,30 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Glassmorphism kit — frosted panels WITHOUT backdrop-filter. The "frost" is
-   faked with layered translucent gradients + an edge-lit 1px highlight, while
-   vibrant blurred blobs float behind the glass to give it something to refract.
+   Flat panel kit — solid translucent fills and a 1px border. No gradients,
+   no blur, no glow: the class names are kept from the old glass look so the
+   components did not need renaming.
 --------------------------------------------------------------------------- */
 .glass {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.07) 100%);
+    background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-        0 24px 48px -16px rgba(2, 6, 23, 0.65);
 }
 
 /* Dark variant for HUD panels floating over live imagery (Street View, maps):
-   keeps the edge-lit glass look but with an opaque-enough dark fill to stay
-   readable against bright skies. Still no backdrop-filter. */
+   an opaque-enough dark fill to stay readable against bright skies. */
 .glass-dark {
-    background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.76) 55%, rgba(30, 27, 75, 0.72) 100%);
+    background: rgba(15, 23, 42, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 16px 32px -12px rgba(2, 6, 23, 0.6);
 }
 
 .glass-inset {
-    background: linear-gradient(180deg, rgba(2, 6, 23, 0.5), rgba(2, 6, 23, 0.32));
+    background: rgba(2, 6, 23, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 2px 6px rgba(2, 6, 23, 0.45);
 }
 
-/* Vibrant color fields that drift behind the glass. Blur is applied to the
-   blob itself (allowed), never as a backdrop-filter. */
+/* Blurred color blobs are switched off in the flat design. */
 .glass-blob {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(70px);
-    will-change: transform;
+    display: none;
 }
 
 @keyframes blob-drift-a {
@@ -236,28 +223,12 @@ body {
     opacity: 0;
     animation: emoji-drift var(--drift-dur, 48s) linear infinite;
     animation-delay: var(--drift-delay, 0s);
-    filter: blur(1px);
     will-change: transform, opacity;
 }
 
-/* Light sweep across a button face on hover. */
+/* Former hover light sweep; kept as a no-op hook so markup needs no change. */
 .btn-sheen {
     position: relative;
-    overflow: hidden;
-}
-.btn-sheen::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
-    transform: translateX(-150%);
-    transition: transform 0.55s ease;
-    pointer-events: none;
-}
-@media (hover: hover) {
-    .btn-sheen:hover::after {
-        transform: translateX(150%);
-    }
 }
 
 /* Springy press feedback for anything clickable on the landing page. */

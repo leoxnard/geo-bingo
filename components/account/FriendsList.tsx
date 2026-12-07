@@ -151,14 +151,14 @@ export default function FriendsList({ accountId, refreshKey = 0 }: { accountId: 
                         <p className="text-sm font-bold text-white">{t('friends.invite')}</p>
                         <p className="text-xs text-slate-400">{t('friends.inviteHint')}</p>
                     </div>
-                    <button type="button" onClick={copyInvite} className="inline-flex shrink-0 items-center gap-2 press rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-indigo-500">
+                    <button type="button" onClick={copyInvite} className="inline-flex shrink-0 items-center gap-2 press rounded-xl bg-indigo-500 px-4 py-2 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-indigo-500">
                         <FaLink size={12} /> {t('friends.copyLink')}
                     </button>
                 </div>
 
                 <form onSubmit={sendByUsername} className="flex gap-2 border-t border-white/10 pt-3">
                     <input value={username} onChange={(e) => setUsername(e.target.value)} maxLength={30} placeholder={t('friends.usernamePlaceholder')} className="min-w-0 flex-1 rounded-xl glass-inset px-3 py-2 text-sm text-white outline-none focus:!border-indigo-400" />
-                    <button type="submit" disabled={!username.trim() || sending} className="inline-flex shrink-0 items-center gap-2 press rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-indigo-500 disabled:opacity-50">
+                    <button type="submit" disabled={!username.trim() || sending} className="inline-flex shrink-0 items-center gap-2 press rounded-xl bg-indigo-500 px-4 py-2 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-indigo-500 disabled:opacity-50">
                         <FaUserPlus size={12} /> {sending ? t('common.loading') : t('friends.sendRequest')}
                     </button>
                 </form>

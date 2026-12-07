@@ -175,7 +175,7 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
                         <button type="button" onClick={onClose} className="text-slate-400 hover:text-white p-1" aria-label={t('landing.backHome')}>
                             <FaArrowLeft />
                         </button>
-                        <h2 className="bg-gradient-to-r from-indigo-300 to-fuchsia-300 bg-clip-text text-xl font-bold text-transparent">{t('explore.title')}</h2>
+                        <h2 className="text-xl font-bold text-indigo-200">{t('explore.title')}</h2>
                     </div>
                     <button type="button" onClick={onClose} className="text-slate-400 hover:text-white p-1">
                         <FaTimes />
@@ -190,7 +190,7 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
 
                         <div className="flex flex-wrap gap-2">
                             {SORTS.map((s) => (
-                                <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${sort === s.key ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass press text-slate-300 hover:text-white'}`}>
+                                <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${sort === s.key ? 'bg-indigo-500 text-white ' : 'glass press text-slate-300 hover:text-white'}`}>
                                     {t(s.labelKey as Parameters<typeof t>[0])}
                                 </button>
                             ))}
@@ -243,7 +243,7 @@ export default function ExploreWords({ isOpen, onClose, isHost, language, boardW
                                                 <FaCheck size={11} /> {doneLabel}
                                             </span>
                                         ) : (
-                                            <button type="button" onClick={() => (isHost ? handleAdd(w, name) : handleSuggest(w, name))} disabled={busyId === w.id} className="btn-sheen press shrink-0 bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-bold py-1.5 px-4 rounded-lg text-sm uppercase shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] disabled:opacity-50">
+                                            <button type="button" onClick={() => (isHost ? handleAdd(w, name) : handleSuggest(w, name))} disabled={busyId === w.id} className="btn-sheen press shrink-0 bg-indigo-500 text-white font-bold py-1.5 px-4 rounded-lg text-sm uppercase disabled:opacity-50">
                                                 {busyId === w.id ? t('common.loading') : isHost ? t('explore.add') : t('explore.suggest')}
                                             </button>
                                         )}

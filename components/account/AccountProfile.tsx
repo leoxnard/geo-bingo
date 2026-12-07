@@ -239,7 +239,7 @@ export default function AccountProfile() {
                                         <button type="button" onClick={() => setRenaming(false)} disabled={busy} className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-slate-600 disabled:opacity-50">
                                             {t('common.cancel')}
                                         </button>
-                                        <button type="button" onClick={saveRename} disabled={!nameInput.trim() || busy} className="press rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-indigo-500 disabled:opacity-50">
+                                        <button type="button" onClick={saveRename} disabled={!nameInput.trim() || busy} className="press rounded-xl bg-indigo-500 px-4 py-2 text-sm font-bold uppercase text-white hover:bg-indigo-500 disabled:opacity-50">
                                             {busy ? t('common.loading') : t('community.rename')}
                                         </button>
                                     </div>

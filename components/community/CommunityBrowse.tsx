@@ -119,13 +119,13 @@ export default function CommunityBrowse() {
                             <FaArrowLeft />
                         </Link>
                         <div>
-                            <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-2xl sm:text-3xl font-extrabold tracking-tight text-transparent">{t('community.title')}</h1>
+                            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-indigo-200">{t('community.title')}</h1>
                             <p className="text-sm text-slate-400">{t('community.subtitle')}</p>
                         </div>
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <Link href="/community/create" className="btn-sheen press flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 py-2.5 px-5 font-bold uppercase text-white shadow-[0_14px_28px_-10px_rgba(99,102,241,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                        <Link href="/community/create" className="btn-sheen press flex items-center gap-2 rounded-xl bg-violet-500 py-2.5 px-5 font-bold uppercase text-white">
                             <FaPlus size={12} /> {t('community.createCta')}
                         </Link>
                     </div>
@@ -133,7 +133,7 @@ export default function CommunityBrowse() {
 
                 <div className="flex gap-2">
                     {SORTS.map((s) => (
-                        <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`press px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${sort === s.key ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass text-slate-300 hover:text-white'}`}>
+                        <button key={s.key} type="button" onClick={() => setSort(s.key)} className={`press px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${sort === s.key ? 'bg-indigo-500 text-white ' : 'glass text-slate-300 hover:text-white'}`}>
                             {t(s.labelKey as Parameters<typeof t>[0])}
                         </button>
                     ))}
@@ -155,7 +155,7 @@ export default function CommunityBrowse() {
                 ) : presets.length === 0 ? (
                     <div className="py-16 text-center flex flex-col items-center gap-4">
                         <p className="text-slate-400">{t('community.empty')}</p>
-                        <Link href="/community/create" className="btn-sheen press rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 py-2.5 px-5 font-bold uppercase text-white shadow-[0_14px_28px_-10px_rgba(99,102,241,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                        <Link href="/community/create" className="btn-sheen press rounded-xl bg-violet-500 py-2.5 px-5 font-bold uppercase text-white">
                             {t('community.createCta')}
                         </Link>
                     </div>

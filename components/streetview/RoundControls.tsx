@@ -53,7 +53,7 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                                 disabled={!allCategoriesFilled || isVerifying}
                                 title={!allCategoriesFilled ? t('sv.fillToEnable') : t('sv.verifyAllEnd')}
                                 className={`flex items-center justify-center whitespace-nowrap px-3 sm:px-6 rounded-lg font-bold transition-all uppercase text-[10px] sm:text-sm
-                                    ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]'}`}
+                                    ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-indigo-500 text-white '}`}
                             >
                                 {isVerifying ? t('sv.verifying') : t('sv.aiVerifyEnd')}
                             </button>
@@ -64,7 +64,7 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                             disabled={hasVotedToEnd}
                             className={`flex flex-col items-center justify-center whitespace-nowrap px-3 sm:px-6 rounded-lg font-bold transition-all uppercase text-[10px] sm:text-sm leading-tight text-center border-2
                                         ${aiVerificationSuccess ? 'border-green-500' : 'border-transparent'}
-                                ${hasVotedToEnd ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-gradient-to-r from-rose-500 to-red-500 text-white shadow-[0_10px_20px_-8px_rgba(244,63,94,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]'}`}
+                                ${hasVotedToEnd ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-rose-500 text-white '}`}
                         >
                             <span>{hasVotedToEnd ? t('sv.wait') : t('sv.endVote')}</span>
                             <span className="text-[9px] sm:text-xs normal-case opacity-80">{t('sv.voted', { count: readyPlayers.length, total: votesNeeded })}</span>
@@ -87,7 +87,7 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                         disabled={!allCategoriesFilled || isVerifying}
                         title={!allCategoriesFilled ? t('sv.fillToEnable') : t('sv.verifyAllEnd')}
                         className={`flex flex-col items-center justify-center whitespace-nowrap px-2 sm:px-3 rounded-lg font-bold transition-all uppercase text-[10px] sm:text-xs leading-tight text-center
-                                ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[0_10px_20px_-8px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]'}`}
+                                ${!allCategoriesFilled || isVerifying ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-indigo-500 text-white '}`}
                     >
                         <span>{isVerifying ? t('sv.verifying') : t('sv.aiVerifyEnd')}</span>
                     </button>
@@ -98,7 +98,7 @@ export default function RoundControls({ variant, isNarrow = false, timeLeft, aiE
                     disabled={hasVotedToEnd}
                     className={`flex flex-col items-center justify-center whitespace-nowrap px-2 sm:px-3 rounded-lg font-bold transition-all uppercase text-[10px] sm:text-xs leading-tight text-center border-2
                         ${aiVerificationSuccess ? 'border-green-500' : 'border-transparent'}
-                        ${hasVotedToEnd ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-gradient-to-r from-rose-500 to-red-500 text-white shadow-[0_10px_20px_-8px_rgba(244,63,94,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]'}`}
+                        ${hasVotedToEnd ? 'glass-inset text-slate-500 cursor-not-allowed' : 'btn-sheen press bg-rose-500 text-white '}`}
                 >
                     <span>{hasVotedToEnd ? t('sv.wait') : t('sv.endVote')}</span>
                     <span className="text-[9px] sm:text-[10px] normal-case opacity-80">{t('sv.voted', { count: readyPlayers.length, total: votesNeeded })}</span>

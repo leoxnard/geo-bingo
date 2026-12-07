@@ -15,7 +15,7 @@ export default function PrivacyPolicy() {
         <main className="relative flex min-h-screen flex-col items-center overflow-hidden bg-slate-950 p-8 md:p-24 text-slate-300 leading-relaxed">
             <GlassAmbience drifters={false} />
             <div className="glass relative mt-4 flex w-full max-w-3xl flex-col gap-6 rounded-3xl p-8 md:p-12">
-                <h1 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-4xl font-extrabold tracking-tighter text-transparent mb-4">Privacy Policy</h1>
+                <h1 className="pb-[0.12em] text-4xl font-extrabold tracking-tighter text-indigo-200 mb-4">Privacy Policy</h1>
 
                 <section>
                     <h2 className="text-2xl font-semibold text-slate-100 mb-2">1. Data Controller</h2>
@@ -110,7 +110,7 @@ export default function PrivacyPolicy() {
                     </ul>
                 </section>
 
-                <div className="my-6 h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                <div className="my-6 h-px w-full bg-transparent"></div>
 
                 <div className="flex flex-wrap items-center justify-center gap-3">
                     <Link href="/" className="glass press rounded-full px-4 py-2 text-sm font-bold uppercase tracking-widest text-slate-300 transition-colors hover:text-white">

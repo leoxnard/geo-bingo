@@ -1397,7 +1397,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 <h2 className="relative text-2xl font-bold mb-4 text-indigo-300 tracking-widest uppercase">{t('voting.noPathsFound')}</h2>
                 <p className="relative text-slate-400 mb-8">{t('voting.noPathsDesc')}</p>
                 {isHost && (
-                    <button type="button" onClick={onFinishGame} className="btn-sheen press relative px-6 py-3 bg-gradient-to-r from-emerald-500 to-green-500 rounded-xl font-bold shadow-[0_16px_32px_-10px_rgba(16,185,129,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                    <button type="button" onClick={onFinishGame} className="btn-sheen press relative px-6 py-3 bg-emerald-500 rounded-xl font-bold">
                         {t('voting.endGame')}
                     </button>
                 )}
@@ -1441,7 +1441,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 warn before jumping to the results. */}
             {showSkipConfirm && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-6 animate-in fade-in duration-200" role="dialog" aria-modal="true" onClick={() => setShowSkipConfirm(false)}>
-                    <div className="glass-dark w-full max-w-md rounded-3xl p-8 ring-1 ring-rose-400/40 shadow-[0_0_50px_rgba(244,63,94,0.35)] animate-in zoom-in-95 duration-200" onClick={(e) => e.stopPropagation()}>
+                    <div className="glass-dark w-full max-w-md rounded-3xl p-8 ring-1 ring-rose-400/40 animate-in zoom-in-95 duration-200" onClick={(e) => e.stopPropagation()}>
                         <h2 className="text-2xl font-black uppercase text-rose-300 mb-3 text-center tracking-wide">{t('voting.skipConfirmTitle')}</h2>
                         <p className="text-slate-300 text-center mb-8 leading-relaxed">{t('voting.skipConfirmBody')}</p>
                         <div className="flex gap-3">
@@ -1454,7 +1454,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                     setShowSkipConfirm(false);
                                     handleSkipToPodium();
                                 }}
-                                className="btn-sheen press flex-1 py-3 rounded-xl font-black uppercase text-sm bg-gradient-to-r from-rose-500 to-red-600 text-white shadow-[0_14px_28px_-10px_rgba(244,63,94,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]"
+                                className="btn-sheen press flex-1 py-3 rounded-xl font-black uppercase text-sm bg-rose-500 text-white"
                             >
                                 {t('voting.skipConfirmButton')}
                             </button>
@@ -1523,8 +1523,8 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                 y: -(height + 15),
                             })}
                         >
-                            <div className="glass-dark flex flex-col !border-indigo-400/60 rounded-lg overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] pointer-events-none w-[240px] animate-in fade-in slide-in-from-bottom-2 duration-200">
-                                <div className="bg-gradient-to-r from-indigo-500 to-violet-500 text-white px-3 py-2 text-center font-bold text-[11px] uppercase tracking-wider flex flex-col gap-0.5">
+                            <div className="glass-dark flex flex-col !border-indigo-400/60 rounded-lg overflow-hidden pointer-events-none w-[240px] animate-in fade-in slide-in-from-bottom-2 duration-200">
+                                <div className="bg-indigo-500 text-white px-3 py-2 text-center font-bold text-[11px] uppercase tracking-wider flex flex-col gap-0.5">
                                     {hoveredFinalMarker.categoryNames.map((name, i) => (
                                         <span key={i}>{labelForCategory(name)}</span>
                                     ))}
@@ -1553,8 +1553,8 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 <div className="absolute top-6 left-6 right-6 z-10 flex justify-between items-start pointer-events-none">
                     <div className="flex items-center gap-4">
                         <div>
-                            <h1 className="text-3xl font-black uppercase text-indigo-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{t('voting.journeyReplay')}</h1>
-                            <p className="text-white font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] mt-1">
+                            <h1 className="text-3xl font-black uppercase text-indigo-300 drop-">{t('voting.journeyReplay')}</h1>
+                            <p className="text-white font-bold drop- mt-1">
                                 {/* color player name with their path color */}
                                 <span className="glass-dark px-4 py-1.5 rounded-full text-slate-300">
                                     <span className="text-slate-400 font-bold">{t('voting.following')} </span>
@@ -1578,12 +1578,12 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                 <FaUsers size={18} />
                             </button>
                             {activeSubLatest && (
-                                <button type="button" onClick={handleAcceptVotes} className="btn-sheen press pointer-events-auto font-bold px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white shadow-[0_14px_28px_-10px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                                <button type="button" onClick={handleAcceptVotes} className="btn-sheen press pointer-events-auto font-bold px-6 py-3 rounded-xl bg-violet-500 text-white">
                                     {t('voting.acceptVotes')}
                                 </button>
                             )}
                             {currentRoundIndex < rounds.length - 1 && (
-                                <button type="button" onClick={() => setShowSkipConfirm(true)} title={t('voting.skipTitle')} className="btn-sheen press pointer-events-auto font-bold px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-red-500 text-white shadow-[0_14px_28px_-10px_rgba(244,63,94,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                                <button type="button" onClick={() => setShowSkipConfirm(true)} title={t('voting.skipTitle')} className="btn-sheen press pointer-events-auto font-bold px-6 py-3 rounded-xl bg-rose-500 text-white">
                                     {t('voting.skipTitle')}
                                 </button>
                             )}
@@ -1605,12 +1605,12 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 )}
 
                 {isLineComplete && !activeSubLatest && (
-                    <div className="glass-dark absolute bottom-6 left-1/2 -translate-x-1/2 z-40 p-6 rounded-2xl ring-1 ring-indigo-400/40 shadow-[0_0_50px_rgba(79,70,229,0.4)] w-[350px] text-center animate-in zoom-in-90 duration-300">
+                    <div className="glass-dark absolute bottom-6 left-1/2 -translate-x-1/2 z-40 p-6 rounded-2xl ring-1 ring-indigo-400/40 w-[350px] text-center animate-in zoom-in-90 duration-300">
                         <h2 className="text-2xl font-black uppercase text-indigo-300 mb-2">{t('voting.journeyOf', { player: roundLabel })}</h2>
                         <p className="text-slate-300 font-medium mb-6">{t('voting.complete')}</p>
 
                         {isHost ? (
-                            <button type="button" onClick={handleNextPlayer} className="btn-sheen press w-full py-3 rounded-xl font-black uppercase text-sm bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 text-white shadow-[0_14px_28px_-10px_rgba(99,102,241,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                            <button type="button" onClick={handleNextPlayer} className="btn-sheen press w-full py-3 rounded-xl font-black uppercase text-sm bg-violet-500 text-white">
                                 {currentRoundIndex < rounds.length - 1 ? t('voting.nextPlayer') : t('voting.showPodium')}
                             </button>
                         ) : (
@@ -1621,14 +1621,14 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
             </div>
 
             {/* Right Panel */}
-            <div className={`relative ${isNarrow ? 'w-full h-1/2' : 'w-1/2 h-full'} bg-slate-950 z-20 shadow-[-20px_0_50px_rgba(0,0,0,0.5)] overflow-hidden`}>
+            <div className={`relative ${isNarrow ? 'w-full h-1/2' : 'w-1/2 h-full'} bg-slate-950 z-20  overflow-hidden`}>
                 <GlassAmbience drifters={false} alpha={0.3} />
                 {/* Progress Bar */}
                 {isNarrow ? (
                     <div className="absolute left-0 top-0 right-0 h-1.5 z-40 bg-slate-950/60 border-b border-white/10">
                         <div
                             ref={progressBarRef}
-                            className={`absolute top-0 left-0 w-full h-full bg-indigo-500 shadow-[0_0_20px_2px_rgba(79,70,229,1)] origin-left`}
+                            className={`absolute top-0 left-0 w-full h-full bg-indigo-500  origin-left`}
                             style={{
                                 transform: 'scaleX(0)',
                                 transition: 'transform 0.1s linear',
@@ -1639,7 +1639,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                     <div className="absolute left-0 top-0 bottom-0 w-1.5 z-40 bg-slate-950/60 border-r border-white/10">
                         <div
                             ref={progressBarRef}
-                            className={`absolute top-0 left-0 w-full h-full bg-indigo-500 shadow-[0_0_20px_2px_rgba(79,70,229,1)] origin-top`}
+                            className={`absolute top-0 left-0 w-full h-full bg-indigo-500  origin-top`}
                             style={{
                                 transform: 'scaleY(0)',
                                 transition: 'transform 0.1s linear',
@@ -1699,7 +1699,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                         )}
                     </div>
 
-                    <div className="glass-dark w-full !border-x-0 !border-b-0 border-t !border-t-indigo-400/40 rounded-none p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] z-20">
+                    <div className="glass-dark w-full !border-x-0 !border-b-0 border-t !border-t-indigo-400/40 rounded-none p-6 z-20">
                         {displaySub && !selectedSubmission && !selectedFinalMarker ? (
                             <>
                                 <VotingPanel displaySub={displaySub} activeSubLatest={activeSubLatest} votingStats={votingStats} yesVotes={yesVotes} noVotes={noVotes} hypeVotes={hypeVotes} hasHyped={hasHypedActive} players={players} playerId={playerId} teamMode={teamMode} scaleVoting={isScaleCategory(votingMode, categoryVoteModes, displaySub.category)} onVote={handleVote} onHype={handleHype} onScaleVote={handleScaleVote} />
@@ -1757,10 +1757,10 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                 {/* BINGO BOARD CONTAINER */}
                 <div className={`absolute inset-0 flex flex-col items-center justify-center p-8 z-20 transition-all duration-500 ease-in-out ${isStreetViewVisible ? 'opacity-0 -translate-x-12 pointer-events-none' : 'opacity-100 translate-x-0 pointer-events-auto'}`}>
                     <div className="text-center mb-8">
-                        <h2 className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-3xl font-black text-transparent tracking-widest">{t('voting.boardOf', { player: roundLabel })}</h2>
+                        <h2 className="text-3xl font-black text-indigo-200 tracking-widest">{t('voting.boardOf', { player: roundLabel })}</h2>
                     </div>
 
-                    {submissions.filter((s) => roundPlayerIds.has(s.player_id)).length === 0 && <div className="glass-dark absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 p-6 rounded-2xl text-red-400 font-bold !border-red-500/50 text-center shadow-[0_0_30px_rgba(239,68,68,0.3)]">{t('voting.noSubmissionsForPlayer')}</div>}
+                    {submissions.filter((s) => roundPlayerIds.has(s.player_id)).length === 0 && <div className="glass-dark absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 p-6 rounded-2xl text-red-400 font-bold !border-red-500/50 text-center">{t('voting.noSubmissionsForPlayer')}</div>}
 
                     <div
                         ref={categoryRef}
@@ -1801,7 +1801,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                     }
                                     tileClass = 'glass text-white';
                                 } else {
-                                    tileClass = 'bg-indigo-600/30 border-indigo-400 text-indigo-100 shadow-[0_0_20px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.2)]';
+                                    tileClass = 'bg-indigo-600/30 border-indigo-400 text-indigo-100 ';
                                 }
                             }
 

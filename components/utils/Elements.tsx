@@ -67,7 +67,7 @@ interface ExitButtonProps {
 export const ExitButton = ({ onExit, style }: ExitButtonProps) => {
     const { t } = useT();
     return (
-        <button type="button" onClick={onExit} style={style} className="flex w-12 h-12 bg-gradient-to-br from-rose-500/80 to-red-600/75 border border-white/25 shadow-[0_16px_32px_-12px_rgba(244,63,94,0.55),inset_0_1px_0_rgba(255,255,255,0.3)] hover:brightness-125 text-white items-center justify-center rounded-md font-bold transition-transform hover:scale-105 active:scale-95" title={t('elements.exitStreetView')}>
+        <button type="button" onClick={onExit} style={style} className="flex w-12 h-12 bg-rose-500/80 border border-white/25 hover:brightness-125 text-white items-center justify-center rounded-md font-bold transition-transform hover:scale-105 active:scale-95" title={t('elements.exitStreetView')}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -193,7 +193,7 @@ export const ToggleButton = ({ classname, active, labelLeft, labelRight, iconLef
                     absolute top-1 bottom-1 left-1 w-[calc(50%-4px)]
                     rounded-lg transition-transform duration-300 ease-in-out
                     ${active === 'right' ? 'translate-x-full' : 'translate-x-0'}
-                    ${isHost ? 'bg-gradient-to-r from-indigo-500 to-violet-500 shadow-[0_8px_16px_-6px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]' : 'bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'}
+                    ${isHost ? 'bg-indigo-500 ' : 'bg-white/10 '}
                 `}
             />
 
@@ -277,7 +277,7 @@ export const MultiToggleButton = <T extends string | number>({ classname = '', o
                         className={`
                             absolute rounded-lg pointer-events-none z-0
                             transition-all duration-300 ease-in-out
-                            ${isHost ? 'bg-gradient-to-r from-indigo-500 to-violet-500 shadow-[0_8px_16px_-6px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]' : 'bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'}
+                            ${isHost ? 'bg-indigo-500 ' : 'bg-white/10 '}
                         `}
                         style={{
                             width: `${widthPct}%`,
@@ -346,7 +346,7 @@ export const RangeSlider = ({ classname, title, min, max, minLabel = String(min)
             <span className="font-black text-indigo-400 tabular-nums">{displayValue || value}</span>
         </div>
 
-        <div className="p-4 bg-[linear-gradient(160deg,rgba(15,23,42,0.5)_0%,rgba(15,23,42,0.4)_55%,rgba(30,27,75,0.38)_100%)] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.19),0_20px_40px_-14px_rgba(2,6,23,0.55)] rounded-xl flex flex-col gap-2">
+        <div className="p-4 bg-slate-900/50 border border-white/15 rounded-xl flex flex-col gap-2">
             <input type="range" title={title} min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(parseInt(e.target.value))} onMouseUp={onCommit} onTouchEnd={onCommit} className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-indigo-500 hover:accent-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all" />
             <div className="flex justify-between text-[10px] tracking-widest text-slate-500 font-bold px-1">
                 <span>{minLabel}</span>
@@ -418,16 +418,7 @@ export const Selection = ({ classname, title, options, value, onChange, disabled
                 <label className={`text-sm text-slate-300 ${stacked ? '' : 'flex-shrink-0'}`}>{title}</label>
 
                 <div className={`relative w-full ${stacked ? '' : 'max-w-[200px] sm:max-w-[250px]'}`} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
-                    <button
-                        ref={triggerRef}
-                        type="button"
-                        title={title}
-                        disabled={disabled}
-                        aria-haspopup="listbox"
-                        aria-expanded={open}
-                        onClick={toggleMenu}
-                        className="h-[42px] px-3 w-full rounded-lg bg-[linear-gradient(160deg,rgba(15,23,42,0.5)_0%,rgba(15,23,42,0.4)_55%,rgba(30,27,75,0.38)_100%)] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.19),0_20px_40px_-14px_rgba(2,6,23,0.55)] text-sm text-white cursor-pointer transition-colors focus:outline-none focus:border-indigo-500 hover:border-white/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between gap-2 text-left"
-                    >
+                    <button ref={triggerRef} type="button" title={title} disabled={disabled} aria-haspopup="listbox" aria-expanded={open} onClick={toggleMenu} className="h-[42px] px-3 w-full rounded-lg bg-slate-900/50 border border-white/15 text-sm text-white cursor-pointer transition-colors focus:outline-none focus:border-indigo-500 hover:border-white/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between gap-2 text-left">
                         <span className="truncate">{selected?.label ?? value}</span>
                         <FaCaretDown size={14} className={`shrink-0 text-slate-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
                     </button>
@@ -435,7 +426,7 @@ export const Selection = ({ classname, title, options, value, onChange, disabled
                     {open &&
                         menuRect &&
                         createPortal(
-                            <ul ref={menuRef} role="listbox" aria-label={title} style={{ left: menuRect.left, top: menuRect.top, width: menuRect.width }} className="fixed z-[9999] bg-slate-900 border border-white/15 rounded-lg shadow-[0_20px_40px_-14px_rgba(2,6,23,0.75)] py-1 max-h-60 overflow-y-auto [scrollbar-gutter:stable]">
+                            <ul ref={menuRef} role="listbox" aria-label={title} style={{ left: menuRect.left, top: menuRect.top, width: menuRect.width }} className="fixed z-[9999] bg-slate-900 border border-white/15 rounded-lg py-1 max-h-60 overflow-y-auto [scrollbar-gutter:stable]">
                                 {options.map((opt) => (
                                     <li key={opt.value} role="option" aria-selected={opt.value === value}>
                                         <button

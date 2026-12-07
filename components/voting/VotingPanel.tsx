@@ -138,7 +138,7 @@ export function VotingPanel({ displaySub, activeSubLatest, votingStats, yesVotes
                 ) : scaleVoting ? (
                     <div className="flex-1 flex flex-col gap-4">
                         <div className="flex items-center justify-center">
-                            <span className="text-5xl font-black text-indigo-400 tabular-nums drop-shadow-[0_0_12px_rgba(79,70,229,0.5)]">{sliderValue}</span>
+                            <span className="text-5xl font-black text-indigo-400 tabular-nums drop-">{sliderValue}</span>
                         </div>
                         <input
                             type="range"
@@ -147,14 +147,14 @@ export function VotingPanel({ displaySub, activeSubLatest, votingStats, yesVotes
                             step={1}
                             value={sliderValue}
                             onChange={(e) => setSliderValue(Number(e.target.value))}
-                            className="w-full h-3 rounded-full appearance-none cursor-pointer bg-slate-700 accent-indigo-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-indigo-500 [&::-webkit-slider-thumb]:shadow-[0_0_12px_rgba(79,70,229,0.7)] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-indigo-500 [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white"
+                            className="w-full h-3 rounded-full appearance-none cursor-pointer bg-slate-700 accent-indigo-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-indigo-500 [&::-webkit-slider-thumb]: [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-indigo-500 [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white"
                             style={{ background: `linear-gradient(to right, #4f46e5 0%, #4f46e5 ${(sliderValue / SCALE_MAX) * 100}%, #334155 ${(sliderValue / SCALE_MAX) * 100}%, #334155 100%)` }}
                         />
                         <div className="flex justify-between text-xs font-bold text-slate-500 px-1">
                             <span>{SCALE_MIN}</span>
                             <span>{SCALE_MAX}</span>
                         </div>
-                        <button type="button" onClick={() => activeSubLatest && onScaleVote(activeSubLatest, sliderValue)} className="btn-sheen press w-full py-4 rounded-xl font-black uppercase text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 text-white shadow-[0_14px_28px_-10px_rgba(99,102,241,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                        <button type="button" onClick={() => activeSubLatest && onScaleVote(activeSubLatest, sliderValue)} className="btn-sheen press w-full py-4 rounded-xl font-black uppercase text-lg bg-violet-500 text-white">
                             {existingScale !== null ? t('votingPanel.updateRating') : t('votingPanel.submitRating')}
                         </button>
                     </div>
@@ -162,28 +162,20 @@ export function VotingPanel({ displaySub, activeSubLatest, votingStats, yesVotes
                     <div className="flex-1 flex flex-col gap-3">
                         <div className="flex gap-4">
                             <div className="flex-1 flex flex-col gap-2">
-                                <button
-                                    type="button"
-                                    onClick={() => activeSubLatest && onVote(activeSubLatest, true)}
-                                    className={`w-full py-4 rounded-xl font-black uppercase text-lg border transition-all ${activeSubLatest?.votes?.[playerId] === true ? 'press bg-gradient-to-r from-emerald-500 to-green-500 border-transparent text-white shadow-[0_14px_28px_-10px_rgba(16,185,129,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass press border-transparent text-slate-300 hover:!border-green-400/60 hover:text-green-400'}`}
-                                >
+                                <button type="button" onClick={() => activeSubLatest && onVote(activeSubLatest, true)} className={`w-full py-4 rounded-xl font-black uppercase text-lg border transition-all ${activeSubLatest?.votes?.[playerId] === true ? 'press bg-emerald-500 border-transparent text-white ' : 'glass press border-transparent text-slate-300 hover:!border-green-400/60 hover:text-green-400'}`}>
                                     {t('common.yes')}
                                 </button>
                                 <div className="text-center text-green-400 font-bold text-sm tracking-wide">{t('votingPanel.votes', { count: yesVotes })}</div>
                             </div>
                             <div className="flex-1 flex flex-col gap-2">
-                                <button
-                                    type="button"
-                                    onClick={() => activeSubLatest && onVote(activeSubLatest, false)}
-                                    className={`w-full py-4 rounded-xl font-black uppercase text-lg border transition-all ${activeSubLatest?.votes?.[playerId] === false ? 'press bg-gradient-to-r from-rose-500 to-red-500 border-transparent text-white shadow-[0_14px_28px_-10px_rgba(244,63,94,0.6),inset_0_1px_0_rgba(255,255,255,0.3)]' : 'glass press border-transparent text-slate-300 hover:!border-red-400/60 hover:text-red-400'}`}
-                                >
+                                <button type="button" onClick={() => activeSubLatest && onVote(activeSubLatest, false)} className={`w-full py-4 rounded-xl font-black uppercase text-lg border transition-all ${activeSubLatest?.votes?.[playerId] === false ? 'press bg-rose-500 border-transparent text-white ' : 'glass press border-transparent text-slate-300 hover:!border-red-400/60 hover:text-red-400'}`}>
                                     {t('common.no')}
                                 </button>
                                 <div className="text-center text-red-400 font-bold text-sm tracking-wide">{t('votingPanel.votes', { count: noVotes })}</div>
                             </div>
                         </div>
                         <div className="flex items-center justify-center gap-3">
-                            <button type="button" onClick={() => activeSubLatest && onHype(activeSubLatest)} className={`px-5 py-2 rounded-lg font-bold uppercase text-sm border transition-all ${hasHyped ? 'press bg-gradient-to-r from-amber-400 to-orange-400 border-transparent text-slate-900 shadow-[0_12px_24px_-8px_rgba(251,191,36,0.6),inset_0_1px_0_rgba(255,255,255,0.45)]' : 'glass press border-transparent text-amber-300 hover:!border-amber-400/60'}`}>
+                            <button type="button" onClick={() => activeSubLatest && onHype(activeSubLatest)} className={`px-5 py-2 rounded-lg font-bold uppercase text-sm border transition-all ${hasHyped ? 'press bg-amber-400 border-transparent text-slate-900 ' : 'glass press border-transparent text-amber-300 hover:!border-amber-400/60'}`}>
                                 {t('votingPanel.bonus')}
                             </button>
                         </div>

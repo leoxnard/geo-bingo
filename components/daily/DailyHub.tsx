@@ -146,7 +146,7 @@ function Spotlight({ day, isToday, selected, streak }: { day: DailyRecentChallen
 
     return (
         <section className="glass relative overflow-hidden rounded-3xl p-6">
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-transparent to-fuchsia-500/10" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 hidden" />
             <FaMapMarkedAlt className="pointer-events-none absolute -right-6 -top-6 text-indigo-500/10" size={170} />
 
             <div className="relative z-10 flex flex-col gap-4">
@@ -198,7 +198,7 @@ function CtaButton({ day, isToday }: { day: DailyRecentChallenge; isToday: boole
     const [Icon, label] = status === 'won' || status === 'done' ? [FaEye, t('daily.viewResult')] : status === 'forfeit' ? [FaRedo, t('daily.replay')] : [FaPlay, t('daily.play')];
 
     return (
-        <Link href={href} className="btn-sheen press inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-6 py-3 font-bold uppercase tracking-wide text-white shadow-[0_14px_28px_-10px_rgba(99,102,241,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]">
+        <Link href={href} className="btn-sheen press inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-violet-500 px-6 py-3 font-bold uppercase tracking-wide text-white">
             <Icon size={13} /> {label}
         </Link>
     );

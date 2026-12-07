@@ -111,7 +111,7 @@ export default function InviteFriendsButton({ gameId }: { gameId: string }) {
                                 <li key={f.id} className="flex items-center gap-2 glass-inset rounded-lg p-1.5">
                                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-xs font-bold uppercase text-indigo-300">{f.name.charAt(0)}</div>
                                     <span className="min-w-0 flex-1 truncate text-sm text-white">{f.name}</span>
-                                    <button type="button" onClick={() => invite(f)} disabled={here || done || busyId === f.id} className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold uppercase transition-colors ${here ? 'bg-white/10 text-slate-400' : done ? 'bg-emerald-600/20 text-emerald-400' : 'press bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[0_8px_16px_-6px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] disabled:opacity-50'}`}>
+                                    <button type="button" onClick={() => invite(f)} disabled={here || done || busyId === f.id} className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold uppercase transition-colors ${here ? 'bg-white/10 text-slate-400' : done ? 'bg-emerald-600/20 text-emerald-400' : 'press bg-indigo-500 text-white  disabled:opacity-50'}`}>
                                         {here ? t('invites.inLobby') : done ? t('invites.invited') : busyId === f.id ? '…' : t('invites.invite')}
                                     </button>
                                 </li>

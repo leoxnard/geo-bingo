@@ -57,7 +57,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
 
                                 <div className="relative z-10 flex items-center justify-between w-full h-full gap-1.5 min-w-0">
                                     <div className="flex items-center flex-1 min-w-0 gap-1 h-full">
-                                        <span className={`text-xs leading-tight truncate font-medium px-1 ${foundSub ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
+                                        <span className={`text-xs leading-tight truncate font-medium px-1 ${foundSub ? 'text-white drop-' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
                                         {hint && (
                                             <div className="relative group flex-shrink-0 cursor-help" onClick={(e) => e.stopPropagation()}>
                                                 <FaInfoCircle className={`transition-colors ${foundSub ? 'text-white/70 hover:text-white' : 'text-slate-400 hover:text-white'}`} size={12} />
@@ -134,7 +134,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                 <div className="relative z-10 flex flex-col w-full">
                                     <div className="flex justify-between items-start w-full gap-1">
                                         <div className="flex items-center flex-1 min-w-0">
-                                            <span className={`text-sm truncate font-medium pb-1 ${getAiVerdictState(foundSub) === 'rejected' ? 'text-red-400' : foundSub ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
+                                            <span className={`text-sm truncate font-medium pb-1 ${getAiVerdictState(foundSub) === 'rejected' ? 'text-red-400' : foundSub ? 'text-white drop-' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
                                             {hint && (
                                                 <div className="ml-1.5 relative group flex-shrink-0 cursor-help" onClick={(e) => e.stopPropagation()}>
                                                     <FaInfoCircle className={`transition-colors ${foundSub ? 'text-white/70 hover:text-white' : 'text-slate-400 hover:text-white'}`} size={12} />
@@ -147,9 +147,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                         {foundSub?.ai_verdict === false && foundSub?.ai_reason ? (
                                             <AiReasonLabel reason={foundSub.ai_reason} />
                                         ) : (
-                                            <span className={`text-[10px] font-bold uppercase whitespace-nowrap flex-shrink-0 ${foundSub?.ai_verdict === false ? 'text-red-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : foundSub?.ai_verdict === true ? 'text-green-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : isBlocked ? 'text-red-500' : 'text-slate-500'}`}>
-                                                {foundSub?.ai_verdict === false ? t('sv.aiVerifyFailed') : foundSub?.ai_verdict === true ? t('sv.aiVerified') : foundSub ? t('sv.unverified') : isBlocked ? t('sv.locked') : t('sv.pending')}
-                                            </span>
+                                            <span className={`text-[10px] font-bold uppercase whitespace-nowrap flex-shrink-0 ${foundSub?.ai_verdict === false ? 'text-red-400 drop-' : foundSub?.ai_verdict === true ? 'text-green-400 drop-' : isBlocked ? 'text-red-500' : 'text-slate-500'}`}>{foundSub?.ai_verdict === false ? t('sv.aiVerifyFailed') : foundSub?.ai_verdict === true ? t('sv.aiVerified') : foundSub ? t('sv.unverified') : isBlocked ? t('sv.locked') : t('sv.pending')}</span>
                                         )}
                                     </div>
                                 </div>

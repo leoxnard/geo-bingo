@@ -69,7 +69,7 @@ export default async function HowToPlayPage() {
                     <FiArrowLeft aria-hidden /> {t('landing.backHome')}
                 </Link>
                 <div className="flex items-center gap-2">
-                    <span className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-lg font-bold tracking-tighter text-transparent">Geo BingBong</span>
+                    <span className="text-lg font-bold tracking-tighter text-indigo-200">Geo BingBong</span>
                 </div>
             </header>
 
@@ -123,7 +123,7 @@ export default async function HowToPlayPage() {
             <section className="relative border-t border-white/10">
                 <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 px-4 py-16 text-center sm:px-8">
                     <p className="max-w-xl text-lg font-medium text-slate-300">{t('home.tagline')}</p>
-                    <Link href="/" className="btn-sheen press inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-8 py-4 font-bold uppercase tracking-wide text-white shadow-[0_16px_32px_-10px_rgba(99,102,241,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                    <Link href="/" className="btn-sheen press inline-flex items-center gap-2 rounded-xl bg-violet-500 px-8 py-4 font-bold uppercase tracking-wide text-white">
                         {t('landing.backHome')} <FiArrowRight aria-hidden />
                     </Link>
                 </div>
