@@ -44,7 +44,7 @@ export const TEXT_CHAIN: ChainEntry[] = ['baidu/ernie-5.5-flash-preview:free', '
 // 6-image batch; the free models are the last resort. Benchmark 2026-12-06 on
 // real 6-image batches: Gemini 2.1 s, DeepSeek 2.7 s, Nemotron VL 3.2 s,
 // Particle 6.9 s with frequent 429s.
-export const VISION_CHAIN: ChainEntry[] = [{ provider: 'gemini', model: 'gemini-3.5-flash-lite' }, { provider: 'openrouter-paid', model: '~deepseek/deepseek-flash-latest' }, ...['nvidia/nemotron-3.5-super-vl:free', 'particle-ai/particle-1:free', 'openrouter/free'].map(free)];
+export const VISION_CHAIN: ChainEntry[] = [{ provider: 'gemini', model: 'gemini-flash-lite-latest' }, { provider: 'openrouter-paid', model: '~deepseek/deepseek-flash-latest' }, ...['nvidia/nemotron-3.5-super-vl:free', 'particle-ai/particle-1:free', 'openrouter/free'].map(free)];
 
 export const JEV_MODEL = 'typesafe/jev-1.14';
 
