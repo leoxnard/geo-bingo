@@ -1597,20 +1597,24 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
 
                     {isHost && (
                         // Same deep plate as the title, so the controls never sit loose on map labels.
-                        <div className="glass-dark flex flex-col items-end gap-2 rounded-xl p-2">
+                        <div className="glass-dark flex items-start gap-2 rounded-xl p-2">
+                            {(activeSubLatest || currentRoundIndex < rounds.length - 1) && (
+                                <div className="flex flex-col gap-2">
+                                    {activeSubLatest && (
+                                        <button type="button" onClick={handleAcceptVotes} className="press pointer-events-auto font-bold px-6 py-3 rounded-lg bg-sign-white text-plate hover:brightness-95">
+                                            {t('voting.acceptVotes')}
+                                        </button>
+                                    )}
+                                    {currentRoundIndex < rounds.length - 1 && (
+                                        <button type="button" onClick={() => setShowSkipConfirm(true)} title={t('voting.skipTitle')} className="press pointer-events-auto font-bold px-6 py-3 rounded-lg bg-red-600 text-white hover:bg-red-500">
+                                            {t('voting.skipTitle')}
+                                        </button>
+                                    )}
+                                </div>
+                            )}
                             <button type="button" onClick={() => setShowPlayers((v) => !v)} title={t('players.panelTitle')} className={`glass-dark press pointer-events-auto flex h-12 w-12 items-center justify-center rounded-md ${showPlayers ? 'bg-sign-white !text-plate' : 'text-white'}`}>
                                 <FaUsers size={18} />
                             </button>
-                            {activeSubLatest && (
-                                <button type="button" onClick={handleAcceptVotes} className="press pointer-events-auto font-bold px-6 py-3 rounded-lg bg-sign-white text-plate hover:brightness-95">
-                                    {t('voting.acceptVotes')}
-                                </button>
-                            )}
-                            {currentRoundIndex < rounds.length - 1 && (
-                                <button type="button" onClick={() => setShowSkipConfirm(true)} title={t('voting.skipTitle')} className="press pointer-events-auto font-bold px-6 py-3 rounded-lg bg-red-600 text-white hover:bg-red-500">
-                                    {t('voting.skipTitle')}
-                                </button>
-                            )}
                         </div>
                     )}
                 </div>
