@@ -14,40 +14,11 @@ paint. The how-to-play / features content lives on its own indexable page at
 import type { Metadata } from 'next';
 
 import HomeInteractive from '@/components/home/HomeInteractive';
+import { ROAD } from '@/components/home/roadGeometry';
+import RoadTraffic from '@/components/home/RoadTraffic';
 import { RoadsideScenery } from '@/components/home/Scenery';
 import { getServerLocale } from '@/lib/i18n/getServerLocale';
 import { translate } from '@/lib/i18n/translate';
-
-// Road geometry in a 1000x1000 box whose top edge is the horizon. Every line
-// runs through one vanishing point (x 500 at the horizon), so lanes stay
-// evenly spaced at every depth. Dashes are placed at equal distances along the
-// road in depth (screen y = K / depth), which is why they grow towards the
-// viewer instead of repeating at one screen interval.
-const spread = (y: number) => 1 + 0.0336 * y;
-const roadX = (y: number, offset: number) => 500 + offset * spread(y);
-const EDGE = 50;
-const LANE = EDGE / 3;
-const DEPTH_K = 2000;
-const DASH = 6;
-const GAP = 12;
-
-function laneDashes(): string {
-    const parts: string[] = [];
-    for (let near = 2; DEPTH_K / near > 20; near += DASH + GAP) {
-        const yNear = DEPTH_K / near;
-        const yFar = DEPTH_K / (near + DASH);
-        for (const offset of [-LANE, LANE]) {
-            parts.push(`M${roadX(yFar, offset).toFixed(1)} ${yFar.toFixed(1)}L${roadX(yNear, offset).toFixed(1)} ${yNear.toFixed(1)}`);
-        }
-    }
-    return parts.join('');
-}
-
-const ROAD = {
-    surface: `${roadX(0, -EDGE)},0 ${roadX(0, EDGE)},0 ${roadX(1000, EDGE)},1000 ${roadX(1000, -EDGE)},1000`,
-    edges: [-EDGE, EDGE].map((o) => `M${roadX(0, o)} 0L${roadX(1000, o)} 1000`),
-    dashes: laneDashes(),
-};
 
 export const metadata: Metadata = {
     alternates: { canonical: '/' },
@@ -85,9 +56,10 @@ export default async function Home() {
                     <path d={ROAD.dashes} stroke="var(--color-lane-dash)" strokeWidth="4" fill="none" vectorEffect="non-scaling-stroke" />
                 </svg>
                 <RoadsideScenery />
-                <p className="sign-plate relative max-w-xl bg-sign-white px-7 py-6 text-base leading-relaxed font-medium text-[#111] [--plate-line:#111] [--plate:var(--color-sign-white)]">{translate(locale, 'home.about')}</p>
+                <RoadTraffic />
+                <p className="sign-plate relative z-30 max-w-xl bg-sign-white px-7 py-6 text-base leading-relaxed font-medium text-[#111] [--plate-line:#111] [--plate:var(--color-sign-white)]">{translate(locale, 'home.about')}</p>
 
-                <footer className="relative mt-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 pt-10 text-sm font-semibold text-sign-white">
+                <footer className="relative z-30 mt-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 pt-10 text-sm font-semibold text-sign-white">
                     <a href="/impressum" className="underline-offset-4 hover:text-sign-white hover:underline">
                         {translate(locale, 'home.legalNotice')}
                     </a>

@@ -211,3 +211,19 @@ The signage changes with the country picked in the options menu (`lib/theme.ts`,
 Never hardcode a theme colour in a component; add a role token instead. A new country = one CSS block, an entry in `THEMES` and a `theme.<code>` string in all five locales.
 
 Each country also has its own landing scenery (`components/home/Scenery.tsx`): a horizon landscape, verge colour, roadside plants, a roadside sign and an animal that blinks. All four are rendered and `[data-scene]` CSS shows the active one. Ambient motion (drifting clouds, birds, blinking, wind turbines) lives on the landing only; app screens stay still apart from functional feedback.
+
+## Details, motion and sound (polish pass, Dec 2026)
+
+Small authored details that make the road world feel built, not assembled. Each has one job; do not scatter more of them.
+
+- **Gantry** (landing): a truss beam (two chords and a zigzag lattice, `--color-gantry` / `--color-gantry-dark`) on two posts with a shaded flank, base plate and concrete footing. The plate hangs from the beam on two clamps 24px below it and settles once after load (`.plate-swing`, a damped 1.6s swing). The lobby header reuses the same plate-on-clamps idea (`FEATURES.lobbySignHeader`).
+- **Lookout** (landing, `sm` and up): a road worker in hi-vis orange sits on the beam with binoculars, legs swinging, and raises the binoculars every 9s. The explorer of the game, kept tiny.
+- **Road traffic** (`components/home/RoadTraffic.tsx`, geometry in `roadGeometry.ts`): delineator posts (white, black band; one amber reflector on the right, two round ones on the left) on both verges, and every 14-26s a car that overtakes the viewer and drives to the horizon on the theme's side of the road. Clicking it honks. Items are positioned in HTML by their road point so they keep their proportions.
+- **How-to-play route** (`components/how-to-play/`): one continuous road from the horizon strip to a stop line in the footer, delineators, sign posts under the step plates and a scroll-driven car.
+- **Podium**: the plates rise with a sheet-metal clunk; the winner reveal drops one burst of tiny sign-plate confetti (`components/podium/SignConfetti.tsx`).
+
+Every one of these animations is listed in the `prefers-reduced-motion` blocks; the car and the confetti are not rendered at all there.
+
+### Sound
+
+All effects are real recordings (CC0 / public domain, sources in `public/sounds/CREDITS.md`), played through `SoundProvider`. Never add synthesized beeps. Buttons get the soft click automatically; a control with its own sound sets `data-sound="none"` (the Street View capture buttons, whose sound is the camera shutter played in `handleSubmit`).

@@ -28,7 +28,7 @@ export function AiReasonLabel({ reason }: { reason: string }) {
     const hide = useCallback(() => setPos(null), []);
 
     return (
-        <span ref={ref} onMouseEnter={show} onMouseLeave={hide} onClick={(e) => e.stopPropagation()} className="text-[10px] font-bold uppercase whitespace-nowrap flex-shrink-0 text-red-400 drop- underline decoration-dotted underline-offset-2 cursor-help">
+        <span ref={ref} onMouseEnter={show} onMouseLeave={hide} onClick={(e) => e.stopPropagation()} className="text-[10px] font-bold uppercase whitespace-nowrap flex-shrink-0 text-red-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] underline decoration-dotted underline-offset-2 cursor-help">
             {t('sv.aiVerifyFailed')}
             {pos &&
                 typeof document !== 'undefined' &&

@@ -22,6 +22,7 @@
     --color-sky-horizon: #e3e7ea;
     --color-road: #5c5f64;
     --color-gantry: #8d9399;
+    --color-gantry-dark: #6c7278;
     --color-grass: #5d9140;
     --color-horizon-rail: #6f8f8a;
     --font-sans: var(--font-overpass), Arial, sans-serif;
@@ -229,6 +230,100 @@ html[data-theme='jp'] [data-scene='jp'] {
     }
 }
 
+/* Landing gantry and road (components/home/HomeInteractive.tsx, RoadTraffic.tsx). */
+/* The direction sign settles on its clamps once after load, like a plate that
+   was just hung: a small damped swing around its top edge, visible throughout. */
+.plate-swing {
+    transform-origin: 50% -26px;
+    animation: plate-swing 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes plate-swing {
+    0% {
+        transform: rotate(-1.1deg);
+    }
+    35% {
+        transform: rotate(0.55deg);
+    }
+    65% {
+        transform: rotate(-0.2deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+/* The lookout on the beam swings his legs and now and then raises the binoculars. */
+.lookout-legs {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: lookout-legs 2.8s ease-in-out infinite alternate;
+}
+@keyframes lookout-legs {
+    from {
+        transform: rotate(-9deg);
+    }
+    to {
+        transform: rotate(9deg);
+    }
+}
+.lookout-arms {
+    animation: lookout-arms 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes lookout-arms {
+    0%,
+    55%,
+    100% {
+        transform: translateY(0);
+    }
+    62%,
+    90% {
+        transform: translateY(-12px);
+    }
+}
+/* Honking at the passing car: a short hop and a flash of the brake lights. */
+.road-car.car-honk {
+    animation: car-hop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.road-car.car-honk .car-light {
+    animation: car-brake 0.9s ease-out;
+}
+@keyframes car-hop {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    40% {
+        translate: 0 -8%;
+    }
+}
+@keyframes car-brake {
+    0%,
+    60% {
+        fill: #ff3b2f;
+    }
+}
+
+/* Podium winner reveal (components/podium/SignConfetti.tsx): one burst of
+   tiny sign plates that tumble down and fade, then the layer is inert. */
+.sign-confetti-piece {
+    opacity: 0;
+    animation-name: sign-confetti-fall;
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
+    animation-fill-mode: both;
+}
+@keyframes sign-confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translate(0, -20px) rotate(0deg);
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), 420px) rotate(var(--spin));
+    }
+}
+
 /* Sign-world pages paint edge to edge: the reserved scrollbar gutter would show
    the legacy slate body background as a strip down the right edge. */
 html:has(.sign-world) {
@@ -348,7 +443,8 @@ html:has(.sign-world) {
     box-shadow: inset 0 0 0 1.5px rgba(242, 241, 236, 0.45);
 }
 
-/* Former hover light sweep; kept as a no-op hook so markup needs no change. */
+/* Former hover light sweep, removed by the Flat Enamel Rule; kept as a no-op
+   hook so existing markup needs no change. */
 .btn-sheen {
     position: relative;
 }
@@ -371,10 +467,16 @@ html:has(.sign-world) {
     .bird-flight,
     .bird-flap,
     .blink,
-    .turbine {
+    .turbine,
+    .plate-swing,
+    .lookout-legs,
+    .lookout-arms,
+    .road-car.car-honk,
+    .road-car.car-honk .car-light {
         animation: none;
     }
-    .btn-sheen::after {
+    .road-car,
+    .sign-confetti {
         display: none;
     }
     .press,
@@ -617,3 +719,135 @@ input::-webkit-inner-spin-button {
         grid-template-rows: repeat(25, minmax(50px, 1fr));
     }
 }
+
+/* === How-to-play route === */
+.how-to-play-route {
+    --route-approach: 4.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto var(--route-approach) auto;
+}
+
+.how-to-play-route::before {
+    content: '';
+    grid-area: 3 / 1 / 5;
+    background: var(--color-road);
+    border-top: 2px solid var(--color-lane-dash);
+}
+
+.how-to-play-road {
+    --route-delineator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 132'%3E%3Cpath d='M0 17l2-3h5v17H0Z' fill='%23f2f1ec'/%3E%3Cpath d='M0 18h7v6H0Z' fill='%23292d30'/%3E%3Cpath d='M3 19h2v3H3Z' fill='%23e3e7ea'/%3E%3C/svg%3E");
+    position: relative;
+    grid-area: 1 / 1 / 4;
+    justify-self: start;
+    width: 44px;
+    margin-left: 18px;
+    border-left: 2px solid var(--color-lane-left);
+    border-right: 2px solid var(--color-lane-right);
+    background: var(--color-road);
+    pointer-events: none;
+}
+
+.how-to-play-road::before,
+.how-to-play-road::after {
+    content: '';
+    position: absolute;
+    inset-block: 0 var(--route-approach);
+    width: 7px;
+    background: var(--route-delineator) 0 0 / 7px 132px no-repeat space;
+}
+
+.how-to-play-road::before {
+    right: calc(100% + 7px);
+}
+
+.how-to-play-road::after {
+    left: calc(100% + 7px);
+}
+
+.how-to-play-lane-dashes {
+    position: absolute;
+    inset-block: 0 12px;
+    left: 50%;
+    width: 4px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(to bottom, var(--color-lane-dash) 0 28px, transparent 28px 68px);
+}
+
+.how-to-play-stop-line {
+    position: absolute;
+    inset: auto 3px 0;
+    height: 4px;
+    background: var(--color-lane-dash);
+}
+
+.how-to-play-mount::before {
+    content: '';
+    position: absolute;
+    inset: auto auto -18px 22px;
+    width: 9px;
+    height: 25px;
+    border-right: 2px solid rgb(0 0 0 / 18%);
+    background: var(--color-gantry);
+}
+
+.how-to-play-car-track {
+    display: none;
+    position: absolute;
+    inset-block: 8px 36px;
+    left: 25%;
+    width: 13px;
+    margin-left: -6.5px;
+}
+
+@media (min-width: 48rem) {
+    .how-to-play-road {
+        justify-self: center;
+        width: 112px;
+        margin-left: 0;
+        border-left-width: 4px;
+        border-right-width: 4px;
+    }
+
+    .how-to-play-lane-dashes {
+        width: 6px;
+        background: repeating-linear-gradient(to bottom, var(--color-lane-dash) 0 44px, transparent 44px 92px);
+    }
+
+    .how-to-play-stop-line {
+        inset-inline: 5px;
+    }
+
+    .how-to-play-route li:nth-child(odd) > .how-to-play-mount::before {
+        right: 26px;
+        left: auto;
+    }
+
+    .how-to-play-car-track {
+        inset-block-end: 54px;
+        width: 23px;
+        margin-left: -11.5px;
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    .how-to-play-car-track {
+        display: block;
+        animation: how-to-play-drive auto linear both;
+        animation-timeline: scroll(root);
+    }
+
+    @keyframes how-to-play-drive {
+        to {
+            transform: translateY(100%);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .how-to-play-car-track {
+        display: none;
+        animation: none;
+    }
+}
+/* === End how-to-play route === */

@@ -119,4 +119,15 @@ export const FEATURES = {
      * scripts/getProcessedCountryBorders.py. Off → the route 404s.
      */
     presetExport: true,
+
+    // ── Design layout variants ───────────────────────────────────────────────
+    // Layout changes from the road-sign polish pass. Each one is reversible:
+    // `false` brings back the previous layout unchanged.
+
+    /**
+     * Lobby header as a hanging direction plate with the lobby code in an
+     * exit-number box beside the wordmark. Off → the plain "GeoBingBong" text
+     * heading the lobby had before.
+     */
+    lobbySignHeader: true,
 } as const;

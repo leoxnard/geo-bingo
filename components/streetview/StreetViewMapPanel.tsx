@@ -146,6 +146,7 @@ export default function StreetViewMapPanel(props: StreetViewMapPanelProps) {
                                 <li
                                     key={`${i}-${cat}`}
                                     role="button"
+                                    data-sound="none"
                                     tabIndex={0}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter' || e.key === ' ') {

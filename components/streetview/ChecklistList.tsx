@@ -62,7 +62,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
 
                                 <div className="relative z-10 flex items-center justify-between w-full h-full gap-1.5 min-w-0">
                                     <div className="flex items-center flex-1 min-w-0 gap-1 h-full">
-                                        <span className={`text-xs leading-tight truncate font-medium px-1 ${foundSub ? 'text-white drop-' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
+                                        <span className={`text-xs leading-tight truncate font-medium px-1 ${foundSub ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
                                         {hint && (
                                             <div className="relative group flex-shrink-0 cursor-help" onClick={(e) => e.stopPropagation()}>
                                                 <FaInfoCircle className={`transition-colors ${foundSub ? 'text-white/70 hover:text-white' : 'text-slate-300 hover:text-white'}`} size={12} />
@@ -77,6 +77,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                         {!foundSub ? (
                                             <button
                                                 type="button"
+                                                data-sound="none"
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     handleSubmit(cat);
@@ -91,6 +92,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                                 {!exclusiveMode && (
                                                     <button
                                                         type="button"
+                                                        data-sound="none"
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             handleSubmit(cat);
@@ -143,7 +145,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                 <div className="relative z-10 flex flex-col w-full">
                                     <div className="flex justify-between items-start w-full gap-1">
                                         <div className="flex items-center flex-1 min-w-0">
-                                            <span className={`text-sm truncate font-medium pb-1 ${getAiVerdictState(foundSub) === 'rejected' ? 'text-red-400' : foundSub ? 'text-white drop-' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
+                                            <span className={`text-sm truncate font-medium pb-1 ${getAiVerdictState(foundSub) === 'rejected' ? 'text-red-400' : foundSub ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : isBlocked ? 'text-red-400' : 'text-white'}`}>{labelByCategory[cat] ?? cat}</span>
                                             {hint && (
                                                 <div className="ml-1.5 relative group flex-shrink-0 cursor-help" onClick={(e) => e.stopPropagation()}>
                                                     <FaInfoCircle className={`transition-colors ${foundSub ? 'text-white/70 hover:text-white' : 'text-slate-300 hover:text-white'}`} size={12} />
@@ -167,6 +169,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                     {!foundSub ? (
                                         <button
                                             type="button"
+                                            data-sound="none"
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 handleSubmit(cat);
@@ -181,6 +184,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                             {!exclusiveMode && (
                                                 <button
                                                     type="button"
+                                                    data-sound="none"
                                                     onClick={(e) => {
                                                         e.stopPropagation();
                                                         handleSubmit(cat);
@@ -197,7 +201,7 @@ export default function ChecklistList({ listLayout, isPortrait, setGridEl, myBoa
                                                     e.stopPropagation();
                                                     jumpToLocation(foundSub);
                                                 }}
-                                                className={`${exclusiveMode ? 'flex-1' : 'flex-[0.5]'} bg-sign-white text-[#111] hover:brightness-90 text-[9px] px-2 py-1.5 text-white font-bold rounded-md uppercase transition-colors`}
+                                                className={`${exclusiveMode ? 'flex-1' : 'flex-[0.5]'} bg-sign-white text-[#111] hover:brightness-90 text-[9px] px-2 py-1.5 font-bold rounded-md uppercase transition-colors`}
                                             >
                                                 {t('sv.view')}
                                             </button>

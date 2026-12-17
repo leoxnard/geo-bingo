@@ -14,7 +14,6 @@ plates (winner on a yellow plate); the reveal is a plain grow/fade sequence.
 import { useState, useEffect, useRef } from 'react';
 
 import { useRouter } from 'next/navigation';
-import Confetti from 'react-confetti';
 
 import { recordGameResult } from '@/lib/account';
 import { buildPresetSeedFromGame } from '@/lib/community';
@@ -24,6 +23,7 @@ import { useSounds } from '@/lib/sound/SoundProvider';
 
 import { getHostToken } from '../lib/hostToken';
 import { supabase } from '../lib/supabase';
+import SignConfetti from './podium/SignConfetti';
 import { GameFind, ScoreEntity, PlayerStats, PodiumViewProps } from './utils/types';
 import { isScaleCategory, mixedScaleScore, tallyVotes, tallyScale, type CategoryVoteModes, type VotingMode } from './utils/votes';
 
@@ -39,7 +39,6 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
     const [endCondition, setEndCondition] = useState<string>('');
     const [votingMode, setVotingMode] = useState<VotingMode>('yes_no');
     const [animPhase, setAnimPhase] = useState(0);
-    const [windowDim, setWindowDim] = useState({ width: 0, height: 0 });
     // Records this player's result exactly once per mount; the RPC is also
     // idempotent per round, so a refresh/remount never double-counts.
     const recordedRef = useRef(false);
@@ -47,9 +46,10 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
     // Fanfare on the winner reveal (animPhase 4, same beat as the confetti), once.
     const fanfarePlayedRef = useRef(false);
 
+    // The podium plates rise with a light sheet-metal clunk.
     useEffect(() => {
-        setWindowDim({ width: window.innerWidth, height: window.innerHeight });
-    }, []);
+        if (animPhase === 1) play('plate');
+    }, [animPhase, play]);
 
     useEffect(() => {
         if (fanfarePlayedRef.current) return;
@@ -420,15 +420,8 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
         return t('podium.winnerMostPoints');
     };
 
-    const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     return (
         <div className="relative min-h-screen flex flex-col items-center p-4 bg-slate-950 text-white overflow-hidden">
-            {animPhase >= 4 && !prefersReducedMotion && (
-                <div className="absolute inset-0 pointer-events-none z-[100] overflow-hidden">
-                    <Confetti width={windowDim.width} height={windowDim.height} recycle={false} numberOfPieces={500} gravity={0.15} />
-                </div>
-            )}
             <style>{`
                 /* Plain fade for the name labels (no bounce or overshoot). */
                 @keyframes revealIn {
@@ -473,7 +466,10 @@ export default function PodiumView({ gameId, isHost, teamMode, playerId }: Podiu
                 </div>
 
                 {/* THE PODIUM */}
-                <div className="flex items-end justify-center gap-4 md:gap-8 mt-4 w-full">
+                <div className="relative flex items-end justify-center gap-4 md:gap-8 mt-4 w-full">
+                    {animPhase >= 4 && rank1.length > 0 && <SignConfetti />}
+                    {/* The plates stand on a painted stop line, the finish of the route. */}
+                    <span aria-hidden className={`absolute -bottom-1.5 left-1/2 h-1.5 w-[calc(100%-2rem)] max-w-[40rem] -translate-x-1/2 bg-sign-white ${animPhase >= 1 ? 'animate-fade-in' : 'opacity-0'}`} />
                     {/* 2nd Place */}
                     {rank2.length > 0 && (
                         <div className={`relative flex flex-col items-center w-32 md:w-40 origin-bottom ${animPhase >= 1 ? 'animate-grow-up' : 'scale-y-0 opacity-0'}`}>

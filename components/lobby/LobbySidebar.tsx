@@ -34,6 +34,9 @@ interface Player {
 }
 
 interface LobbySidebarProps {
+    // Streamer privacy: masks the lobby code and link (shared with the lobby header).
+    blurLobbyInfo: boolean;
+    setBlurLobbyInfo: (blur: boolean) => void;
     gameId: string;
     players: Player[];
     onlinePlayers: string[];
@@ -99,7 +102,7 @@ export default function LobbySidebar(props: LobbySidebarProps) {
 
     const [isMounted, setIsMounted] = useState(false);
     const [teamCount, setTeamCount] = useState(1);
-    const [blurLobbyInfo, setBlurLobbyInfo] = useState(true);
+    const { blurLobbyInfo, setBlurLobbyInfo } = props;
 
     useEffect(() => {
         const timer = setTimeout(() => {

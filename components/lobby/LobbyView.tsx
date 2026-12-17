@@ -17,6 +17,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import toast from 'react-hot-toast';
 
+import { FEATURES } from '@/lib/featureFlags';
 import { CategoryLanguage, Locale, normalizeLocale } from '@/lib/i18n/locales';
 import OptionsButton from '@/lib/settings/OptionsButton';
 
@@ -97,6 +98,7 @@ export default function LobbyView(props: LobbyViewProps) {
     const MAXGRIDSIZE = 6;
 
     const [showCommunityPresets, setShowCommunityPresets] = useState(false);
+    const [blurLobbyInfo, setBlurLobbyInfo] = useState(true);
     const isPendingSyncRef = useRef(false);
 
     const handleImportPreset = (preset: CommunityPreset) => {
@@ -248,7 +250,20 @@ export default function LobbyView(props: LobbyViewProps) {
         <div className="min-h-screen flex flex-col items-center px-4 pb-6 pt-14 sm:pt-8 sm:pb-8 lg:p-10 sign-world bg-slate-950 text-sign-white relative overflow-hidden">
             <OptionsButton />
             <div className="relative flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-8 sm:mb-12 hidden sm:flex">
-                <h1 className="text-6xl font-black tracking-[-0.02em] text-sign-white">GeoBingBong</h1>
+                {FEATURES.lobbySignHeader ? (
+                    // A direction plate on two clamps, like the landing gantry sign;
+                    // the lobby code sits in the exit-number box as the destination.
+                    <div className="sign-plate plate-swing relative flex items-center gap-5 bg-plate px-7 py-4 [--plate:var(--color-plate)]">
+                        <span aria-hidden className="absolute -top-[22px] left-[18%] h-[26px] w-3 bg-gantry" />
+                        <span aria-hidden className="absolute -top-[22px] right-[18%] h-[26px] w-3 bg-gantry" />
+                        <span className="max-w-[9ch] truncate rounded-md border-[3px] border-sign-white px-2.5 py-1 font-mono text-xl font-black tracking-widest uppercase" style={blurLobbyInfo ? { color: 'transparent', textShadow: '0 0 10px rgba(242, 241, 236, 0.9)' } : undefined}>
+                            {props.gameId}
+                        </span>
+                        <h1 className="text-5xl font-black tracking-[-0.02em] text-sign-white">GeoBingBong</h1>
+                    </div>
+                ) : (
+                    <h1 className="text-6xl font-black tracking-[-0.02em] text-sign-white">GeoBingBong</h1>
+                )}
             </div>
 
             <div className="relative flex flex-col lg:flex-row gap-4 sm:gap-6 w-full max-w-5xl">
@@ -285,6 +300,8 @@ export default function LobbyView(props: LobbyViewProps) {
                 </div>
 
                 <LobbySidebar
+                    blurLobbyInfo={blurLobbyInfo}
+                    setBlurLobbyInfo={setBlurLobbyInfo}
                     gameId={props.gameId}
                     players={props.players}
                     onlinePlayers={props.onlinePlayers}

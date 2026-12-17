@@ -22,6 +22,7 @@ import toast from 'react-hot-toast';
 import { useT } from '@/lib/i18n/I18nProvider';
 import { getLastMapPoint, setLastMapPoint } from '@/lib/lastMapPoint';
 import { useSettings } from '@/lib/settings/SettingsProvider';
+import { useSounds } from '@/lib/sound/SoundProvider';
 
 import RoundControls from './RoundControls';
 import { initialWorldZoom, ROOMY_GAP, ROOMY_MIN, safeStartCenter } from './streetViewHelpers';
@@ -40,6 +41,7 @@ import { useViewport } from '../utils/useViewport';
 
 export default function StreetView({ myBoard, gameId, playerId, gameMode = 'list', teamMode = 'ffa', gridSize = 3, startingPoint = 'open-world', gameBoundary = '[]', endCondition = 'timer', timeLeft, readyPlayers, players, hideMapSymbols = false, hideMiniMap = false, exclusiveMode = false, allowHints = true, aiEndGame = true, onVoteEnd, notifyGameEvent, hintByCategory = {}, labelByCategory = {}, isHost, onlinePlayers = [], gameHostId, kickPlayer, banPlayer, makeHost }: StreetViewProps) {
     const { t } = useT();
+    const { play } = useSounds();
     const { settings } = useSettings();
     // Latest master volume, read inside the timer-sound effect without making it
     // a dependency (we don't want a volume change to retrigger the sounds).
@@ -316,13 +318,13 @@ export default function StreetView({ myBoard, gameId, playerId, gameMode = 'list
         if (volumeRef.current <= 0) return;
 
         if (timeLeft === 61) {
-            const alertSound = new Audio('/sounds/ticking.wav');
+            const alertSound = new Audio('/sounds/ticking.mp3');
             alertSound.volume = 0.4 * volumeRef.current;
             alertSound.play().catch((e) => console.warn('Audio playback failed', e));
         }
 
         if (timeLeft === 11) {
-            const tickSound = new Audio('/sounds/countdown.wav');
+            const tickSound = new Audio('/sounds/countdown.mp3');
             tickSound.volume = 0.3 * volumeRef.current;
             tickSound.play().catch((e) => console.warn('Audio playback failed', e));
         }
@@ -501,6 +503,9 @@ export default function StreetView({ myBoard, gameId, playerId, gameMode = 'list
             setSubmittingCategory(null);
             return;
         }
+        // The capture buttons opt out of the global click, so the shutter is the
+        // one sound of taking a find (keyboard shortcuts land here too).
+        play('shutter');
 
         // Capture time on the same clock as the path points, so the voting replay
         // can place this submission by time (correct even when the path revisits a spot).

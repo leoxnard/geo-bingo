@@ -15,7 +15,7 @@ Two ways sounds fire:
      wiring needed. Opt out with `data-sound="none"`, or swap the effect with
      `data-sound="<name>"` on the button (or an ancestor).
 
-  2. Special moments — components call `useSounds().play('verify-accept' | …)`
+  2. Special moments — components call `useSounds().play('verify-accept' | 'shutter' | …)`
      directly (AI verdicts, podium reveal) where there's no click to hook.
 
 Timer sounds (ticking / countdown) still live in StreetView on plain Audio; they
@@ -34,13 +34,16 @@ import { useSettings } from '@/lib/settings/SettingsProvider';
 // `interrupt` restarts an in-flight instance instead of overlapping — right for a
 // single click, wrong for slider ticks (we WANT those to stack into a "brrrt").
 const SOUNDS = {
-    click: { src: '/sounds/click.wav', volume: 0.35, interrupt: true },
-    denied: { src: '/sounds/denied.wav', volume: 0.5, interrupt: true },
-    'slider-tick': { src: '/sounds/slider-tick.wav', volume: 0.3, interrupt: false },
-    'verify-accept': { src: '/sounds/verify-accept.wav', volume: 0.55, interrupt: false },
-    'verify-reject': { src: '/sounds/verify-reject.wav', volume: 0.5, interrupt: false },
-    'categories-ready': { src: '/sounds/categories-ready.wav', volume: 0.55, interrupt: false },
-    'podium-first': { src: '/sounds/podium-first.wav', volume: 0.65, interrupt: false },
+    click: { src: '/sounds/click.mp3', volume: 0.35, interrupt: true },
+    denied: { src: '/sounds/denied.mp3', volume: 0.5, interrupt: true },
+    'slider-tick': { src: '/sounds/slider-tick.mp3', volume: 0.3, interrupt: false },
+    'verify-accept': { src: '/sounds/verify-accept.mp3', volume: 0.55, interrupt: false },
+    'verify-reject': { src: '/sounds/verify-reject.mp3', volume: 0.5, interrupt: false },
+    'categories-ready': { src: '/sounds/categories-ready.mp3', volume: 0.55, interrupt: false },
+    'podium-first': { src: '/sounds/podium-first.mp3', volume: 0.65, interrupt: false },
+    shutter: { src: '/sounds/shutter.mp3', volume: 0.5, interrupt: true },
+    horn: { src: '/sounds/horn.mp3', volume: 0.4, interrupt: true },
+    plate: { src: '/sounds/plate.mp3', volume: 0.45, interrupt: true },
 } as const;
 
 export type SoundName = keyof typeof SOUNDS;
@@ -70,8 +73,8 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     );
 
     // Arm on the first pointer/key interaction, then mount <SoundEngine>, which is
-    // what actually instantiates the 7 useSound hooks (and downloads the .wav
-    // files). This keeps ~264 KB of audio off every page's load path.
+    // what actually instantiates the useSound hooks (and downloads the audio
+    // files). This keeps ~100 KB of audio off every page's load path.
     const [armed, setArmed] = useState(false);
     useEffect(() => {
         if (armed) return;
@@ -135,6 +138,9 @@ function SoundEngine({ master, playersRef }: { master: number; playersRef: React
     const [playReject] = useSound(SOUNDS['verify-reject'].src, { volume: SOUNDS['verify-reject'].volume * master });
     const [playCategories] = useSound(SOUNDS['categories-ready'].src, { volume: SOUNDS['categories-ready'].volume * master });
     const [playPodium] = useSound(SOUNDS['podium-first'].src, { volume: SOUNDS['podium-first'].volume * master });
+    const [playShutter] = useSound(SOUNDS.shutter.src, { volume: SOUNDS.shutter.volume * master, interrupt: SOUNDS.shutter.interrupt });
+    const [playHorn] = useSound(SOUNDS.horn.src, { volume: SOUNDS.horn.volume * master, interrupt: SOUNDS.horn.interrupt });
+    const [playPlate] = useSound(SOUNDS.plate.src, { volume: SOUNDS.plate.volume * master, interrupt: SOUNDS.plate.interrupt });
 
     const players = useMemo<Players>(
         () => ({
@@ -145,8 +151,11 @@ function SoundEngine({ master, playersRef }: { master: number; playersRef: React
             'verify-reject': playReject,
             'categories-ready': playCategories,
             'podium-first': playPodium,
+            shutter: playShutter,
+            horn: playHorn,
+            plate: playPlate,
         }),
-        [playClick, playDenied, playTick, playAccept, playReject, playCategories, playPodium],
+        [playClick, playDenied, playTick, playAccept, playReject, playCategories, playPodium, playShutter, playHorn, playPlate],
     );
 
     // Consumers read the latest players through the shared ref so a volume change
