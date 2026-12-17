@@ -29,6 +29,24 @@ import { hasHyped, isScaleCategory, tallyVotes, tallyScale, HYPE_PREFIX } from '
 import { VotingPanel } from './voting/VotingPanel';
 
 const MAX_ANIMATION_DURATION = 8000;
+// Closest zoom used when framing a route. fitBounds zooms as far as the map goes
+// (22) when every point sits on nearly the same spot — a player who barely moved —
+// and the map then shows no tiles at all, just a blank white area.
+const MAX_ROUTE_ZOOM = 17;
+
+const fitRoute = (map: google.maps.Map, points: { lat: number; lng: number }[]) => {
+    const bounds = new window.google.maps.LatLngBounds();
+    points.forEach((p) => bounds.extend({ lat: p.lat, lng: p.lng }));
+    map.fitBounds(bounds, 80);
+    const capZoom = () => {
+        const zoom = map.getZoom();
+        if (typeof zoom === 'number' && zoom > MAX_ROUTE_ZOOM) map.setZoom(MAX_ROUTE_ZOOM);
+    };
+    // fitBounds applies its zoom at once on a laid-out map, later on one that is
+    // still sizing itself, so check both now and once the map settles.
+    capZoom();
+    window.google.maps.event.addListenerOnce(map, 'idle', capZoom);
+};
 
 // Distinct colours for the simultaneous teammate paths in a team round.
 const PATH_COLORS = ['#ffffff', '#f5b800', '#4ade80', '#fb923c', '#60a5fa', '#f87171'];
@@ -441,6 +459,9 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
         // The new round republishes its cursor from scratch; forget what we acted
         // on in the old one so an identical value still registers as a change.
         lastCursorRef.current = null;
+        // Drop the old round's saved map view, or un-pausing into the new round
+        // restores it over the fresh framing of the new route.
+        prePauseViewRef.current = null;
         shownSubIdsRef.current.clear();
         setShownSubIds(new Set());
         animationProgressRef.current = 0;
@@ -758,9 +779,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
 
         const initMap = () => {
             if (allRoundPoints.length > 1) {
-                const bounds = new window.google.maps.LatLngBounds();
-                allRoundPoints.forEach((p) => bounds.extend({ lat: p.lat, lng: p.lng }));
-                mapInstance.fitBounds(bounds, 80);
+                fitRoute(mapInstance, allRoundPoints);
             } else {
                 mapInstance.setZoom(15);
                 mapInstance.setCenter(allRoundPoints[0]);
@@ -870,9 +889,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
     // On completion, re-fit so all teammate paths are framed together.
     useEffect(() => {
         if (isLineComplete && mapInstance && allRoundPoints.length > 1) {
-            const bounds = new window.google.maps.LatLngBounds();
-            allRoundPoints.forEach((p) => bounds.extend({ lat: p.lat, lng: p.lng }));
-            mapInstance.fitBounds(bounds, 80);
+            fitRoute(mapInstance, allRoundPoints);
         }
     }, [isLineComplete, mapInstance, allRoundPoints]);
 
@@ -1310,7 +1327,12 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
             if (typeof zoom === 'number' && center) {
                 prePauseViewRef.current = { zoom, center: { lat: center.lat(), lng: center.lng() } };
             }
-        } else if (prePauseViewRef.current && !isLineComplete) {
+        } else if (isLineComplete) {
+            // The round is over and gets re-framed as a whole. A non-host gets
+            // "unpaused" and "complete" in one update, so the view saved at its last
+            // card was never restored; keeping it would leak into the next round.
+            prePauseViewRef.current = null;
+        } else if (prePauseViewRef.current) {
             mapInstance.setZoom(prePauseViewRef.current.zoom);
             mapInstance.setCenter(prePauseViewRef.current.center);
             prePauseViewRef.current = null;
@@ -1565,7 +1587,7 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                                             <span style={{ color: pd.color }}>{playerLabel(pd.player.name)}</span>
 
                                             {/* Separators in the default text color */}
-                                            {index < roundData.length - 2 ? ', ' : index === roundData.length - 2 ? ' and ' : ''}
+                                            {index < roundData.length - 2 ? ', ' : index === roundData.length - 2 ? ` ${t('sv.and')} ` : ''}
                                         </Fragment>
                                     ))}
                                 </span>
@@ -1574,7 +1596,8 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
                     </div>
 
                     {isHost && (
-                        <div className="flex flex-col items-end gap-2">
+                        // Same deep plate as the title, so the controls never sit loose on map labels.
+                        <div className="glass-dark flex flex-col items-end gap-2 rounded-xl p-2">
                             <button type="button" onClick={() => setShowPlayers((v) => !v)} title={t('players.panelTitle')} className={`glass-dark press pointer-events-auto flex h-12 w-12 items-center justify-center rounded-md ${showPlayers ? 'bg-sign-white !text-plate' : 'text-white'}`}>
                                 <FaUsers size={18} />
                             </button>
