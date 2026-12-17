@@ -333,7 +333,37 @@ export const MultiToggleButton = <T extends string | number>({ classname = '', o
     );
 };
 
-export const RangeSlider = ({ classname, title, min, max, minLabel = String(min), maxLabel = String(max), step = 1, value, displayValue, disabled, onChange, onCommit, position = 'middle', description }: { classname?: string; title: string; min: number; max: number; minLabel?: string; maxLabel?: string; step?: number; value: number; displayValue?: string; disabled?: boolean; onChange: (val: number) => void; onCommit: () => void; position?: 'top' | 'middle' | 'bottom'; description?: string }) => (
+export const RangeSlider = ({
+    classname,
+    title,
+    min,
+    max,
+    minLabel = String(min),
+    maxLabel = String(max),
+    step = 1,
+    value,
+    displayValue,
+    disabled,
+    onChange,
+    onCommit,
+    position = 'middle',
+    description,
+}: {
+    classname?: string;
+    title: string;
+    min: number;
+    max: number;
+    minLabel?: string;
+    maxLabel?: string;
+    step?: number;
+    value: number;
+    displayValue?: string;
+    disabled?: boolean;
+    onChange: (val: number) => void;
+    onCommit: (val: number) => void;
+    position?: 'top' | 'middle' | 'bottom';
+    description?: string;
+}) => (
     <div
         className={`py-3 border-t border-white/10 
         ${position === 'top' ? 'pt-0 border-t-0' : ''}
@@ -347,7 +377,20 @@ export const RangeSlider = ({ classname, title, min, max, minLabel = String(min)
         </div>
 
         <div className="glass-inset p-4 rounded-lg flex flex-col gap-2">
-            <input type="range" title={title} min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(parseInt(e.target.value))} onMouseUp={onCommit} onTouchEnd={onCommit} className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-sign-white disabled:opacity-50 disabled:cursor-not-allowed transition-all" />
+            <input
+                type="range"
+                title={title}
+                min={min}
+                max={max}
+                step={step}
+                value={value}
+                disabled={disabled}
+                onChange={(e) => onChange(parseInt(e.target.value))}
+                onMouseUp={(e) => onCommit(parseInt(e.currentTarget.value))}
+                onTouchEnd={(e) => onCommit(parseInt(e.currentTarget.value))}
+                onKeyUp={(e) => onCommit(parseInt(e.currentTarget.value))}
+                className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-sign-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            />
             <div className="flex justify-between text-xs tracking-wide text-slate-300 font-bold px-1">
                 <span>{minLabel}</span>
                 <span>{maxLabel}</span>

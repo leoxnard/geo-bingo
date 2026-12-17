@@ -380,10 +380,13 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
         return gameCategories.slice(0, gameMode === 'list' ? gameCategories.length : gridSize * gridSize);
     }, [roundPlayers, gameCategories, gridSize, gameMode]);
 
-    // Players still in the game right now. playersWithPaths is fetched once on
-    // mount, so intersect with the live `players` prop — otherwise a kicked player
-    // keeps inflating the eligible-voter count and voting never auto-advances.
-    const currentPlayerIds = useMemo(() => new Set(players.map((p) => p.id)), [players]);
+    // Who may vote on the active card: everyone currently in the game (the live
+    // `players` prop) except the round's own player/team. Not playersWithPaths:
+    // that list only holds players who moved in Street View (it drives the replay),
+    // so a player who never entered Street View could vote but was not counted, and
+    // the card auto-advanced before their vote. It is also fetched once on mount,
+    // so a kicked player would keep blocking completion.
+    const eligibleVoters = useMemo(() => players.filter((p) => (teamMode === 'teams' ? p.team !== roundTeam : !roundPlayerIds.has(p.id))), [players, teamMode, roundTeam, roundPlayerIds]);
 
     const votingStats = useMemo(() => {
         let isComplete = false;
@@ -391,7 +394,6 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
         let eligibleCount = 0;
         if (activeSubLatest) {
             const votesMap = activeSubLatest.votes || {};
-            const eligibleVoters = playersWithPaths.filter((p) => currentPlayerIds.has(p.id) && (teamMode === 'teams' ? p.team !== roundTeam : !roundPlayerIds.has(p.id)));
             eligibleCount = eligibleVoters.length;
             // A voter's yes/no/scale vote is stored under their plain id (hype cheers
             // use the `hype:` prefix and don't count), so a present id key = a vote cast.
@@ -399,17 +401,16 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
             isComplete = cast >= eligibleCount || eligibleCount === 0;
         }
         return { isComplete, cast, eligibleCount };
-    }, [activeSubLatest, playersWithPaths, currentPlayerIds, roundTeam, roundPlayerIds, teamMode]);
+    }, [activeSubLatest, eligibleVoters]);
 
     // Eligible voters for the active card who haven't voted AND have no live
     // connection — i.e. people who left. They keep the tally from completing, so
     // we surface them (and nudge the host to accept) rather than auto-dropping them.
     const offlineBlockers = useMemo(() => {
-        if (!activeSubLatest) return [] as PlayerWithPaths[];
+        if (!activeSubLatest) return [] as typeof eligibleVoters;
         const votesMap = activeSubLatest.votes || {};
-        const eligible = playersWithPaths.filter((p) => currentPlayerIds.has(p.id) && (teamMode === 'teams' ? p.team !== roundTeam : !roundPlayerIds.has(p.id)));
-        return eligible.filter((p) => !Object.prototype.hasOwnProperty.call(votesMap, p.id) && !onlinePlayers.includes(p.id));
-    }, [activeSubLatest, playersWithPaths, currentPlayerIds, teamMode, roundTeam, roundPlayerIds, onlinePlayers]);
+        return eligibleVoters.filter((p) => !Object.prototype.hasOwnProperty.call(votesMap, p.id) && !onlinePlayers.includes(p.id));
+    }, [activeSubLatest, eligibleVoters, onlinePlayers]);
 
     // Nudge the host once per card when an offline player is blocking completion.
     const offlineToastedSubRef = useRef<string | null>(null);
@@ -1550,11 +1551,13 @@ export function VotingView({ gameId, isHost, playerId, players, teamMode, onFini
 
                 <div className="absolute top-6 left-6 right-6 z-10 flex justify-between items-start pointer-events-none">
                     <div className="flex items-center gap-4">
-                        <div>
-                            <h1 className="text-3xl font-black tracking-[-0.02em] text-sign-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{t('voting.journeyReplay')}</h1>
-                            <p className="text-white font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] mt-1">
+                        {/* One deep plate carries title and players, so neither has to fight the
+                            map labels underneath. */}
+                        <div className="glass-dark rounded-xl px-5 py-3">
+                            <h1 className="text-2xl font-black tracking-[-0.02em] text-sign-white">{t('voting.journeyReplay')}</h1>
+                            <p className="font-bold mt-0.5 text-sm">
                                 {/* color player name with their path color */}
-                                <span className="glass-dark px-4 py-1.5 rounded-lg text-slate-300">
+                                <span className="text-slate-300">
                                     <span className="text-slate-300 font-bold">{t('voting.following')} </span>
                                     {roundData.map((pd, index) => (
                                         <Fragment key={pd.player.id}>

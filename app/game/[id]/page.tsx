@@ -204,6 +204,7 @@ export default function GameRoom({ params }: { params: Promise<{ id: string }> }
         [gameId, ensureHostSecret],
     );
 
+    const settingsWriteChainRef = useRef<Promise<void>>(Promise.resolve());
     const updateGameModeInfo = (updates: {
         game_mode?: string;
         team_mode?: string;
@@ -261,8 +262,11 @@ export default function GameRoom({ params }: { params: Promise<{ id: string }> }
         if (updates.categories_generated !== undefined) setCategoriesGenerated(updates.categories_generated);
         if (updates.translate_categories !== undefined) setTranslateCategories(updates.translate_categories);
 
-        // Background DB update: fire-and-forget without awaiting
-        (async () => {
+        // Background DB update, not awaited by the caller. Writes are chained so
+        // they reach the database in call order: fired in parallel, fast changes
+        // (arrow keys on a slider, quick toggles) could land out of order and leave
+        // the database, and so every other player, on an older value than the host.
+        settingsWriteChainRef.current = settingsWriteChainRef.current.then(async () => {
             try {
                 // The RPC reports logical failures (NOT_HOST / NO_VALID_KEYS) in
                 // its returned payload, not as a PostgREST error, so check both.
@@ -275,7 +279,7 @@ export default function GameRoom({ params }: { params: Promise<{ id: string }> }
                 console.error('Failed to update game settings:', err);
                 toast.error(t('game.failedSaveSettings'));
             }
-        })();
+        });
     };
 
     // Switch the shared board language. Reuse the imported preset's aligned
@@ -440,7 +444,7 @@ export default function GameRoom({ params }: { params: Promise<{ id: string }> }
             // session must NOT count as "already in this game" — otherwise we'd take the
             // update_player rejoin path (which rejects a running game with GAME_IN_PROGRESS)
             // instead of the join_game RPC that correctly admits a late joiner.
-            const [gameResponse, playerResponse] = await Promise.all([supabase.from('games').select('*').eq('id', gameId).single(), supabase.from('players').select('id, bingo_board').eq('id', currentPlayerId).eq('game_id', gameId).maybeSingle()]);
+            const [gameResponse, playerResponse] = await Promise.all([supabase.from('games').select('*').eq('id', gameId).maybeSingle(), supabase.from('players').select('id, bingo_board').eq('id', currentPlayerId).eq('game_id', gameId).maybeSingle()]);
 
             let gameData = gameResponse.data;
             const existingPlayer = playerResponse.data;

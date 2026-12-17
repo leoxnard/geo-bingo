@@ -481,12 +481,15 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
         }, 600);
     };
 
-    const handleCommit = () => {
+    // Each slider commits its own reported value: on fast key repeats the keyup
+    // handler can still close over the previous render's local state.
+    const commitGridSize = (val: number) => {
         if (!isHost) return;
-        updateGameModeInfo({
-            generation_radius: localRadius,
-            grid_size: localGridSize,
-        });
+        updateGameModeInfo({ grid_size: val });
+    };
+    const commitRadius = (val: number) => {
+        if (!isHost) return;
+        updateGameModeInfo({ generation_radius: val });
     };
 
     const handleCategorySave = (index: number, val: string) => {
@@ -988,11 +991,11 @@ export default function LobbyCategories({ updateGameModeInfo, isHost, gameMode, 
                         description={difficulty === 'easy' ? t('cat.difficultyDescEasy') : difficulty === 'default' ? t('cat.difficultyDescDefault') : difficulty === 'hard' ? t('cat.difficultyDescHard') : ''}
                     />
                     {/* List generation is self-sizing (the AI picks its own batch), so only bingo still needs a count. */}
-                    {gameMode === 'bingo' && <RangeSlider title={t('cat.gridSize')} min={1} max={6} value={localGridSize} disabled={!isHost} onChange={(val) => setLocalGridSize(val)} onCommit={handleCommit} />}
+                    {gameMode === 'bingo' && <RangeSlider title={t('cat.gridSize')} min={1} max={6} value={localGridSize} disabled={!isHost} onChange={(val) => setLocalGridSize(val)} onCommit={commitGridSize} />}
                 </>
             )}
 
-            {(effectiveSource === 'nearbyPlaces' || effectiveSource === 'nearbyStreetView') && <RangeSlider title={t('cat.poiRadius')} min={1} max={50} minLabel="100m" maxLabel="10km" value={localRadius} disabled={!isHost} displayValue={localRadius >= 10 ? `${(localRadius / 10).toFixed(1)} km` : `${localRadius * 100} m`} onChange={(val) => setLocalRadius(val)} onCommit={handleCommit} position="bottom" description={t('cat.poiRadiusDesc')} />}
+            {(effectiveSource === 'nearbyPlaces' || effectiveSource === 'nearbyStreetView') && <RangeSlider title={t('cat.poiRadius')} min={1} max={50} minLabel="100m" maxLabel="10km" value={localRadius} disabled={!isHost} displayValue={localRadius >= 10 ? `${(localRadius / 10).toFixed(1)} km` : `${localRadius * 100} m`} onChange={(val) => setLocalRadius(val)} onCommit={commitRadius} position="bottom" description={t('cat.poiRadiusDesc')} />}
 
             {isGeneratedSource && isHost && (
                 <div className="flex items-center justify-center pt-3">

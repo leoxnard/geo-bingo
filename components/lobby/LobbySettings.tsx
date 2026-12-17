@@ -40,10 +40,12 @@ export default function LobbySettings({ isHost, gameMode, teamMode, timeLimit, e
         setLocalTimeLimit(timeLimit / 60);
     }, [timeLimit]);
 
-    const handleCommit = () => {
+    // Commit the value the slider reports, not localTimeLimit: on fast key repeats
+    // the keyup handler can still close over the previous render's state.
+    const handleCommit = (minutes: number) => {
         if (!isHost) return;
         updateGameModeInfo({
-            time_limit: localTimeLimit * 60,
+            time_limit: minutes * 60,
         });
     };
 
